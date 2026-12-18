@@ -1064,7 +1064,7 @@ if ('serviceWorker' in navigator) {
 if (!isSecureContext) {
   const w = document.getElementById('warning');
   if (w) {
-    w.textContent = 'Микрофон недоступен: откройте через HTTPS или localhost.';
+    w.textContent += ' Микрофон недоступен: нужен HTTPS.';
     w.style.display = 'block';
   }
 }

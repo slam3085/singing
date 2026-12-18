@@ -46,6 +46,14 @@ test('sw.js: cache-first с STATIC-списком', () => {
   assert(sw.includes('./Mezenets-Regular.ttf'));
 });
 
+test('sw.js: оффлайн-fallback не отдаёт undefined на холодном кэше', () => {
+  // При cold-cache + offline старый fallback `caches.match('./index.html')`
+  // резолвится в undefined (ещё не кэширован) → respondWith(undefined) → бросает.
+  // Правильно: fallback на сам запрос (caches.match(req)), navigation — на index.html.
+  assert(sw.includes('caches.match(req)'));
+  assert(!sw.includes("catch(() => caches.match('./index.html'))"));
+});
+
 test('иконки существуют', () => {
   assert(existsSync('icons/icon-192.png'));
   assert(existsSync('icons/icon-512.png'));

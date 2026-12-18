@@ -25,6 +25,6 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(req, {ignoreSearch: true}).then(hit => hit || fetch(req).then(res => {
       if (res.ok) { const clone = res.clone(); caches.open(CACHE).then(c => c.put(req, clone)); }
       return res;
-    }).catch(() => caches.match('./index.html'))));
+    }).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))));
   }
 });
