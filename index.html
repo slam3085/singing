@@ -161,6 +161,28 @@
         select { max-width: 100%; padding: 6px; border: 1px solid #d4cfc0; background:#fffdf6; border-radius:6px; font:inherit; }
         .controls label { min-width:0; }
         #part { width: min(320px, 72vw); }
+
+        /* Мобильный хаб и нижняя навигация (по умолчанию скрыты на десктопе) */
+        #home, .bottom-nav { display: none; }
+        #home h2 { font: 20px Georgia; margin-bottom: 12px; }
+        .hub { display: flex; flex-direction: column; gap: 12px; }
+        .tile {
+            display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+            background: #fffdf6; border: 2px solid #e6decb; border-radius: 10px;
+            padding: 16px; cursor: pointer; text-align: left;
+            font: 18px Georgia; color: #262b33;
+            min-height: 72px; min-width: 44px;
+        }
+        .tile .tile-sub { font: 13px -apple-system, system-ui, sans-serif; color: #80422d; }
+        .bottom-nav { display: flex; width: 100%; }
+        .bottom-nav button {
+            flex: 1; min-height: 44px; background: none; border: none;
+            border-bottom: 3px solid transparent; cursor: pointer;
+            font: 16px -apple-system, system-ui, sans-serif; color: #555;
+        }
+        .bottom-nav button.on {
+            color: #963321; font-weight: 600; border-bottom-color: #963321;
+        }
         .scan { width:96px; height:60px; background-size:960px auto; mix-blend-mode:multiply; }
         .sign-cell { scroll-margin-inline:30px; }
         .pitch-legend { flex-wrap:wrap; }
@@ -190,6 +212,17 @@
             .subtitle { font-size: 13px; }
             .calibration-box { padding: 14px 12px; }
             .calibration-progress { width: 100%; }
+            .sections { display: none; }
+            #home { display: block; }
+            .bottom-nav {
+                position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+                padding-bottom: env(safe-area-inset-bottom);
+                background: #fffdf6; box-shadow: 0 -1px 0 #e6decb;
+            }
+            body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+            .tile { min-height: 72px; font-size: 18px; }
+            .tile .tile-sub { font-size: 13px; }
+            .bottom-nav button { min-height: 44px; font-size: 16px; }
         }
     </style>
     <link rel="stylesheet" href="app/cards.css">
@@ -201,6 +234,19 @@
             <button id="singTab" aria-pressed="true" aria-controls="sing">Караоке</button>
             <button id="cardsTab" aria-pressed="false" aria-controls="cards" disabled>Карточки</button>
         </nav>
+        <section id="home" hidden>
+            <h2>Знаменный тренажер</h2>
+            <div class="hub">
+                <button class="tile" data-nav="sing">
+                    <span>Петь</span>
+                    <span class="tile-sub">Спеть знамение по эталону</span>
+                </button>
+                <button class="tile" data-nav="cards">
+                    <span>Учить знамения</span>
+                    <span class="tile-sub">Карточки для запоминания</span>
+                </button>
+            </div>
+        </section>
         <section id="cards" hidden>
             <div class="deck"><h2>Основные знамёна</h2><span id="counts"></span></div>
             <div class="deck tools">
@@ -345,6 +391,11 @@
         </div>
         </section>
     </div>
+    <nav class="bottom-nav" aria-label="Разделы">
+        <button data-nav="home" aria-label="Дом">Дом</button>
+        <button data-nav="sing" aria-label="Петь">Петь</button>
+        <button data-nav="cards" aria-label="Учить">Учить</button>
+    </nav>
 
     <script>
     // ===== Константы =====
@@ -1083,6 +1134,35 @@
     };
     el('piece').onchange = () => loadChant().catch(e => setStatus(e.message,'bad'));
     el('part').onchange = selectPart;
+
+    // ===== Навигация (хаб + нижняя навигация) =====
+    const isMobile = () => matchMedia('(max-width: 768px)').matches;
+
+    function showSection(name) {
+        // При выходе из #sing останавливаем воспроизведение/запись
+        if (name !== 'sing' && isPlaying) el('btnStop').click();
+        if (name !== 'sing' && micStream) {
+            micStream.getTracks().forEach(t => t.stop());
+            micStream = analyser = null;
+        }
+        el('home').hidden = (name !== 'home');
+        el('sing').hidden = (name !== 'sing');
+        el('cards').hidden = (name !== 'cards');
+        // Обновляем active-класс в нижней навигации
+        document.querySelectorAll('.bottom-nav button').forEach(b =>
+            b.classList.toggle('on', b.dataset.nav === name));
+    }
+    window.showSection = showSection;
+
+    // Стартовая секция: mobile → home, desktop → sing
+    if (isMobile()) showSection('home');
+    else showSection('sing');
+
+    // Кнопки хаб-тайлов и нижней навигации
+    document.querySelectorAll('[data-nav]').forEach(b => {
+        b.addEventListener('click', () => showSection(b.dataset.nav));
+    });
+
     loadChant().catch(e => setStatus(e.message, 'bad'));
     </script>
     <script type="module" src="app/cards.mjs"></script>

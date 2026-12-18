@@ -217,13 +217,9 @@ el('tryVoice').onclick = ()=>play(notes,{voice:true});
 el('octave').onchange = ()=>{stop(); text('feedback','')};
 task.onchange = entry.onchange = nextCard;
 function switchSection(cards) {
-    if (cards && isPlaying) el('btnStop').click();
-    if (cards && micStream) {
-        micStream.getTracks().forEach(track=>track.stop());
-        micStream = analyser = null;
-    }
-    el('sing').hidden = cards;
-    el('cards').hidden = !cards;
+    // Единая точка переключения: останавливает запись/воспроизведение и
+    // синхронизирует нижнюю навигацию (mobile).
+    if (window.showSection) window.showSection(cards ? 'cards' : 'sing');
     el('cardsTab').setAttribute('aria-pressed', cards);
     el('singTab').setAttribute('aria-pressed', !cards);
     if (!cards) {

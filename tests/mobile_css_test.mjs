@@ -35,3 +35,26 @@ test('mobile: font-size ≥ 16px на input/select (Safari не зумит)', ()
   const media = html.slice(html.indexOf('@media (max-width: 768px)'));
   assert(media.includes('font-size: 16px'));
 });
+
+test('mobile: hub section exists with two tiles', () => {
+  assert(html.includes('id="home"'));
+  assert(/data-nav="sing"/.test(html));
+  assert(/data-nav="cards"/.test(html));
+});
+
+test('mobile: bottom nav with home/sing/cards', () => {
+  assert(html.includes('class="bottom-nav"'));
+  assert(/data-nav="home"/.test(html));
+});
+
+test('mobile: bottom nav is fixed to the bottom', () => {
+  const media = html.slice(html.indexOf('@media (max-width: 768px)'));
+  assert(media.includes('position: fixed'));
+});
+
+test('desktop: hub and bottom nav hidden above 768px', () => {
+  // the mobile media block hides nothing; the desktop default must hide #home/.bottom-nav
+  const desktop = html.slice(0, html.indexOf('@media (max-width: 768px)'));
+  assert(/#home\s*,\s*\.bottom-nav\s*\{[^}]*display:\s*none/.test(desktop)
+      || /#home\s*\{[^}]*display:\s*none/.test(desktop));
+});
