@@ -164,6 +164,33 @@
         .scan { width:96px; height:60px; background-size:960px auto; mix-blend-mode:multiply; }
         .sign-cell { scroll-margin-inline:30px; }
         .pitch-legend { flex-wrap:wrap; }
+
+        @media (max-width: 768px) {
+            .container { max-width: none; padding: 0 12px; }
+            body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+            h1 { font-size: 22px; }
+            .mode-selector { flex-direction: row; }
+            .mode-btn { flex: 1; min-height: 44px; font-size: 16px; }
+            .controls { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px; }
+            .control-group { width: 100%; }
+            input[type="range"] { width: 100%; height: 36px; }
+            input[type="range"]::-webkit-slider-thumb { width: 24px; height: 24px; }
+            select { font-size: 16px; width: 100%; min-height: 44px; }
+            .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+            .btn { min-height: 44px; font-size: 16px; padding: 12px 16px; }
+            .score-display { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+            .sign-cell { min-width: 84px; scroll-snap-align: center; }
+            .pitch-canvas { width: 100%; height: 120px; }
+            .text-line { font-size: 15px; padding: 8px; }
+            .status-bar { font-size: 14px; padding: 10px 12px; }
+            .results { padding: 12px; }
+            .results h2 { font-size: 18px; }
+            .score-percent { font-size: 36px; }
+            .warning { font-size: 13px; padding: 8px 10px; }
+            .subtitle { font-size: 13px; }
+            .calibration-box { padding: 14px 12px; }
+            .calibration-progress { width: 100%; }
+        }
     </style>
     <link rel="stylesheet" href="cards.css">
 </head>
@@ -609,10 +636,7 @@
         if (i >= 0) {
             const cell = document.getElementById('sign-' + i);
             if (cell) {
-                const box = el('scoreDisplay');
-                const left = cell.getBoundingClientRect?.().left - box.getBoundingClientRect?.().left;
-                if (left < 0 || left + cell.offsetWidth > box.clientWidth)
-                    box.scrollLeft += left - box.clientWidth / 3;
+                cell.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             }
         }
     }
