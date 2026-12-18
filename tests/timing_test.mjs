@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {runInNewContext} from 'node:vm';
 import {extractScript,readFileSync} from './helpers.mjs';
+import {WAVES as organWAVES, makeWave as organMakeWave} from '../app/synth.mjs';
 const src = extractScript(readFileSync('index.html','utf8'));
 let tested=0, maxDelay=0;
 for (const slug of ['priidite','otche','line-296']) {
@@ -43,7 +44,7 @@ for (const slug of ['priidite','otche','line-296']) {
         chant=data;audioContext=audio;buildRefFrames();
         drawGraph=()=>{};
         ({playReference,position:()=>currentSignIndex,refFrames,dtwAlign})
-    `,{data,audio,requestAnimationFrame(fn){tick=fn;return 1},cancelAnimationFrame(){},
+    `,{data,audio,WAVES:organWAVES,makeWave:organMakeWave,localStorage:{getItem:()=>'organ',setItem:()=>{}},requestAnimationFrame(fn){tick=fn;return 1},cancelAnimationFrame(){},
         document:{querySelectorAll:()=>[],getElementById:id=>id==='articulation'?selector:id.startsWith('sign-')?null:{value:30}}});
     for (const mode of ['legato','separate']) {
       selector.value=mode;

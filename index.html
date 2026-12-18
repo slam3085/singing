@@ -223,6 +223,25 @@
             .tile { min-height: 72px; font-size: 18px; }
             .tile .tile-sub { font-size: 13px; }
             .bottom-nav button { min-height: 44px; font-size: 16px; }
+            .sheet { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 20; display: none; }
+            #settingsSheet { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: #fffdf6; border-top: 2px solid #e6decb; box-shadow: 0 -2px 12px rgba(0,0,0,0.1); border-radius: 12px 12px 0 0; display: none; flex-direction: column; }
+            #settingsSheet[hidden="false"] { display: flex; }
+            #settingsSheet:not([hidden]) { display: flex; }
+            .sheet-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 0; font: 18px Georgia; color: #262b33; }
+            .sheet-header button { background: none; border: none; font-size: 24px; cursor: pointer; color: #963321; min-width: 44px; min-height: 44px; }
+            .sheet-body { padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 16px; }
+            .sheet-body .control-group { display: flex; flex-direction: column; gap: 8px; }
+            .sheet-body input[type="range"] { width: 100%; height: 36px; }
+            .sheet-body .btn { min-height: 44px; }
+            .sing-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; font: 18px Georgia; color: #262b33; }
+            .sing-back, .sing-gear { background: none; border: none; font-size: 24px; cursor: pointer; color: #963321; min-width: 44px; min-height: 44px; }
+            .synth-toggle { display: flex; gap: 0; margin: 8px 0; }
+            .synth-toggle button { flex: 1; min-height: 44px; border: 1px solid #e6decb; background: #fffdf6; font: 16px Georgia; color: #4a5568; cursor: pointer; }
+            .synth-toggle button.on { background: #963321; color: #fffdf6; border-color: #963321; }
+            .live-indicator { text-align: center; font: 16px Georgia; padding: 6px 12px; border-radius: 16px; margin: 4px 0; background: #f0ebe0; color: #4a5568; }
+            .live-indicator.good { background: #d4edda; color: #155724; }
+            .live-indicator.warn { background: #fff3cd; color: #856404; }
+            .live-indicator.bad { background: #f8d7da; color: #721c24; }
         }
     </style>
     <link rel="stylesheet" href="app/cards.css">
@@ -297,6 +316,11 @@
             <p>Учебная расшифровка требует сверки с певцом.</p>
         </section>
         <section id="sing">
+        <div class="sing-header" id="singHeader">
+            <button class="sing-back" aria-label="Назад" data-nav="home">←</button>
+            <span class="sing-title" id="singTitle"></span>
+            <button class="sing-gear" id="gearBtn" aria-label="Настройки">⚙</button>
+        </div>
         <div class="subtitle" id="chantTitle"></div>
 
         <div class="controls">
@@ -310,6 +334,12 @@
             <a href="./tools/analysis/index.html">Сверка с хором</a>
         </div>
         <div class="warning" id="warning">Учебная расшифровка. Требуется сверка с певцом. Процент показывает совпадение высоты с этой версией.</div>
+
+        <!-- Звучание эталона (Соло/Пианино) -->
+        <div class="synth-toggle" id="synthToggle">
+            <button data-synth="organ" class="on">Соло</button>
+            <button data-synth="piano">Пианино</button>
+        </div>
 
         <!-- Выбор режима -->
         <div class="mode-selector">
@@ -368,6 +398,7 @@
         <div class="pitch-graph">
             <div class="control-label" style="margin-bottom:8px;">Высота голоса</div>
             <canvas class="pitch-canvas" id="pitchCanvas" width="1000" height="200"></canvas>
+            <div class="live-indicator none" id="liveIndicator">Нет сигнала</div>
             <div class="pitch-legend">
                 <div class="legend-item"><div class="legend-swatch" style="background:#963321;"></div>Эталон</div>
                 <div class="legend-item"><div class="legend-swatch" style="background:#1565c0;"></div>Ваш голос</div>
@@ -390,6 +421,26 @@
             </div>
         </div>
         </section>
+        <div id="settingsSheet" role="dialog" aria-label="Настройки" hidden>
+            <div class="sheet-header">
+                <span>Настройки</span>
+                <button id="sheetClose" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="sheet-body">
+                <label class="control-group">
+                    <span class="control-label">Высота эталона · полутоны</span>
+                    <input type="range" id="sheetTranspose" min="-24" max="12" step="1">
+                    <span class="control-value" id="sheetTransposeValue"></span>
+                </label>
+                <label class="control-group">
+                    <span class="control-label">Громкость эталона</span>
+                    <input type="range" id="sheetRefVolume" min="0" max="100" value="30">
+                    <span class="control-value" id="sheetRefVolumeValue"></span>
+                </label>
+                <button class="btn secondary" id="sheetCalibrate">Калибровка голоса</button>
+                <button class="btn" id="sheetDone" aria-label="Готово">Готово</button>
+            </div>
+        </div>
     </div>
     <nav class="bottom-nav" aria-label="Разделы">
         <button data-nav="home" aria-label="Дом">Дом</button>
@@ -397,6 +448,32 @@
         <button data-nav="cards" aria-label="Учить">Учить</button>
     </nav>
 
+    <script>
+    // ===== Чистые модули (инлайн для тестов vm; в браузере те же значения) =====
+    const WAVES = {
+        organ: {
+            harmonics: [0, 1, 0.38, 0.22, 0.12, 0.055, 0.03, 0.012, 0.008],
+            attack: 0.025,
+            release: 0.06,
+        },
+        piano: {
+            harmonics: [0, 1, 0.5, 0.25, 0.1, 0.05, 0.02, 0, 0],
+            attack: 0.01,
+            release: 0.08,
+        },
+    };
+    function makeWave(audioContext, kind) {
+        const { harmonics } = WAVES[kind];
+        return audioContext.createPeriodicWave(new Float32Array(harmonics.length), harmonics);
+    }
+    function describePitch(errCents) {
+        const abs = Math.abs(errCents);
+        if (abs <= 50) return { cls: 'good', word: 'Ровно' };
+        const dir = errCents > 0 ? 'выше' : 'ниже';
+        if (abs <= 100) return { cls: 'warn', word: 'Чуть ' + dir };
+        return { cls: 'bad', word: 'Заметно ' + dir };
+    }
+    </script>
     <script>
     // ===== Константы =====
     const A4_FREQ = 440;
@@ -425,6 +502,7 @@
     let recordingStart = 0;
     let rafId = null;
     let recordingSignOffset = 0;
+    let synthKind = (typeof localStorage !== 'undefined' && localStorage.getItem('znamenny.synth')) || 'organ';
 
     // ===== Утилиты =====
     function freqToMidi(f) { return 69 + 12 * Math.log2(f / A4_FREQ); }
@@ -532,6 +610,7 @@
         const hz = events.map(e => Math.round(midiToFreq(e.midi)));
         el('targetRange').textContent = 'Эталон ' + Math.min(...hz) + '–' + Math.max(...hz) + ' Гц';
         el('chantTitle').textContent = chant.title + ' · ' + chant.tradition + ' · ' + Math.round(duration) + ' с';
+        el('singTitle').textContent = chant.title;
         drawGraph();
         setMode(currentMode);
     }
@@ -604,11 +683,14 @@
         const osc = audioContext.createOscillator();
         osc.setPeriodicWave(organWave);
         const gain = audioContext.createGain();
+        const wave = WAVES[synthKind];
+        const attack = wave.attack;
+        const release = wave.release;
         const start = t0 + (notes[0].start - origin);
         const end = t0 + (notes[notes.length - 1].end - origin);
         osc.frequency.setValueAtTime(midiToFreq(notes[0].midi), start);
         gain.gain.setValueAtTime(0, start);
-        gain.gain.linearRampToValueAtTime(0.5, start + 0.025);
+        gain.gain.linearRampToValueAtTime(0.5, start + attack);
         for (let i = 1; i < notes.length; i++) {
             const prev = notes[i-1], note = notes[i];
             const t = t0 + (note.start - origin);
@@ -618,12 +700,12 @@
                 osc.frequency.exponentialRampToValueAtTime(midiToFreq(note.midi), t + 0.006);
             } else if (note.index !== prev.index) {
                 // На одной высоте слегка отделяем слоги, не прерывая звук.
-                gain.gain.setValueAtTime(0.5, t - 0.025);
+                gain.gain.setValueAtTime(0.5, t - attack);
                 gain.gain.linearRampToValueAtTime(0.4, t);
-                gain.gain.linearRampToValueAtTime(0.5, t + 0.025);
+                gain.gain.linearRampToValueAtTime(0.5, t + attack);
             }
         }
-        gain.gain.setValueAtTime(0.5, end - 0.06);
+        gain.gain.setValueAtTime(0.5, end - release);
         gain.gain.linearRampToValueAtTime(0, end);
         osc.connect(gain); gain.connect(referenceGain);
         osc.start(start); osc.stop(end);
@@ -637,13 +719,11 @@
         // Останавливаем предыдущий звук
         stopReference();
         if (!referenceGain || referenceGain.context !== audioContext) {
-            // Мягкий органный регистр с преобладающим основным тоном.
-            const harmonics = new Float32Array([0, 1, 0.38, 0.22, 0.12, 0.055, 0.03, 0.012, 0.008]);
-            organWave = audioContext.createPeriodicWave(new Float32Array(harmonics.length), harmonics);
             referenceGain = audioContext.createGain();
             referenceGain.gain.value = Number(document.getElementById('refVolume').value) / 100;
             referenceGain.connect(audioContext.destination);
         }
+        organWave = makeWave(audioContext, synthKind);
         
         audioContext.resume?.();
         const origin = events.find(e => e.index === signStart).start;
@@ -871,16 +951,22 @@
             const cur = showPosition(t);
             // Живой статус отклонения
             const lastU = userFrames.findLast(f => !f.isPause);
-            if (lastU && lastU.t > t - 0.2 && cur) {
+            const ind = el('liveIndicator');
+            if (ind && lastU && lastU.t > t - 0.2 && cur) {
                 const errCents = 100 * (lastU.midi - cur.midi);
-                if (Math.abs(errCents) <= CENTS_THRESHOLD) {
-                    setStatus('✓ Ровно (' + Math.round(errCents) + '¢)', 'good');
+                const d = describePitch(errCents);
+                ind.textContent = d.word;
+                ind.className = 'live-indicator ' + d.cls;
+                if (d.cls === 'good') {
+                    setStatus('✓ Ровно', 'good');
                 } else if (errCents > 0) {
-                    setStatus('↑ Выше на ' + Math.round(errCents) + '¢', 'bad');
+                    setStatus('↑ Выше', 'bad');
                 } else {
-                    setStatus('↓ Ниже на ' + Math.abs(Math.round(errCents)) + '¢', 'bad');
+                    setStatus('↓ Ниже', 'bad');
                 }
-            } else if (cur) {
+            } else if (ind && cur) {
+                ind.textContent = 'Нет сигнала';
+                ind.className = 'live-indicator none';
                 setStatus('Нет сигнала', '');
             }
             if (t >= duration) {
@@ -1153,6 +1239,11 @@
         // Обновляем active-класс в нижней навигации
         document.querySelectorAll('.bottom-nav button').forEach(b =>
             b.classList.toggle('on', b.dataset.nav === name));
+        // Синхронизация заголовка sing
+        if (name === 'sing') {
+            const title = el('chantTitle').textContent;
+            el('singTitle').textContent = title || 'Знаменный тренажер';
+        }
     }
     window.showSection = showSection;
 
@@ -1163,6 +1254,83 @@
     // Кнопки хаб-тайлов и нижней навигации
     document.querySelectorAll('[data-nav]').forEach(b => {
         b.addEventListener('click', () => showSection(b.dataset.nav));
+    });
+
+    // ===== Соло/Пианино =====
+    const synthToggle = el('synthToggle');
+    synthToggle.querySelectorAll('button').forEach(btn => {
+        btn.classList.toggle('on', btn.dataset.synth === synthKind);
+        btn.addEventListener('click', () => {
+            synthKind = btn.dataset.synth;
+            if (typeof localStorage !== 'undefined') localStorage.setItem('znamenny.synth', synthKind);
+            synthToggle.querySelectorAll('button').forEach(b =>
+                b.classList.toggle('on', b.dataset.synth === synthKind));
+        });
+    });
+
+    // ===== Настройки (sheet) =====
+    const settingsSheet = el('settingsSheet');
+    const sheetClose = el('sheetClose');
+    const sheetDone = el('sheetDone');
+    const sheetTranspose = el('sheetTranspose');
+    const sheetRefVolume = el('sheetRefVolume');
+    const sheetCalibrate = el('sheetCalibrate');
+
+    // Синхронизация значений с основными элементами
+    function syncSettingsSheet() {
+        sheetTranspose.value = transpose;
+        sheetRefVolume.value = el('refVolume').value;
+        el('sheetTransposeValue').textContent = transpose;
+        el('sheetRefVolumeValue').textContent = el('refVolume').value + '%';
+    }
+
+    function openSettingsSheet() {
+        syncSettingsSheet();
+        settingsSheet.hidden = false;
+    }
+
+    function closeSettingsSheet() {
+        settingsSheet.hidden = true;
+    }
+
+    // Открытие по кнопке ⚙
+    const gearBtn = el('gearBtn');
+    if (gearBtn) gearBtn.addEventListener('click', openSettingsSheet);
+    sheetClose.addEventListener('click', closeSettingsSheet);
+    sheetDone.addEventListener('click', closeSettingsSheet);
+
+    // Слайдеры sheet
+    sheetTranspose.addEventListener('input', e => {
+        el('autoPitch').checked = false;
+        transpose = parseInt(e.target.value);
+        el('transposeValue').textContent = transpose;
+        el('sheetTransposeValue').textContent = transpose;
+        el('transpose').value = transpose;
+        selectPart();
+    });
+
+    sheetRefVolume.addEventListener('input', e => {
+        el('refVolume').value = e.target.value;
+        el('refVolumeValue').textContent = e.target.value + '%';
+        el('sheetRefVolumeValue').textContent = e.target.value + '%';
+        if (referenceGain) {
+            referenceGain.gain.setTargetAtTime(Number(e.target.value) / 100, audioContext.currentTime, 0.01);
+        }
+    });
+
+    // Калибровка из sheet — та же логика, что у btnCalibrate
+    sheetCalibrate.addEventListener('click', async () => {
+        el('cardsTab').disabled = true;
+        try {
+            await setupMic();
+            await audioContext.resume();
+            await calibrate();
+        } catch (e) {
+            el('cardsTab').disabled = false;
+            alert('Не удалось получить доступ к микрофону: ' + e.message);
+            return;
+        }
+        closeSettingsSheet();
     });
 
     loadChant().catch(e => setStatus(e.message, 'bad'));

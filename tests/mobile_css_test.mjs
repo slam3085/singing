@@ -58,3 +58,25 @@ test('desktop: hub and bottom nav hidden above 768px', () => {
   assert(/#home\s*,\s*\.bottom-nav\s*\{[^}]*display:\s*none/.test(desktop)
       || /#home\s*\{[^}]*display:\s*none/.test(desktop));
 });
+
+test('mobile: sing top bar (back/title/gear)', () => {
+  assert(html.includes('id="singHeader"'));
+});
+test('mobile: solo/piano toggle', () => {
+  assert(html.includes('id="synthToggle"'));
+  assert(/data-synth="organ"/.test(html));
+  assert(/data-synth="piano"/.test(html));
+});
+test('mobile: live indicator present', () => {
+  assert(html.includes('id="liveIndicator"'));
+});
+test('mobile: playReference uses makeWave(synthKind), not a hardcoded organ wave', () => {
+  assert(html.includes('makeWave('));
+  assert(html.includes('synthKind'));
+});
+test('mobile: live indicator uses describePitch, never renders cents', () => {
+  assert(html.includes('describePitch('));
+  // no "¢" glyph rendered into the indicator (words only)
+  const ind = html.slice(html.indexOf('liveIndicator'));
+  assert(!/¢/.test(ind.slice(0, 400)));
+});

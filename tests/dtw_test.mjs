@@ -1,11 +1,9 @@
 // Тесты DTW для знаменного тренажёра.
 // Запуск: deno run --allow-read --allow-write tests/dtw_test.mjs
 import { readFileSync } from "node:fs";
+import { extractScript } from "./helpers.mjs";
 
-const html = readFileSync("index.html", "utf8");
-const m = html.match(/<script>([\s\S]*?)<\/script>/);
-if (!m) throw new Error("no <script> in index.html");
-const script = m[1];
+const script = extractScript(readFileSync("index.html", "utf8"));
 
 function pick(name) {
   const start = script.indexOf("function " + name + "(");
