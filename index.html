@@ -869,7 +869,8 @@
                     el('calibrationStatus').textContent = 'Слышу ' + Math.round(freq) + ' Гц';
                 }
             }
-            if (ms < 3000) return requestAnimationFrame(tick);
+            if (ms < 3000) { closeSettingsSheet(); return requestAnimationFrame(tick); }
+            closeSettingsSheet();
             lockControls(false);
             const profile = voiceProfile(data);
             if (!profile) {
