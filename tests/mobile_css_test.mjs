@@ -99,5 +99,6 @@ test('mobile: advanced controls moved out of the main flow into the settings she
   const media = html.slice(html.indexOf('@media (max-width: 768px)'));
   assert(/#settingsSheet\s*\{[^}]*bottom:\s*calc\(56px/.test(media));
   assert(/\.container > \.controls,\s*\.calibration-box\s*\{[^}]*display:\s*none/.test(media));
+  assert(/#refVolumeGroup\s*\{[^}]*display:\s*block/.test(media));
   assert(html.includes("scrollIntoView({behavior:'smooth'") && html.includes("block:'center'"));
 });
