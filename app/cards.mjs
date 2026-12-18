@@ -14,7 +14,7 @@ const tasks = {
     book:'Свободный разбор · без изменения расписания'
 };
 const markExamples = {m:'paraklit',p:'light',r:'eye'};
-let data, pieces, current, timer, notes, mode, cardKey, loading;
+let data, pieces, current, timer, notes, mode, cardKey, loading, currentTask;
 const task = el('task'), entry = el('entry');
 const glyph = id => data.signs[id].codepoints.map(cpToChar).join('');
 const text = (id,value) => el(id).textContent = value;
@@ -56,7 +56,7 @@ function nextCard() {
     if (!data) return;
     stop();
     clearTimeout(timer);
-    mode = task.value;
+    mode = currentTask || task.value;
     const book = mode === 'book';
     const ids = mode === 'mark' ? Object.keys(marks) :
         mode === 'ear' ? ['stop','eye','dove'] : Object.keys(data.signs);
@@ -90,7 +90,8 @@ function nextCard() {
     const mark = marks[current];
     notes = mark ? [] : exercise(current,data);
     if (mode !== 'ear') text('symbol',mark ? glyph(markExamples[current])+cpToChar(data.marks[current][3]) : glyph(current));
-    if (book) reveal();
+    syncTaskChips();
+    if (book) { reveal(); return; }
 }
 
 function graph() {
@@ -215,7 +216,20 @@ el('slow').onclick = ()=>play(notes,{slow:true});
 el('cue').onclick = ()=>play(mode==='voice' ? [{...notes[0],beats:2}] : notes);
 el('tryVoice').onclick = ()=>play(notes,{voice:true});
 el('octave').onchange = ()=>{stop(); text('feedback','')};
-task.onchange = entry.onchange = nextCard;
+task.onchange = () => { currentTask = null; syncTaskChips(); nextCard(); };
+entry.onchange = nextCard;
+function syncTaskChips() {
+    const chips = el('taskChips').querySelectorAll('button');
+    chips.forEach(b => b.classList.toggle('on', b.dataset.task === currentTask));
+}
+el('taskChips').querySelectorAll('button').forEach(button => {
+    button.onclick = () => {
+        currentTask = button.dataset.task;
+        task.value = currentTask;
+        syncTaskChips();
+        nextCard();
+    };
+});
 function initCards() {
     if (!data) loadCards();
     else if (el('answer').hidden) nextCard();

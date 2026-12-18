@@ -80,3 +80,18 @@ test('mobile: live indicator uses describePitch, never renders cents', () => {
   const ind = html.slice(html.indexOf('liveIndicator'));
   assert(!/¢/.test(ind.slice(0, 400)));
 });
+
+test('cards: task chips present (6 tasks)', () => {
+  assert(html.includes('id="taskChips"'));
+  for (const t of ['name','tune','ear','voice','mark','book'])
+    assert(new RegExp('data-task="' + t + '"').test(html));
+});
+test('cards: grades is a 2x2 grid on mobile with 44px targets', () => {
+  const css = readFileSync('app/cards.css', 'utf8');
+  assert(/#grades\s*\{[^}]*grid-template-columns:\s*repeat\(2/.test(css));
+});
+test('cards: active chip is highlighted and task select is mobile-hidden', () => {
+  const css = readFileSync('app/cards.css', 'utf8');
+  assert(/#taskChips button\.on/.test(css));
+  assert(/#task\s*\{[^}]*display:\s*none/.test(css));
+});

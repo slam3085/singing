@@ -14,7 +14,15 @@
 #grades button { padding:10px 2px; color:#623b2d; background:#efeade }
 #grades button:hover, #grades button:focus-visible { background:#963321; color:white }
 #grades small { display:block; font-weight:400; margin-top:4px }
-@media(max-width:540px) { #grades { grid-template-columns:repeat(2,1fr) } }
+@media(max-width:768px) {
+  #grades { grid-template-columns:repeat(2,1fr) }
+  #grades button { min-height:44px }
+  #task { display:none }
+  #taskChips { display:flex; flex-wrap:wrap; gap:6px }
+  #taskChips button { min-height:36px; padding:8px 12px; border-radius:16px; border:1px solid #d4cfc0; background:#fffdf6; font:14px system-ui; color:#35302c; cursor:pointer }
+  #taskChips button.on { background:#963321; color:white; border-color:#963321 }
+}
+@media(min-width:769px) { #taskChips { display:none } }
 #cards { margin-top:20px }
 #cards article { padding:18px clamp(12px,4vw,32px) }
 #cards .tools { margin-top:14px; justify-content:flex-start; gap:12px }
