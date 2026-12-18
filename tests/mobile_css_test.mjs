@@ -95,3 +95,9 @@ test('cards: active chip is highlighted and task select is mobile-hidden', () =>
   assert(/#taskChips button\.on/.test(css));
   assert(/#task\s*\{[^}]*display:\s*none/.test(css));
 });
+test('mobile: advanced controls moved out of the main flow into the settings sheet', () => {
+  const media = html.slice(html.indexOf('@media (max-width: 768px)'));
+  assert(/#settingsSheet\s*\{[^}]*bottom:\s*calc\(56px/.test(media));
+  assert(/\.container > \.controls,\s*\.calibration-box\s*\{[^}]*display:\s*none/.test(media));
+  assert(html.includes("scrollIntoView({behavior:'smooth'") && html.includes("block:'center'"));
+});

@@ -233,6 +233,9 @@
             .sheet-body .control-group { display: flex; flex-direction: column; gap: 8px; }
             .sheet-body input[type="range"] { width: 100%; height: 36px; }
             .sheet-body .btn { min-height: 44px; }
+            #settingsSheet { bottom: calc(56px + env(safe-area-inset-bottom)); }
+            .container > .controls, .calibration-box { display: none; }
+            .sing-title { font-size: 16px; }
             .sing-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; font: 18px Georgia; color: #262b33; }
             .sing-back, .sing-gear { background: none; border: none; font-size: 24px; cursor: pointer; color: #963321; min-width: 44px; min-height: 44px; }
             .synth-toggle { display: flex; gap: 0; margin: 8px 0; }
@@ -846,6 +849,7 @@
         el('btnStop').disabled = true;
         const box = document.getElementById('calibrationBox');
         box.style.display = 'block';
+        box.scrollIntoView({behavior:'smooth', block:'center'});
         document.getElementById('calibrationStatus').textContent = 'Поём!';
         const fill = document.getElementById('calibrationFill');
         const t0 = performance.now();
