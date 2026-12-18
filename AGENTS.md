@@ -127,6 +127,28 @@ Web-тренажер старообрядческого знаменного п�
 
 ## Сервер
 
-`python3 -m http.server 8000` из корня проекта.
-Демо: `http://localhost:8000/znamenny/index.html`
-Основной тренажер: `http://localhost:8000`
+Два сервера (оба на `0.0.0.0`, чтобы iPhone подключался по Wi-Fi, IP `192.168.1.132`):
+
+- **HTTPS** — для микрофона (нужен secure context): `python3 serve-https.py` → порт **8443**, самоподписанный сертификат в `.certs/`
+- **HTTP** — без микрофона (быстро проверить): `python3 -m http.server 8080 --bind 0.0.0.0` → порт **8080**
+- Демо: `http://localhost:8080/znamenny/index.html`
+
+Адреса с телефона:
+- `https://192.168.1.132:8443` — тренажер с микрофоном (принять предупреждение о сертификате)
+- `http://192.168.1.132:8080` — тренажер без микрофона
+
+### Правило: после любых правок перезапускать серверы
+
+После **любого** изменения `index.html`, `sw.js`, `manifest.json`, иконок или JS —
+**обязательно** перезапустить оба сервера (убить старые PIDs, запустить заново),
+чтобы изменения подхватились:
+
+```sh
+pkill -f serve-https.py; pkill -f "http.server 8080"
+cd /path/to/project
+(python3 serve-https.py > /tmp/https-serve.log 2>&1 &)
+(python3 -m http.server 8080 --bind 0.0.0.0 > /tmp/http-serve.log 2>&1 &)
+```
+
+Проверить: `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8080/` → 200,
+и `curl -sk -o /dev/null -w "%{http_code}" https://127.0.0.1:8443/` → 200.

@@ -358,6 +358,7 @@
 
     // ===== Состояние =====
     let chant = null;
+    let scale = null;
     let audioContext = null;
     let analyser = null;
     let micStream = null;
@@ -448,6 +449,10 @@
     const el = id => document.getElementById(id);
     function allSigns() { return chant.phrases.flatMap(p => p.signs); }
     async function loadChant() {
+        if (!scale) {
+            const kr = await fetch('./znamenny/knowledge.json');
+            if (kr.ok) scale = (await kr.json()).scale;
+        }
         const slug = el('piece').value;
         const res = await fetch('./znamenny/' + slug + '.json');
         if (!res.ok) throw new Error('Не удалось открыть песнопение');
@@ -514,7 +519,7 @@
                 const start = units * sec;
                 units += note.durationUnits;
                 events.push({start, end: units * sec, index, midi: note.midi + transpose,
-                    signId: sign.id, noteId: note.id, isPause: false});
+                    degree: note.degree, signId: sign.id, noteId: note.id, isPause: false});
             }
         });
         duration = units * sec;
@@ -917,6 +922,17 @@
     }
 
     // ===== График =====
+    function midiToDegree(m) {
+        // m — абсолютный midi (с транспозицией). Возвращаем ближайшую ступень 1..12.
+        if (!scale) return null;
+        const mNoTr = m - transpose;
+        let best = null, bestD = Infinity;
+        for (const s of scale) {
+            const d = Math.abs(s.midiExample - mNoTr);
+            if (d < bestD) { bestD = d; best = s.degree; }
+        }
+        return best;
+    }
     function drawGraph(nowT) {
         const canvas = document.getElementById('pitchCanvas');
         const ctx = canvas.getContext('2d');
@@ -924,44 +940,60 @@
         ctx.clearRect(0, 0, W, H);
 
         const minT = 0, maxT = duration;
-        let minMidi = 50, maxMidi = 80;
-        for (const frames of [events, userFrames]) {
-            for (const frame of frames) {
-                if (!Number.isFinite(frame.midi)) continue;
-                minMidi = Math.min(minMidi, Math.floor(frame.midi) - 2);
-                maxMidi = Math.max(maxMidi, Math.ceil(frame.midi) + 2);
-            }
+        // Ось Y — по ступеням звукоряда, диапазон = только эталон (events) + отступ 1.
+        let minDeg = 1, maxDeg = 12;
+        if (events.length) {
+            minDeg = Math.max(1, Math.min(...events.map(e => e.degree)) - 1);
+            maxDeg = Math.min(12, Math.max(...events.map(e => e.degree)) + 1);
         }
+        if (maxDeg - minDeg < 1) maxDeg = Math.min(12, minDeg + 1);
         const x = t => (t - minT) / (maxT - minT) * W;
-        const y = m => H - (m - minMidi) / (maxMidi - minMidi) * H;
+        // degree → y: ступень minDeg внизу, maxDeg наверху.
+        const y = d => H - (d - minDeg) / (maxDeg - minDeg) * H;
+        const yClamped = d => Math.min(H, Math.max(0, y(Math.min(maxDeg, Math.max(minDeg, d)))));
 
-        // Горизонтальные отрезки заканчиваются точно на границе нот.
+        // Допустимая полоса вокруг эталона (±50 центов ≈ ±0.5 ступени).
         ctx.fillStyle = 'rgba(150,51,33,0.15)';
-        const band = CENTS_THRESHOLD / 100;
+        const band = 0.5;
         for (const e of events) {
-            ctx.fillRect(x(e.start), y(e.midi+band), x(e.end)-x(e.start),
-                y(e.midi-band)-y(e.midi+band));
+            ctx.fillRect(x(e.start), yClamped(e.degree + band), x(e.end) - x(e.start),
+                yClamped(e.degree - band) - yClamped(e.degree + band));
         }
+        // Эталон
         ctx.strokeStyle = '#963321'; ctx.lineWidth = 2; ctx.beginPath();
         for (const e of events) {
-            ctx.moveTo(x(e.start), y(e.midi));
-            ctx.lineTo(x(e.end), y(e.midi));
+            ctx.moveTo(x(e.start), y(e.degree));
+            ctx.lineTo(x(e.end), y(e.degree));
         }
         ctx.stroke();
 
-        // Пользователь
+        // Пользователь: midi → ближайшая ступень, clamp на границы оси.
         ctx.strokeStyle = '#1565c0'; ctx.lineWidth = 3; ctx.beginPath();
         ctx.lineCap = 'round';
         let started = false;
         for (const u of userFrames) {
             if (u.midi === null) { started = false; continue; }
-            const px = x(u.t), py = y(u.midi);
+            const deg = midiToDegree(u.midi);
+            if (deg == null) { started = false; continue; }
+            const px = x(u.t), py = yClamped(deg);
             if (!started) { ctx.moveTo(px, py); started = true; }
-            // Даже один кадр между паузами виден как точка.
             ctx.lineTo(px, py);
         }
         ctx.stroke();
         ctx.lineCap = 'butt';
+
+        // Подпись оси Y: ступени звукоряда (имена из knowledge.json.scale).
+        if (scale) {
+            ctx.fillStyle = '#80422d';
+            ctx.font = '14px -apple-system, system-ui, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            for (const s of scale) {
+                if (s.degree < minDeg || s.degree > maxDeg) continue;
+                const yy = y(s.degree);
+                ctx.fillText(s.name, 4, yy);
+            }
+        }
 
         // Текущая позиция
         if (nowT !== undefined) {
