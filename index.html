@@ -1148,6 +1148,8 @@
         el('home').hidden = (name !== 'home');
         el('sing').hidden = (name !== 'sing');
         el('cards').hidden = (name !== 'cards');
+        // При входе в карточки инициализируем колоду (загружаем данные / следующая карточка)
+        if (name === 'cards' && window.__initCards) window.__initCards();
         // Обновляем active-класс в нижней навигации
         document.querySelectorAll('.bottom-nav button').forEach(b =>
             b.classList.toggle('on', b.dataset.nav === name));

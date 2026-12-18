@@ -216,6 +216,11 @@ el('cue').onclick = ()=>play(mode==='voice' ? [{...notes[0],beats:2}] : notes);
 el('tryVoice').onclick = ()=>play(notes,{voice:true});
 el('octave').onchange = ()=>{stop(); text('feedback','')};
 task.onchange = entry.onchange = nextCard;
+function initCards() {
+    if (!data) loadCards();
+    else if (el('answer').hidden) nextCard();
+}
+window.__initCards = initCards;
 function switchSection(cards) {
     // Единая точка переключения: останавливает запись/воспроизведение и
     // синхронизирует нижнюю навигацию (mobile).
@@ -225,8 +230,7 @@ function switchSection(cards) {
     if (!cards) {
         stop(); text('feedback','');
         if (chant) drawGraph();
-    } else if (!data) loadCards();
-    else if (el('answer').hidden) nextCard();
+    } else initCards();
 }
 el('cardsTab').disabled = false;
 el('cardsTab').onclick = () => switchSection(true);
