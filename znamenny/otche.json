@@ -1,0 +1,2509 @@
+{
+  "id": "otche",
+  "title": "Отче наш",
+  "tradition": "псаломская погласица · чтение",
+  "verification": "manual_required",
+  "source": {
+    "file": "sources/grigoriev.pdf",
+    "page": 108,
+    "sha256": "3434c6c449b2e4a7759bdb72ea2fffc71dbc4246d9231c2e282a7dd096385e72",
+    "annotator": null
+  },
+  "playback": {
+    "secondsPerUnit": 0.12
+  },
+  "phrases": [
+    {
+      "id": "p1",
+      "text": "Отче наш, Иже еси на небесех,",
+      "signs": [
+        {
+          "id": "s1",
+          "name": "Параклит с отсечкой",
+          "rule": "p",
+          "mark": "7",
+          "token": "p7/",
+          "turnApplied": false,
+          "syllable": "От",
+          "bbox": [
+            328,
+            1336,
+            464,
+            1441
+          ],
+          "sprite": 0,
+          "notes": [
+            {
+              "id": "n1-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s2",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "че",
+          "bbox": [
+            464,
+            1336,
+            558,
+            1441
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n2-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s3",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "наш",
+          "bbox": [
+            558,
+            1336,
+            743,
+            1441
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n3-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s4",
+          "name": "Крюк светлый с отсечкой",
+          "rule": "l",
+          "mark": "8",
+          "token": "l8/",
+          "turnApplied": false,
+          "syllable": "И",
+          "bbox": [
+            743,
+            1336,
+            856,
+            1441
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n4-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s5",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7/",
+          "turnApplied": false,
+          "syllable": "же",
+          "bbox": [
+            856,
+            1336,
+            936,
+            1441
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n5-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s6",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "е",
+          "bbox": [
+            936,
+            1336,
+            1004,
+            1441
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n6-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s7",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "си",
+          "bbox": [
+            1004,
+            1336,
+            1111,
+            1441
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n7-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s8",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "на",
+          "bbox": [
+            1111,
+            1336,
+            1211,
+            1441
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n8-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s9",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "не",
+          "bbox": [
+            1211,
+            1336,
+            1285,
+            1441
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n9-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s10",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "бе",
+          "bbox": [
+            1285,
+            1336,
+            1371,
+            1441
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n10-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s11",
+          "name": "Статья простая",
+          "rule": "a",
+          "mark": "r",
+          "token": "ar",
+          "turnApplied": false,
+          "syllable": "сѣх",
+          "bbox": [
+            1371,
+            1336,
+            1453,
+            1441
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n11-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ],
+      "breathAfter": false
+    },
+    {
+      "id": "p2",
+      "text": "Да святится имя Твое, да приидет Царствие Твое,",
+      "signs": [
+        {
+          "id": "s12",
+          "name": "Запятая с отсечкой",
+          "rule": "c",
+          "mark": "5",
+          "token": "c5/",
+          "turnApplied": false,
+          "syllable": "да",
+          "bbox": [
+            308,
+            1502,
+            441,
+            1586
+          ],
+          "sprite": 6,
+          "notes": [
+            {
+              "id": "n12-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s13",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "свя",
+          "bbox": [
+            441,
+            1502,
+            560,
+            1586
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n13-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s14",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "7",
+          "token": "k7/",
+          "turnApplied": false,
+          "syllable": "тит",
+          "bbox": [
+            560,
+            1502,
+            688,
+            1586
+          ],
+          "sprite": 7,
+          "notes": [
+            {
+              "id": "n14-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s15",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "ся",
+          "bbox": [
+            688,
+            1502,
+            770,
+            1586
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n15-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s16",
+          "name": "Крюк светлый с отсечкой",
+          "rule": "l",
+          "mark": "8",
+          "token": "l8/",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            770,
+            1502,
+            858,
+            1586
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n16-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s17",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7/",
+          "turnApplied": false,
+          "syllable": "мя",
+          "bbox": [
+            858,
+            1502,
+            963,
+            1586
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n17-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s18",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "Тво",
+          "bbox": [
+            963,
+            1502,
+            1098,
+            1586
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n18-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s19",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "е",
+          "bbox": [
+            1098,
+            1502,
+            1230,
+            1586
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n19-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s20",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "да",
+          "bbox": [
+            1230,
+            1502,
+            1324,
+            1586
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n20-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s21",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "при",
+          "bbox": [
+            1324,
+            1502,
+            1420,
+            1586
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n21-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s22",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            1420,
+            1502,
+            1531,
+            1586
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n22-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s23",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "дет",
+          "bbox": [
+            1531,
+            1502,
+            1638,
+            1586
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n23-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s24",
+          "name": "Крюк светлый с отсечкой",
+          "rule": "l",
+          "mark": "8",
+          "token": "l8/",
+          "turnApplied": false,
+          "syllable": "Цар",
+          "bbox": [
+            302,
+            1646,
+            439,
+            1730
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n24-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s25",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7/",
+          "turnApplied": false,
+          "syllable": "стви",
+          "bbox": [
+            439,
+            1646,
+            546,
+            1730
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n25-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s26",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "е",
+          "bbox": [
+            546,
+            1646,
+            669,
+            1730
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n26-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s27",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "Тво",
+          "bbox": [
+            669,
+            1646,
+            764,
+            1730
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n27-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s28",
+          "name": "Статья простая",
+          "rule": "a",
+          "mark": "r",
+          "token": "ar",
+          "turnApplied": false,
+          "syllable": "е",
+          "bbox": [
+            764,
+            1646,
+            827,
+            1730
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n28-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ],
+      "breathAfter": false
+    },
+    {
+      "id": "p3",
+      "text": "Да будет воля Твоя, яко на небеси и на земли.",
+      "signs": [
+        {
+          "id": "s29",
+          "name": "Запятая с отсечкой",
+          "rule": "c",
+          "mark": "5",
+          "token": "c5/",
+          "turnApplied": false,
+          "syllable": "да",
+          "bbox": [
+            304,
+            1785,
+            415,
+            1870
+          ],
+          "sprite": 6,
+          "notes": [
+            {
+              "id": "n29-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s30",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "7",
+          "token": "k7/",
+          "turnApplied": false,
+          "syllable": "бу",
+          "bbox": [
+            415,
+            1785,
+            532,
+            1870
+          ],
+          "sprite": 7,
+          "notes": [
+            {
+              "id": "n30-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s31",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "дет",
+          "bbox": [
+            532,
+            1785,
+            679,
+            1870
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n31-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s32",
+          "name": "Крюк светлый с отсечкой",
+          "rule": "l",
+          "mark": "8",
+          "token": "l8/",
+          "turnApplied": false,
+          "syllable": "во",
+          "bbox": [
+            679,
+            1785,
+            774,
+            1870
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n32-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s33",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7/",
+          "turnApplied": false,
+          "syllable": "ля",
+          "bbox": [
+            774,
+            1785,
+            883,
+            1870
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n33-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s34",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "Тво",
+          "bbox": [
+            883,
+            1785,
+            1028,
+            1870
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n34-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s35",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "я",
+          "bbox": [
+            1028,
+            1785,
+            1139,
+            1870
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n35-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s36",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "я",
+          "bbox": [
+            1139,
+            1785,
+            1244,
+            1870
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n36-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s37",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "ко",
+          "bbox": [
+            1244,
+            1785,
+            1312,
+            1870
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n37-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s38",
+          "name": "Крюк светлый с отсечкой",
+          "rule": "l",
+          "mark": "8",
+          "token": "l8/",
+          "turnApplied": false,
+          "syllable": "на",
+          "bbox": [
+            1312,
+            1785,
+            1427,
+            1870
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n38-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s39",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7/",
+          "turnApplied": false,
+          "syllable": "не",
+          "bbox": [
+            1427,
+            1785,
+            1517,
+            1870
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n39-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s40",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "бе",
+          "bbox": [
+            1517,
+            1785,
+            1589,
+            1870
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n40-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s41",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "си",
+          "bbox": [
+            1589,
+            1785,
+            1661,
+            1870
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n41-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s42",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            1661,
+            1785,
+            1745,
+            1870
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n42-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s43",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "на",
+          "bbox": [
+            275,
+            1933,
+            406,
+            2013
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n43-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s44",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "зем",
+          "bbox": [
+            406,
+            1933,
+            519,
+            2013
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n44-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s45",
+          "name": "Статья простая",
+          "rule": "a",
+          "mark": "r",
+          "token": "ar",
+          "turnApplied": false,
+          "syllable": "ли",
+          "bbox": [
+            519,
+            1933,
+            616,
+            2013
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n45-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ],
+      "breathAfter": false
+    },
+    {
+      "id": "p4",
+      "text": "Хлеб наш насущный даждь нам днесь,",
+      "signs": [
+        {
+          "id": "s46",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "Хлѣб",
+          "bbox": [
+            339,
+            2065,
+            528,
+            2153
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n46-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s47",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "наш",
+          "bbox": [
+            528,
+            2065,
+            778,
+            2153
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n47-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s48",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "на",
+          "bbox": [
+            778,
+            2065,
+            870,
+            2153
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n48-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s49",
+          "name": "Крюк светлый с отсечкой",
+          "rule": "l",
+          "mark": "8",
+          "token": "l8/",
+          "turnApplied": false,
+          "syllable": "су",
+          "bbox": [
+            870,
+            2065,
+            965,
+            2153
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n49-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s50",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7/",
+          "turnApplied": false,
+          "syllable": "щны",
+          "bbox": [
+            965,
+            2065,
+            1059,
+            2153
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n50-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s51",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            1059,
+            2065,
+            1152,
+            2153
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n51-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s52",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "даждь",
+          "bbox": [
+            1152,
+            2065,
+            1408,
+            2153
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n52-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s53",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "намъ",
+          "bbox": [
+            1408,
+            2065,
+            1628,
+            2153
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n53-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s54",
+          "name": "Статья простая",
+          "rule": "a",
+          "mark": "r",
+          "token": "ar",
+          "turnApplied": false,
+          "syllable": "днесь",
+          "bbox": [
+            1628,
+            2065,
+            1735,
+            2153
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n54-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ],
+      "breathAfter": false
+    },
+    {
+      "id": "p5",
+      "text": "И остави нам долги наша, якоже и мы оставляем должником нашим.",
+      "signs": [
+        {
+          "id": "s55",
+          "name": "Запятая с отсечкой",
+          "rule": "c",
+          "mark": "5",
+          "token": "c5/",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            267,
+            2218,
+            369,
+            2301
+          ],
+          "sprite": 6,
+          "notes": [
+            {
+              "id": "n55-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s56",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "о",
+          "bbox": [
+            369,
+            2218,
+            452,
+            2301
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n56-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s57",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "7",
+          "token": "k7/",
+          "turnApplied": false,
+          "syllable": "ста",
+          "bbox": [
+            452,
+            2218,
+            573,
+            2301
+          ],
+          "sprite": 7,
+          "notes": [
+            {
+              "id": "n57-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s58",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "ви",
+          "bbox": [
+            573,
+            2218,
+            669,
+            2301
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n58-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s59",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "нам",
+          "bbox": [
+            669,
+            2218,
+            866,
+            2301
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n59-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s60",
+          "name": "Крюк светлый с отсечкой",
+          "rule": "l",
+          "mark": "8",
+          "token": "l8/",
+          "turnApplied": false,
+          "syllable": "дол",
+          "bbox": [
+            866,
+            2218,
+            979,
+            2301
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n60-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s61",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7/",
+          "turnApplied": false,
+          "syllable": "ги",
+          "bbox": [
+            979,
+            2218,
+            1088,
+            2301
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n61-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s62",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "на",
+          "bbox": [
+            1088,
+            2218,
+            1232,
+            2301
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n62-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s63",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "ша",
+          "bbox": [
+            1232,
+            2218,
+            1306,
+            2301
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n63-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s64",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "я",
+          "bbox": [
+            1306,
+            2218,
+            1420,
+            2301
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n64-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s65",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "ко",
+          "bbox": [
+            1420,
+            2218,
+            1501,
+            2301
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n65-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s66",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "же",
+          "bbox": [
+            1501,
+            2218,
+            1581,
+            2301
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n66-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s67",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            1581,
+            2218,
+            1679,
+            2301
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n67-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s68",
+          "name": "Крюк светлый с отсечкой",
+          "rule": "l",
+          "mark": "8",
+          "token": "l8/",
+          "turnApplied": false,
+          "syllable": "мы",
+          "bbox": [
+            269,
+            2354,
+            400,
+            2440
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n68-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s69",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "о",
+          "bbox": [
+            400,
+            2354,
+            503,
+            2440
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n69-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s70",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "став",
+          "bbox": [
+            503,
+            2354,
+            610,
+            2440
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n70-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s71",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "ля",
+          "bbox": [
+            610,
+            2354,
+            739,
+            2440
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n71-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s72",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "ем",
+          "bbox": [
+            739,
+            2354,
+            901,
+            2440
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n72-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s73",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "дол",
+          "bbox": [
+            901,
+            2354,
+            1012,
+            2440
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n73-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s74",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "жни",
+          "bbox": [
+            1012,
+            2354,
+            1182,
+            2440
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n74-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s75",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "ком",
+          "bbox": [
+            1182,
+            2354,
+            1347,
+            2440
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n75-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s76",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "на",
+          "bbox": [
+            1347,
+            2354,
+            1509,
+            2440
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n76-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s77",
+          "name": "Статья простая",
+          "rule": "a",
+          "mark": "r",
+          "token": "ar",
+          "turnApplied": false,
+          "syllable": "шим",
+          "bbox": [
+            1509,
+            2354,
+            1593,
+            2440
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n77-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ],
+      "breathAfter": false
+    },
+    {
+      "id": "p6",
+      "text": "И не введи нас во искушение, но избави нас от лукаваго.",
+      "signs": [
+        {
+          "id": "s78",
+          "name": "Запятая с отсечкой",
+          "rule": "c",
+          "mark": "5",
+          "token": "c5/",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            273,
+            2496,
+            384,
+            2582
+          ],
+          "sprite": 6,
+          "notes": [
+            {
+              "id": "n78-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s79",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "не",
+          "bbox": [
+            384,
+            2496,
+            523,
+            2582
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n79-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s80",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "вве",
+          "bbox": [
+            523,
+            2496,
+            608,
+            2582
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n80-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s81",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "7",
+          "token": "k7/",
+          "turnApplied": false,
+          "syllable": "ди",
+          "bbox": [
+            608,
+            2496,
+            729,
+            2582
+          ],
+          "sprite": 7,
+          "notes": [
+            {
+              "id": "n81-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s82",
+          "name": "Крюк простой с отсечкой",
+          "rule": "k",
+          "mark": "r",
+          "token": "kr/",
+          "turnApplied": false,
+          "syllable": "нас",
+          "bbox": [
+            729,
+            2496,
+            881,
+            2582
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n82-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s83",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "во",
+          "bbox": [
+            881,
+            2496,
+            987,
+            2582
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n83-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s84",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "ис",
+          "bbox": [
+            987,
+            2496,
+            1061,
+            2582
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n84-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s85",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "ку",
+          "bbox": [
+            1061,
+            2496,
+            1162,
+            2582
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n85-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s86",
+          "name": "Крюк светлый с отсечкой",
+          "rule": "l",
+          "mark": "8",
+          "token": "l8/",
+          "turnApplied": false,
+          "syllable": "ше",
+          "bbox": [
+            1162,
+            2496,
+            1269,
+            2582
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n86-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s87",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7/",
+          "turnApplied": false,
+          "syllable": "ни",
+          "bbox": [
+            1269,
+            2496,
+            1338,
+            2582
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n87-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s88",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "е",
+          "bbox": [
+            1338,
+            2496,
+            1459,
+            2582
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n88-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s89",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "но",
+          "bbox": [
+            1459,
+            2496,
+            1597,
+            2582
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n89-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s90",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "из",
+          "bbox": [
+            216,
+            2639,
+            324,
+            2723
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n90-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s91",
+          "name": "Запятая с отсечкой",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6/",
+          "turnApplied": false,
+          "syllable": "ба",
+          "bbox": [
+            324,
+            2639,
+            417,
+            2723
+          ],
+          "sprite": 8,
+          "notes": [
+            {
+              "id": "n91-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s92",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "ви",
+          "bbox": [
+            417,
+            2639,
+            515,
+            2723
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n92-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s93",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "нас",
+          "bbox": [
+            515,
+            2639,
+            630,
+            2723
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n93-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s94",
+          "name": "Запятая с отсечкой",
+          "rule": "c",
+          "mark": "5",
+          "token": "c5/",
+          "turnApplied": false,
+          "syllable": "от",
+          "bbox": [
+            630,
+            2639,
+            749,
+            2723
+          ],
+          "sprite": 6,
+          "notes": [
+            {
+              "id": "n94-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s95",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "6",
+          "token": "s6/",
+          "turnApplied": false,
+          "syllable": "лу",
+          "bbox": [
+            749,
+            2639,
+            833,
+            2723
+          ],
+          "sprite": 9,
+          "notes": [
+            {
+              "id": "n95-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s96",
+          "name": "Крюк светлый с отсечкой",
+          "rule": "l",
+          "mark": "7",
+          "token": "l7/",
+          "turnApplied": false,
+          "syllable": "ка",
+          "bbox": [
+            833,
+            2639,
+            948,
+            2723
+          ],
+          "sprite": 10,
+          "notes": [
+            {
+              "id": "n96-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s97",
+          "name": "Стопица с отсечкой",
+          "rule": "s",
+          "mark": "r",
+          "token": "sr/",
+          "turnApplied": false,
+          "syllable": "ва",
+          "bbox": [
+            948,
+            2639,
+            1033,
+            2723
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n97-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s98",
+          "name": "Крыж",
+          "rule": "x",
+          "mark": "r",
+          "token": "xr",
+          "turnApplied": false,
+          "syllable": "го",
+          "bbox": [
+            1033,
+            2639,
+            1123,
+            2723
+          ],
+          "sprite": 11,
+          "notes": [
+            {
+              "id": "n98-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 12
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ],
+      "breathAfter": false
+    }
+  ]
+}

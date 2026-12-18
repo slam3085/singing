@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Знаменный тренажер</title>
+    <style>
+        @font-face {
+            font-family: "Mezenets";
+            src: url("./Mezenets-Regular.ttf") format("truetype");
+            font-display: swap;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #f8f6ed; color: #262b33;
+            min-height: 100vh; padding: 20px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 { font: 28px Georgia; margin: 8px 0 16px; color: #262b33; }
+        .subtitle { color: #80422d; font-size: 14px; margin-bottom: 16px; }
+
+        /* Режимы */
+        .mode-selector { display: flex; gap: 8px; margin-bottom: 16px; }
+        .mode-btn {
+            background: #e8e4d8; border: none; padding: 10px 20px;
+            font-size: 15px; font-weight: 600; border-radius: 8px;
+            cursor: pointer; transition: all 0.2s; color: #555;
+        }
+        .mode-btn.active { background: #963321; color: #fff; }
+        .mode-btn:hover:not(.active) { background: #d4cfc0; }
+
+        /* Панель управления */
+        .controls {
+            background: #fffdf6; border-radius: 10px; padding: 16px;
+            margin-bottom: 16px; display: flex; flex-wrap: wrap;
+            gap: 16px; align-items: center;
+        }
+        .control-group { display: flex; flex-direction: column; gap: 4px; }
+        .control-label { font-size: 13px; color: #80422d; font-weight: 600; }
+        .control-value { font-size: 16px; font-weight: 700; color: #262b33; }
+        input[type="range"] {
+            -webkit-appearance: none; height: 6px; background: #d4cfc0;
+            border-radius: 3px; outline: none; width: 160px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 18px; height: 18px;
+            background: #963321; border-radius: 50%; cursor: pointer;
+        }
+        .btn {
+            background: #963321; color: #fff; border: none;
+            padding: 10px 24px; font-size: 15px; font-weight: 600;
+            border-radius: 8px; cursor: pointer; transition: all 0.2s;
+        }
+        .btn:hover { background: #7a2a18; }
+        .btn:disabled { background: #ccc; cursor: not-allowed; }
+        .btn.secondary { background: #80422d; }
+        .btn.secondary:hover { background: #66341f; }
+        .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        /* Крюковая запись */
+        .score-display {
+            background: #fffdf6; border-radius: 10px; padding: 20px;
+            margin-bottom: 16px; overflow-x: auto;
+        }
+        .score-line { display: flex; align-items: flex-start; gap: 4px; }
+        .sign-cell {
+            display: flex; flex-direction: column; align-items: center;
+            padding: 8px 10px; border-radius: 8px; cursor: default;
+            border: 2px solid transparent; flex-shrink: 0;
+            min-width: 90px;
+        }
+        .sign-cell.current {
+            border-color: #963321; background: #ffedc8;
+        }
+        .sign-cell.done { opacity: 0.5; }
+        .sign-cell.good { border-color: #4caf50; background: #e8f5e9; }
+        .sign-cell.bad { border-color: #f44336; background: #ffebee; }
+        .sign-glyphs {
+            font-family: "Mezenets"; font-size: 56px; line-height: 1.2;
+            color: #262b33; margin-bottom: 4px;
+        }
+        .sign-syllable { font: 18px Georgia; color: #555; margin-top: 4px; }
+        .sign-name { font-size: 11px; color: #888; margin-top: 2px; }
+        .sign-notes { font-size: 13px; color: #963321; margin-top: 4px; font-weight: 600; }
+
+        /* Текст под знамениями */
+        .text-line {
+            font: 18px Georgia; margin-top: 12px; padding: 8px;
+            background: #f0ede4; border-radius: 6px; color: #555;
+        }
+
+        /* График высоты */
+        .pitch-graph {
+            background: #fffdf6; border-radius: 10px; padding: 16px;
+            margin-bottom: 16px;
+        }
+        .pitch-canvas {
+            width: 100%; height: 200px; background: #f0ede4;
+            border-radius: 8px; display: block;
+        }
+        .pitch-legend { display: flex; gap: 16px; margin-top: 8px; font-size: 13px; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-swatch { width: 20px; height: 4px; border-radius: 2px; }
+
+        /* Статус */
+        .status-bar {
+            background: #fffdf6; border-radius: 10px; padding: 12px 16px;
+            margin-bottom: 16px; font-size: 15px; color: #555;
+            min-height: 40px;
+        }
+        .status-bar.good { color: #2e7d32; }
+        .status-bar.bad { color: #c62828; }
+        .status-bar.info { color: #1565c0; }
+
+        /* Результаты */
+        .results {
+            background: #fffdf6; border-radius: 10px; padding: 20px;
+            margin-bottom: 16px;
+        }
+        .results h2 { font: 20px Georgia; margin-bottom: 12px; color: #262b33; }
+        .score-percent { font-size: 48px; font-weight: 700; margin: 8px 0; color: #963321; }
+        .sign-results { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .sign-result {
+            padding: 8px 12px; border-radius: 6px; font-size: 14px;
+            border: 2px solid;
+        }
+        .sign-result.good { border-color: #4caf50; background: #e8f5e9; color: #2e7d32; }
+        .sign-result.bad { border-color: #f44336; background: #ffebee; color: #c62828; }
+        .sign-result.unknown { border-color: #9e9e9e; background: #f5f5f5; color: #616161; }
+
+        /* Калибровка */
+        .calibration-box {
+            background: #fffdf6; border-radius: 10px; padding: 20px;
+            margin-bottom: 16px; text-align: center;
+        }
+        .calibration-progress {
+            width: 300px; height: 8px; background: #e8e4d8;
+            border-radius: 4px; overflow: hidden; margin: 12px auto;
+        }
+        .calibration-fill {
+            height: 100%; background: #963321; width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* Вспомогательное */
+        .note-name { font-weight: 600; }
+        .degree-name { color: #80422d; font-size: 13px; }
+        .divider { height: 1px; background: #e8e4d8; margin: 12px 0; }
+        .muted { color: #999; font-size: 13px; }
+        .warning {
+            background: #fff3e0; border: 1px solid #ff9800;
+            border-radius: 8px; padding: 10px 14px; font-size: 14px;
+            margin-bottom: 16px; color: #e65100;
+        }
+        select { max-width: 100%; padding: 6px; border: 1px solid #d4cfc0; background:#fffdf6; border-radius:6px; font:inherit; }
+        .controls label { min-width:0; }
+        #part { width: min(320px, 72vw); }
+        .scan { width:96px; height:60px; background-size:960px auto; mix-blend-mode:multiply; }
+        .sign-cell { scroll-margin-inline:30px; }
+        .pitch-legend { flex-wrap:wrap; }
+    </style>
+    <link rel="stylesheet" href="cards.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Знаменный тренажер</h1>
+        <nav class="sections" aria-label="Разделы">
+            <button id="singTab" aria-pressed="true" aria-controls="sing">Караоке</button>
+            <button id="cardsTab" aria-pressed="false" aria-controls="cards" disabled>Карточки</button>
+        </nav>
+        <section id="cards" hidden>
+            <div class="deck"><h2>Основные знамёна</h2><span id="counts"></span></div>
+            <div class="deck tools">
+                <label>Задание <select id="task">
+                    <option value="name">Узнать знамя</option>
+                    <option value="tune">Вспомнить напев</option>
+                    <option value="ear">На слух</option>
+                    <option value="voice">Спеть</option>
+                    <option value="mark">Пометы</option>
+                    <option value="book">Справочник</option>
+                </select></label>
+                <label id="browse" hidden>Открыть <select id="entry"></select></label>
+                <label>Регистр <select id="octave"><option value="-12">Низкий</option><option value="0">Высокий</option></select></label>
+            </div>
+            <article aria-live="polite">
+                <p id="question">Загрузка…</p>
+                <div id="symbol"></div>
+                <div id="practice" hidden>
+                    <button class="btn" id="cue">Послушать</button>
+                    <button class="btn" id="tryVoice">Спеть в микрофон</button>
+                </div>
+                <p id="feedback" role="status"></p>
+                <div id="answer" hidden>
+                    <h2 id="name"></h2>
+                    <p id="reading"></p>
+                    <div id="model">
+                        <p id="rhythm"></p>
+                        <div id="contour"></div>
+                        <div class="listen">
+                            <button class="btn" id="normal">▶ Слушать</button>
+                            <button class="btn secondary" id="slow">Медленно</button>
+                        </div>
+                        <small>Условная высота упражнения · 1 тихая = 2 удара = 2 борзые</small>
+                    </div>
+                    <p id="usage"></p>
+                    <details id="example">
+                        <summary id="exampleName"></summary>
+                        <div id="fragment"></div>
+                        <p id="explain"></p>
+                        <button class="btn secondary" id="playExample">▶ Слушать фрагмент</button>
+                    </details>
+                    <div id="refs"></div>
+                    <div id="grades"></div>
+                </div>
+                <button class="btn" id="reveal" hidden>Показать ответ</button>
+            </article>
+            <p id="storageNote">Прогресс сохраняется в этом браузере.</p>
+            <p>Учебная расшифровка требует сверки с певцом.</p>
+        </section>
+        <section id="sing">
+        <div class="subtitle" id="chantTitle"></div>
+
+        <div class="controls">
+            <label>Материал <select id="piece">
+                <option value="priidite">Приидите, поклонимся</option>
+                <option value="otche">Отче наш · чтение</option>
+                <option value="line-296">Благослови, душе · начало</option>
+            </select></label>
+            <label>Фрагмент <select id="part"></select></label>
+            <a id="source" target="_blank" rel="noopener">Источник</a>
+            <a href="./analysis/">Сверка с хором</a>
+        </div>
+        <div class="warning">Учебная расшифровка. Требуется сверка с певцом. Процент показывает совпадение высоты с этой версией.</div>
+
+        <!-- Выбор режима -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="learn">Разучивание</button>
+            <button class="mode-btn" data-mode="karaoke">Караоке</button>
+        </div>
+
+        <!-- Управление -->
+        <div class="controls">
+            <div class="control-group">
+                <label class="control-label" for="transpose">Высота эталона · полутоны</label>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <input type="range" id="transpose" min="-24" max="12" value="-12" step="1">
+                    <span class="control-value" id="transposeValue">-12</span>
+                </div>
+                <label class="control-label"><input type="checkbox" id="autoPitch" checked> Подстроить при калибровке</label>
+                <span id="targetRange" class="muted"></span>
+            </div>
+            <div class="control-group">
+                <label class="control-label" for="refVolume">Громкость эталона</label>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <input type="range" id="refVolume" min="0" max="100" value="30">
+                    <output class="control-value" id="refVolumeValue" for="refVolume">30%</output>
+                </div>
+            </div>
+            <div class="control-group">
+                <label class="control-label" for="articulation">Звучание эталона</label>
+                <select id="articulation">
+                    <option value="legato" selected>Пение · связно</option>
+                    <option value="separate">Разбор крюков · по нотам</option>
+                </select>
+            </div>
+            <div class="btn-row">
+                <button class="btn" id="btnPlayRef">▶ Слушать эталон</button>
+                <button class="btn secondary" id="btnCalibrate">Калибровка</button>
+                <button class="btn" id="btnStart" disabled>Начать</button>
+                <button class="btn secondary" id="btnStop" disabled>Стоп</button>
+            </div>
+        </div>
+
+        <!-- Калибровка -->
+        <div class="calibration-box" id="calibrationBox" style="display:none;">
+            <div>Тяните «а» 3 секунды на одной удобной высоте. Подстраиваться под орган не нужно.</div>
+            <div class="calibration-progress"><div class="calibration-fill" id="calibrationFill"></div></div>
+            <div id="calibrationStatus" class="muted"></div>
+            <div id="echoStatus" class="muted"></div>
+        </div>
+
+        <!-- Крюковая запись -->
+        <div class="score-display" id="scoreDisplay"></div>
+
+        <!-- Текст -->
+        <div class="text-line" id="textLine"></div>
+
+        <!-- График -->
+        <div class="pitch-graph">
+            <div class="control-label" style="margin-bottom:8px;">Высота голоса</div>
+            <canvas class="pitch-canvas" id="pitchCanvas" width="1000" height="200"></canvas>
+            <div class="pitch-legend">
+                <div class="legend-item"><div class="legend-swatch" style="background:#963321;"></div>Эталон</div>
+                <div class="legend-item"><div class="legend-swatch" style="background:#1565c0;"></div>Ваш голос</div>
+                <div class="legend-item"><div class="legend-swatch" style="background:rgba(150,51,33,0.15);"></div>Допустимое отклонение (±50¢)</div>
+            </div>
+        </div>
+
+        <!-- Статус -->
+        <div class="status-bar" id="statusBar">Готово к работе.</div>
+
+        <!-- Результаты -->
+        <div class="results" id="resultsBox" style="display:none;">
+            <h2>Результат</h2>
+            <div class="score-percent" id="scorePercent"></div>
+            <div class="sign-results" id="signResults"></div>
+            <div class="divider"></div>
+            <div class="btn-row" style="margin-top:12px;">
+                <button class="btn" id="btnRepeat">Повторить</button>
+                <button class="btn secondary" id="btnRepeatBad" style="display:none;">Повторить проблемные</button>
+            </div>
+        </div>
+        </section>
+    </div>
+
+    <script>
+    // ===== Константы =====
+    const A4_FREQ = 440;
+    const CENTS_THRESHOLD = 50;
+    const SMOOTHING_WINDOW = 5;
+    const MIN_CONFIDENCE = 0.6;
+    const DTW_HOP_MS = 25;
+    const DTW_WINDOW_SEC = 0.5;
+    const MAX_DTW_RUN = 2;
+
+    // ===== Состояние =====
+    let chant = null;
+    let audioContext = null;
+    let analyser = null;
+    let micStream = null;
+    let calibratedLevel = null;
+    let transpose = 0;
+
+    let currentMode = 'learn';
+    let isPlaying = false;
+    let isRecording = false;
+    let userFrames = [];
+    let refFrames = [];
+    let currentSignIndex = -1;
+    let recordingStart = 0;
+    let rafId = null;
+    let recordingSignOffset = 0;
+
+    // ===== Утилиты =====
+    function freqToMidi(f) { return 69 + 12 * Math.log2(f / A4_FREQ); }
+    function midiToFreq(m) { return A4_FREQ * Math.pow(2, (m - 69) / 12); }
+    function cpToChar(cp) {
+        return String.fromCodePoint(parseInt(cp.replace('U+', ''), 16));
+    }
+    function signGlyphs(sign) {
+        return sign.glyphs.map(g => g.codepoints.map(cpToChar).join('')).join('');
+    }
+    function noteNames(notes) {
+        const names = ['до','до♯','ре','ре♯','ми','фа','фа♯','соль','соль♯','ля','ля♯','си'];
+        return notes.map(n => {
+            const m = n.midi + transpose;
+            const name = names[m % 12] || String(m);
+            return name;
+        }).join(' · ');
+    }
+    function setStatus(msg, cls) {
+        const el = document.getElementById('statusBar');
+        el.textContent = msg;
+        el.className = 'status-bar ' + (cls || '');
+    }
+
+    // ===== Автокорреляция =====
+    function autoCorrelate(buf, sr) {
+        // Нормируем по энергии перекрытия, чтобы длинные периоды низких
+        // голосов не проигрывали коротким из-за длины окна.
+        const n = buf.length;
+        const maxLag = Math.min(Math.floor(n / 2), Math.ceil(sr / 65) + 1);
+        const first = Math.max(2, Math.floor(sr / 1100));
+        const score = new Float64Array(maxLag + 1);
+        let mean = 0;
+        for (const x of buf) mean += x;
+        mean /= n;
+        let energy = 0;
+        for (let i=0; i<n; i++) {
+            buf[i] -= mean;
+            energy += buf[i] ** 2;
+        }
+        const silence = {freq:-1, confidence:0};
+        if (energy < 1e-10) return silence;
+        let overlap = 2 * energy;
+        for (let lag=1; lag<=maxLag; lag++) {
+            overlap -= buf[lag-1] ** 2 + buf[n-lag] ** 2;
+            if (lag < first-1) continue;
+            let sum = 0;
+            for (let j=0; j<n-lag; j++) sum += buf[j] * buf[j+lag];
+            score[lag] = overlap > 0 ? 2 * sum / overlap : 0;
+        }
+        const peaks = [];
+        let best = 0;
+        for (let i=first; i<maxLag; i++) {
+            if (score[i] > score[i-1] && score[i] >= score[i+1] && score[i] > MIN_CONFIDENCE) {
+                peaks.push(i);
+                best = Math.max(best, score[i]);
+            }
+        }
+        const k = peaks.find(i => score[i] >= best * 0.94);
+        if (!k) return silence;
+        const delta = (score[k-1]-score[k+1]) / (2*(score[k-1]+score[k+1]-2*score[k]));
+        return {freq:sr/(k+delta), confidence:score[k]};
+    }
+
+    function getLevelDbFS(samples) {
+        let s = 0;
+        for (const x of samples) s += x*x;
+        return 20 * Math.log10(Math.max(Math.sqrt(s/samples.length), 1e-8));
+    }
+
+    // ===== Загрузка данных =====
+    let fullChant, events = [], duration = 0, playbackRaf = null;
+    const el = id => document.getElementById(id);
+    function allSigns() { return chant.phrases.flatMap(p => p.signs); }
+    async function loadChant() {
+        const slug = el('piece').value;
+        const res = await fetch('./znamenny/' + slug + '.json');
+        if (!res.ok) throw new Error('Не удалось открыть песнопение');
+        const data = await res.json();
+        if (el('piece').value !== slug) return;
+        fullChant = data;
+        const page = data.source.page;
+        el('source').href = page ? './znamenny/sources/grigoriev.pdf#page=' + page : './obikhod_296.jpg';
+        el('source').textContent = page ? 'Григорьев, с. ' + page : 'Обиход, с. 296';
+        el('part').replaceChildren(new Option('Целиком', 'all'),
+            ...data.phrases.map((p,i) => new Option((i+1) + '. ' + p.text, i)));
+        el('part').disabled = data.phrases.length === 1;
+        selectPart();
+    }
+    function selectPart() {
+        const part = el('part').value;
+        chant = {...fullChant, phrases: part === 'all' ? fullChant.phrases : [fullChant.phrases[Number(part)]]};
+        userFrames = [];
+        recordingSignOffset = 0;
+        currentSignIndex = -1;
+        el('resultsBox').style.display = 'none';
+        renderScore();
+        el('scoreDisplay').scrollLeft = 0;
+        el('textLine').textContent = chant.phrases.map(p => p.text).join(' ');
+        buildRefFrames();
+        const hz = events.map(e => Math.round(midiToFreq(e.midi)));
+        el('targetRange').textContent = 'Эталон ' + Math.min(...hz) + '–' + Math.max(...hz) + ' Гц';
+        el('chantTitle').textContent = chant.title + ' · ' + chant.tradition + ' · ' + Math.round(duration) + ' с';
+        drawGraph();
+        setMode(currentMode);
+    }
+
+    function renderScore() {
+        const box = document.getElementById('scoreDisplay');
+        box.innerHTML = '';
+        const line = document.createElement('div');
+        line.className = 'score-line';
+        allSigns().forEach((sign, i) => {
+            const cell = document.createElement('div');
+            cell.className = 'sign-cell';
+            cell.id = 'sign-' + i;
+            cell.innerHTML = `
+                ${sign.sprite == null ? '<div class="sign-glyphs">' + signGlyphs(sign) + '</div>' :
+                '<div class="scan" style="background-image:url(znamenny/' + chant.id + '.png);background-position:' +
+                (-96*(sign.sprite%10)) + 'px ' + (-60*Math.floor(sign.sprite/10)) + 'px"></div>'}
+                <div class="sign-syllable">${sign.syllable}</div>
+                <div class="sign-name">${sign.name}</div>
+                <div class="sign-notes" id="notes-${i}">${noteNames(sign.notes)}</div>
+            `;
+            cell.title = 'Степени: ' + sign.notes.map(n => n.degree).join(' → ');
+            line.appendChild(cell);
+        });
+        box.appendChild(line);
+    }
+
+    // ===== Эталонные кадры =====
+    function buildRefFrames() {
+        refFrames = [];
+        events = [];
+        let units = 0;
+        const sec = chant.playback.secondsPerUnit;
+        allSigns().forEach((sign, index) => {
+            for (const note of sign.notes) {
+                const start = units * sec;
+                units += note.durationUnits;
+                events.push({start, end: units * sec, index, midi: note.midi + transpose,
+                    signId: sign.id, noteId: note.id, isPause: false});
+            }
+        });
+        duration = units * sec;
+        let i = 0;
+        for (let ms = 0; ms < duration * 1000 - 1e-6; ms += DTW_HOP_MS) {
+            const t = ms / 1000;
+            while (events[i].end <= t + 1e-9) i++;
+            refFrames.push({...events[i], t});
+        }
+    }
+
+    function showPosition(t) {
+        const cur = events.find(e => e.start <= t + 1e-9 && t + 1e-9 < e.end);
+        const idx = cur?.index ?? -1;
+        if (idx !== currentSignIndex) highlightSign(idx);
+        drawGraph(t);
+        return cur;
+    }
+
+    function outputTime() {
+        const stamp = audioContext.getOutputTimestamp?.();
+        if (stamp?.performanceTime > 0)
+            return stamp.contextTime + (performance.now() - stamp.performanceTime) / 1000;
+        return audioContext.currentTime - (audioContext.outputLatency || 0);
+    }
+
+    // ===== Синтез =====
+    let referenceGain = null;
+    let organWave = null;
+    function scheduleVoice(notes, t0, origin) {
+        const osc = audioContext.createOscillator();
+        osc.setPeriodicWave(organWave);
+        const gain = audioContext.createGain();
+        const start = t0 + (notes[0].start - origin);
+        const end = t0 + (notes[notes.length - 1].end - origin);
+        osc.frequency.setValueAtTime(midiToFreq(notes[0].midi), start);
+        gain.gain.setValueAtTime(0, start);
+        gain.gain.linearRampToValueAtTime(0.5, start + 0.025);
+        for (let i = 1; i < notes.length; i++) {
+            const prev = notes[i-1], note = notes[i];
+            const t = t0 + (note.start - origin);
+            // Одна непрерывная волна. Середина перехода совпадает с границей нот.
+            if (note.midi !== prev.midi) {
+                osc.frequency.setValueAtTime(midiToFreq(prev.midi), t - 0.006);
+                osc.frequency.exponentialRampToValueAtTime(midiToFreq(note.midi), t + 0.006);
+            } else if (note.index !== prev.index) {
+                // На одной высоте слегка отделяем слоги, не прерывая звук.
+                gain.gain.setValueAtTime(0.5, t - 0.025);
+                gain.gain.linearRampToValueAtTime(0.4, t);
+                gain.gain.linearRampToValueAtTime(0.5, t + 0.025);
+            }
+        }
+        gain.gain.setValueAtTime(0.5, end - 0.06);
+        gain.gain.linearRampToValueAtTime(0, end);
+        osc.connect(gain); gain.connect(referenceGain);
+        osc.start(start); osc.stop(end);
+        activeOscillators.push(osc);
+    }
+
+    function playReference(signStart = 0, recording = false) {
+        if (!audioContext) {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        // Останавливаем предыдущий звук
+        stopReference();
+        if (!referenceGain || referenceGain.context !== audioContext) {
+            // Мягкий органный регистр с преобладающим основным тоном.
+            const harmonics = new Float32Array([0, 1, 0.38, 0.22, 0.12, 0.055, 0.03, 0.012, 0.008]);
+            organWave = audioContext.createPeriodicWave(new Float32Array(harmonics.length), harmonics);
+            referenceGain = audioContext.createGain();
+            referenceGain.gain.value = Number(document.getElementById('refVolume').value) / 100;
+            referenceGain.connect(audioContext.destination);
+        }
+        
+        audioContext.resume?.();
+        const origin = events.find(e => e.index === signStart).start;
+        const t0 = audioContext.currentTime + 0.1;
+        const segment = events.filter(e => e.index >= signStart);
+        if (el('articulation').value === 'separate') {
+            for (const note of segment) scheduleVoice([note], t0, origin);
+        } else {
+            scheduleVoice(segment, t0, origin);
+        }
+        isPlaying = true;
+        lockControls(true);
+        if (!recording) {
+            el("cardsTab").disabled = false;
+            const tick = () => {
+                const t = outputTime() - t0 + origin;
+                if (t >= duration) {
+                    stopReference();
+                    highlightSign(-1);
+                    drawGraph();
+                    setStatus('Эталон завершён.', 'info');
+                    return;
+                }
+                if (t >= origin) showPosition(t);
+                playbackRaf = requestAnimationFrame(tick);
+            };
+            playbackRaf = requestAnimationFrame(tick);
+        }
+        return t0;
+    }
+
+    function lockControls(busy) {
+        document.querySelectorAll('#piece,#part,#articulation,#autoPitch,#transpose,#btnPlayRef,#btnCalibrate,#btnStart,#btnRepeat,#btnRepeatBad,.mode-btn')
+            .forEach(b => b.disabled = busy || (b.id === 'part' && chant.phrases.length === 1));
+        el('btnStop').disabled = !busy;
+        el('cardsTab').disabled = busy;
+    }
+
+    function highlightSign(i) {
+        document.querySelectorAll('.sign-cell').forEach((c, k) => {
+            c.classList.toggle('current', k === i);
+            c.classList.toggle('done', k < i);
+        });
+        currentSignIndex = i;
+        // Авто-скролл к текущему знаку
+        if (i >= 0) {
+            const cell = document.getElementById('sign-' + i);
+            if (cell) {
+                const box = el('scoreDisplay');
+                const left = cell.getBoundingClientRect?.().left - box.getBoundingClientRect?.().left;
+                if (left < 0 || left + cell.offsetWidth > box.clientWidth)
+                    box.scrollLeft += left - box.clientWidth / 3;
+            }
+        }
+    }
+
+    // Останавливает воспроизведение эталона
+    let activeOscillators = [];
+    function stopReference() {
+        if (playbackRaf != null) cancelAnimationFrame(playbackRaf);
+        playbackRaf = null;
+        if (isPlaying || isRecording) lockControls(false);
+        isPlaying = false;
+        activeOscillators.forEach(osc => {
+            try {
+                osc.stop();
+            } catch (e) {
+                // Уже остановлен
+            }
+        });
+        activeOscillators = [];
+    }
+
+    // ===== Микрофон =====
+    async function setupMic() {
+        if (audioContext && audioContext.state === 'closed') {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (analyser) return;
+        if (!audioContext) {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false }
+        });
+        micStream = stream;
+        const source = audioContext.createMediaStreamSource(stream);
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = audioContext.sampleRate > 64000 ? 4096 : 2048;
+        source.connect(analyser);
+    }
+
+    function voiceProfile(frames) {
+        if (frames.length < 20) return null;
+        const median = values => values.sort((a,b) => a-b)[Math.floor(values.length/2)];
+        const midi = median(frames.map(f => f.midi));
+        const steady = frames.filter(f => Math.abs(f.midi-midi) <= 1);
+        if (steady.length < Math.max(20, frames.length*0.6)) return null;
+        return {midi, level:median(steady.map(f => f.db))};
+    }
+
+    function fitVoice(midi, piece) {
+        const pitches = piece.phrases.flatMap(p => p.signs.flatMap(s => s.notes.map(n => n.midi)));
+        const middle = (Math.min(...pitches) + Math.max(...pitches)) / 2;
+        return Math.max(-24, Math.min(12, Math.round(Math.round(midi*100)/100 - middle)));
+    }
+
+    async function calibrate() {
+        stopReference();
+        const echo = micStream.getAudioTracks()[0].getSettings?.().echoCancellation;
+        document.getElementById('echoStatus').textContent = echo === true
+            ? 'Эхоподавление включено.'
+            : 'Браузер не подтвердил эхоподавление. Убавьте громкость эталона или наденьте наушники.';
+        lockControls(true);
+        el('btnStop').disabled = true;
+        const box = document.getElementById('calibrationBox');
+        box.style.display = 'block';
+        document.getElementById('calibrationStatus').textContent = 'Поём!';
+        const fill = document.getElementById('calibrationFill');
+        const t0 = performance.now();
+        const data = [];
+        let nextSample = 0;
+        const buf = new Float32Array(analyser.fftSize);
+        function tick() {
+            const ms = performance.now() - t0;
+            fill.style.width = Math.min(100, ms/30) + '%';
+            if (ms >= nextSample) {
+                nextSample = ms + 30;
+                analyser.getFloatTimeDomainData(buf);
+                const db = getLevelDbFS(buf);
+                const {freq, confidence} = autoCorrelate(buf, audioContext.sampleRate);
+                if (db > -60 && freq >= 75 && freq <= 880 && confidence >= 0.8) {
+                    data.push({midi:freqToMidi(freq), db});
+                    el('calibrationStatus').textContent = 'Слышу ' + Math.round(freq) + ' Гц';
+                }
+            }
+            if (ms < 3000) return requestAnimationFrame(tick);
+            lockControls(false);
+            const profile = voiceProfile(data);
+            if (!profile) {
+                el('calibrationStatus').textContent = 'Не удалось определить устойчивую ноту. Повторите калибровку.';
+                setStatus('Настройки не изменены.', 'info');
+                return;
+            }
+            calibratedLevel = profile.level;
+            if (el('autoPitch').checked) {
+                transpose = fitVoice(profile.midi, fullChant);
+                transposeSlider.value = transpose;
+                el('transposeValue').textContent = transpose;
+                selectPart();
+            }
+            el('calibrationStatus').textContent = 'Ваш голос ' + Math.round(midiToFreq(profile.midi)) +
+                ' Гц · ' + calibratedLevel.toFixed(1) + ' dBFS';
+            setStatus('Калибровка завершена. Послушайте эталон перед началом.', 'info');
+        }
+        tick();
+    }
+
+    // ===== DTW =====
+    function dtwDistance(u, r) {
+        if (u.isPause && r.isPause) return 0;
+        if (u.isPause !== r.isPause) return 4;
+        const err = 100 * (u.midi - r.midi);
+        return Math.min((err / CENTS_THRESHOLD) ** 2, 9);
+    }
+
+    function dtwAlign(usr, ref) {
+        if (usr.length === 0 || ref.length === 0) return [];
+        const n = usr.length, m = ref.length;
+        const W = Math.max(DTW_WINDOW_SEC, 0.15 * usr[n-1].t,
+            Math.abs(usr[n-1].t - ref[m-1].t), Math.abs(usr[0].t - ref[0].t));
+        // Две строки стоимостей. Знак шага задаёт направление, модуль — длину серии.
+        const steps = Array.from({length:n+1}, () => new Int8Array(m+1));
+        let prev = new Float64Array(m+1).fill(Infinity);
+        let row = new Float64Array(m+1);
+        prev[0] = 0;
+        for (let i=1; i<=n; i++) {
+            row.fill(Infinity);
+            for (let j=1; j<=m; j++) {
+                if (Math.abs(usr[i-1].t-ref[j-1].t) > W+1e-8) continue;
+                let best = prev[j-1], step = 0;
+                if (prev[j] < best && steps[i-1][j] < MAX_DTW_RUN) {
+                    best = prev[j];
+                    step = Math.max(0,steps[i-1][j])+1;
+                }
+                if (row[j-1] < best && steps[i][j-1] > -MAX_DTW_RUN) {
+                    best = row[j-1];
+                    step = Math.min(0,steps[i][j-1])-1;
+                }
+                row[j] = best + dtwDistance(usr[i-1],ref[j-1]);
+                steps[i][j] = step;
+            }
+            [prev,row] = [row,prev];
+        }
+        if (!Number.isFinite(prev[m])) return [];
+        const path = [];
+        for (let i=n,j=m; i>0 && j>0;) {
+            path.push([i,j]);
+            const step = steps[i][j];
+            if (step >= 0) i--;
+            if (step <= 0) j--;
+        }
+        path.reverse();
+        return path;
+    }
+
+    // ===== Сборка кадров пользователя =====
+    function collectFrames(startTime = null) {
+        userFrames = [];
+        const buf = new Float32Array(analyser.fftSize);
+        const offset = recordingSignOffset;
+        const origin = events.find(e => e.index === offset).start;
+        const startMs = performance.now();
+        let nextSample = origin;
+        function tick() {
+            if (!isRecording) return;
+            const t = origin + (startTime == null ? (performance.now()-startMs)/1000 : outputTime()-startTime);
+            if (t < origin) { rafId = requestAnimationFrame(tick); return; }
+            if (t >= nextSample) {
+                nextSample += (1 + Math.floor((t-nextSample)*1000/DTW_HOP_MS))*DTW_HOP_MS/1000;
+                analyser.getFloatTimeDomainData(buf);
+                const db = getLevelDbFS(buf);
+                const res = autoCorrelate(buf, audioContext.sampleRate);
+                const voiced = res.freq > 0 && res.confidence > MIN_CONFIDENCE &&
+                    db > (calibratedLevel !== null ? calibratedLevel - 15 : -50);
+                userFrames.push({t, midi: voiced ? freqToMidi(res.freq) : null, isPause: !voiced});
+            }
+            const cur = showPosition(t);
+            // Живой статус отклонения
+            const lastU = userFrames.findLast(f => !f.isPause);
+            if (lastU && lastU.t > t - 0.2 && cur) {
+                const errCents = 100 * (lastU.midi - cur.midi);
+                if (Math.abs(errCents) <= CENTS_THRESHOLD) {
+                    setStatus('✓ Ровно (' + Math.round(errCents) + '¢)', 'good');
+                } else if (errCents > 0) {
+                    setStatus('↑ Выше на ' + Math.round(errCents) + '¢', 'bad');
+                } else {
+                    setStatus('↓ Ниже на ' + Math.abs(Math.round(errCents)) + '¢', 'bad');
+                }
+            } else if (cur) {
+                setStatus('Нет сигнала', '');
+            }
+            if (t >= duration) {
+                stopRecording();
+                evaluate(offset);
+            } else {
+                rafId = requestAnimationFrame(tick);
+            }
+        }
+        isRecording = true;
+        rafId = requestAnimationFrame(tick);
+    }
+
+    function stopRecording() {
+        stopReference();
+        isRecording = false;
+        if (rafId) cancelAnimationFrame(rafId);
+    }
+
+    // ===== Оценка =====
+    function evaluate(signOffset) {
+        const signs = allSigns();
+        const evalSigns = signs.slice(signOffset);
+        const stats = {};
+        for (const sign of signs) stats[sign.id] = { valid: 0, correct: 0, total: 0 };
+
+        const start = events.find(e => e.index === signOffset).start;
+        const relative = f => ({...f, t:f.t-start});
+        const refSub = refFrames.filter(f => f.index >= signOffset).map(relative);
+        const path = dtwAlign(userFrames.map(relative), refSub);
+
+        for (const [i, j] of path) {
+            const u = userFrames[i-1];
+            const r = refSub[j-1];
+            if (!u || !r) continue;
+            const st = stats[r.signId];
+            if (!st) continue;
+            st.total++;
+            if (!u.isPause && !r.isPause) {
+                st.valid++;
+                const err = 100 * (u.midi - r.midi);
+                if (Math.abs(err) <= CENTS_THRESHOLD) st.correct++;
+            }
+        }
+
+        const results = evalSigns.map((sign, i) => {
+            const st = stats[sign.id];
+            let status, cls;
+            if (st.total === 0 || st.valid / st.total < 0.7) {
+                status = 'недостаточно данных'; cls = 'unknown';
+            } else if (st.correct / st.valid >= 0.8) {
+                status = 'верно'; cls = 'good';
+            } else {
+                status = 'есть отклонения'; cls = 'bad';
+            }
+            return { sign, st, status, cls, globalIdx: signOffset + i };
+        });
+
+        const goodCount = results.filter(r => r.cls === 'good').length;
+        const scored = results.filter(r => r.cls !== 'unknown').length;
+        const pct = scored ? Math.round(goodCount / scored * 100) : null;
+
+        document.getElementById('scorePercent').textContent = scored ? pct + '%' : '—';
+        document.getElementById('signResults').innerHTML = results.map(r =>
+            `<div class="sign-result ${r.cls}">${r.sign.syllable}: ${r.status} ` +
+            `(${r.st.correct}/${r.st.valid})</div>`
+        ).join('');
+        document.getElementById('resultsBox').style.display = 'block';
+
+        // Подсветка знаков
+        results.forEach((r) => {
+            const cell = document.getElementById('sign-' + r.globalIdx);
+            if (cell) {
+                cell.classList.remove('current','done');
+                cell.classList.add(r.cls);
+            }
+        });
+
+        const firstBad = results.findIndex(r => r.cls === 'bad');
+        const hasBad = firstBad >= 0;
+        document.getElementById('btnRepeatBad').style.display = hasBad ? 'inline-block' : 'none';
+        if (hasBad) {
+            document.getElementById('btnRepeatBad').dataset.firstBad =
+                signOffset + firstBad;
+        }
+
+        setStatus(scored ? 'Совпало ' + goodCount + ' из ' + scored + ' оценённых знамён. Без оценки — ' + (results.length-scored) + '.'
+                         : 'Недостаточно данных для оценки. Проверьте микрофон.',
+                  pct >= 80 ? 'good' : pct >= 50 ? 'info' : 'bad');
+    }
+
+    // ===== График =====
+    function drawGraph(nowT) {
+        const canvas = document.getElementById('pitchCanvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        const minT = 0, maxT = duration;
+        let minMidi = 50, maxMidi = 80;
+        for (const frames of [events, userFrames]) {
+            for (const frame of frames) {
+                if (!Number.isFinite(frame.midi)) continue;
+                minMidi = Math.min(minMidi, Math.floor(frame.midi) - 2);
+                maxMidi = Math.max(maxMidi, Math.ceil(frame.midi) + 2);
+            }
+        }
+        const x = t => (t - minT) / (maxT - minT) * W;
+        const y = m => H - (m - minMidi) / (maxMidi - minMidi) * H;
+
+        // Горизонтальные отрезки заканчиваются точно на границе нот.
+        ctx.fillStyle = 'rgba(150,51,33,0.15)';
+        const band = CENTS_THRESHOLD / 100;
+        for (const e of events) {
+            ctx.fillRect(x(e.start), y(e.midi+band), x(e.end)-x(e.start),
+                y(e.midi-band)-y(e.midi+band));
+        }
+        ctx.strokeStyle = '#963321'; ctx.lineWidth = 2; ctx.beginPath();
+        for (const e of events) {
+            ctx.moveTo(x(e.start), y(e.midi));
+            ctx.lineTo(x(e.end), y(e.midi));
+        }
+        ctx.stroke();
+
+        // Пользователь
+        ctx.strokeStyle = '#1565c0'; ctx.lineWidth = 3; ctx.beginPath();
+        ctx.lineCap = 'round';
+        let started = false;
+        for (const u of userFrames) {
+            if (u.midi === null) { started = false; continue; }
+            const px = x(u.t), py = y(u.midi);
+            if (!started) { ctx.moveTo(px, py); started = true; }
+            // Даже один кадр между паузами виден как точка.
+            ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.lineCap = 'butt';
+
+        // Текущая позиция
+        if (nowT !== undefined) {
+            ctx.strokeStyle = '#333'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(x(nowT), 0); ctx.lineTo(x(nowT), H); ctx.stroke();
+        }
+    }
+
+    // ===== Режимы =====
+    function setMode(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.mode-btn').forEach(b =>
+            b.classList.toggle('active', b.dataset.mode === mode));
+        document.getElementById('btnStart').disabled = false;
+        const hints = {
+            learn: 'Нажмите «Слушать эталон» или «Начать» для пения вместе с эталоном.',
+            karaoke: 'Нажмите «Начать», пойте фразу. Подсветка и оценка по знамениям.'
+        };
+        setStatus(hints[mode], 'info');
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(b =>
+        b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+    // ===== Транспонирование =====
+    const transposeSlider = document.getElementById('transpose');
+    transpose = Number(transposeSlider.value);
+    transposeSlider.addEventListener('input', e => {
+        el('autoPitch').checked = false;
+        transpose = parseInt(e.target.value);
+        document.getElementById('transposeValue').textContent = transpose;
+        selectPart();
+    });
+
+    // ===== Кнопки =====
+    document.getElementById('refVolume').addEventListener('input', e => {
+        document.getElementById('refVolumeValue').textContent = e.target.value + '%';
+        if (referenceGain) {
+            referenceGain.gain.setTargetAtTime(Number(e.target.value) / 100, audioContext.currentTime, 0.01);
+        }
+    });
+
+    document.getElementById('btnPlayRef').addEventListener('click', () => {
+        playReference(0);
+        setStatus('Воспроизведение эталона…', 'info');
+    });
+
+    document.getElementById('btnCalibrate').addEventListener('click', async () => {
+        el('cardsTab').disabled = true;
+        try {
+            await setupMic();
+            await audioContext.resume();
+            await calibrate();
+        } catch (e) {
+            el('cardsTab').disabled = false;
+            alert('Не удалось получить доступ к микрофону: ' + e.message);
+            return;
+        }
+    });
+
+    async function begin(offset) {
+        if (calibratedLevel === null) return alert('Сначала выполните калибровку.');
+        el('cardsTab').disabled = true;
+        try {
+            await setupMic();
+            await audioContext.resume();
+        } catch (e) {
+            el('cardsTab').disabled = false;
+            return alert(e.message);
+        }
+        el('resultsBox').style.display = 'none';
+        document.querySelectorAll('.sign-cell').forEach(c => c.classList.remove('done','good','bad'));
+        recordingSignOffset = offset;
+        highlightSign(-1);
+        const start = currentMode === 'learn' ? playReference(offset, true) : null;
+        lockControls(true);
+        setStatus('Поём!', 'info');
+        collectFrames(start);
+    }
+    el('btnStart').onclick = el('btnRepeat').onclick = () => begin(0);
+    el('btnRepeatBad').onclick = () => begin(Number(el('btnRepeatBad').dataset.firstBad));
+    el('btnStop').onclick = () => {
+        stopRecording();
+        highlightSign(-1);
+        drawGraph();
+        setStatus('Остановлено.', 'info');
+    };
+    el('piece').onchange = () => loadChant().catch(e => setStatus(e.message,'bad'));
+    el('part').onchange = selectPart;
+    loadChant().catch(e => setStatus(e.message, 'bad'));
+    </script>
+    <script type="module" src="cards.mjs"></script>
+</body>
+</html>

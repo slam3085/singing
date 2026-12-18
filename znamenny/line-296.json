@@ -1,0 +1,645 @@
+{
+  "id": "obikhod-296-l1",
+  "title": "Благослови, душе — первая строка",
+  "tradition": "знаменный распев",
+  "source": {
+    "file": "../obikhod_296.jpg",
+    "sha256": "0eec7075f7f2b18a87f78717f1f3e96bb780a6d0a18868a0cfc4000af33a052e",
+    "annotator": null,
+    "recording": null
+  },
+  "verification": "manual_required",
+  "tuning": {
+    "a4Hz": 440
+  },
+  "playback": {
+    "secondsPerUnit": 0.2
+  },
+  "phrases": [
+    {
+      "id": "p1",
+      "text": "Благослови, душе",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s1",
+          "name": "Параклит",
+          "syllable": "Бла",
+          "rule": "paraklit",
+          "mark": "m",
+          "bbox": [
+            398,
+            138,
+            631,
+            276
+          ],
+          "markBox": [
+            404,
+            182,
+            460,
+            219
+          ],
+          "glyphs": [
+            {
+              "role": "base",
+              "codepoints": [
+                "U+1CF52"
+              ]
+            },
+            {
+              "role": "mark",
+              "codepoints": [
+                "U+1CF06"
+              ]
+            }
+          ],
+          "turnApplied": false,
+          "notes": [
+            {
+              "id": "n1-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s2",
+          "name": "Стопица с очком",
+          "syllable": "го",
+          "rule": "eye",
+          "mark": "r",
+          "bbox": [
+            675,
+            139,
+            836,
+            275
+          ],
+          "markBox": [
+            687,
+            177,
+            720,
+            231
+          ],
+          "glyphs": [
+            {
+              "role": "base",
+              "codepoints": [
+                "U+1CF57"
+              ]
+            },
+            {
+              "role": "mark",
+              "codepoints": [
+                "U+1CF22"
+              ]
+            }
+          ],
+          "turnApplied": true,
+          "notes": [
+            {
+              "id": "n2-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n2-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s3",
+          "name": "Голубчик борзый",
+          "syllable": "сло",
+          "rule": "dove",
+          "mark": null,
+          "bbox": [
+            932,
+            140,
+            1094,
+            273
+          ],
+          "markBox": null,
+          "glyphs": [
+            {
+              "role": "base",
+              "codepoints": [
+                "U+1CF5E"
+              ]
+            }
+          ],
+          "turnApplied": false,
+          "notes": [
+            {
+              "id": "n3-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n3-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s4",
+          "name": "Крюк светлый",
+          "syllable": "ви",
+          "rule": "light",
+          "mark": "p",
+          "bbox": [
+            1127,
+            133,
+            1347,
+            270
+          ],
+          "markBox": [
+            1133,
+            170,
+            1183,
+            209
+          ],
+          "glyphs": [
+            {
+              "role": "base",
+              "codepoints": [
+                "U+1CF50",
+                "U+1CF31"
+              ]
+            },
+            {
+              "role": "mark",
+              "codepoints": [
+                "U+1CF07"
+              ]
+            }
+          ],
+          "turnApplied": false,
+          "notes": [
+            {
+              "id": "n4-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s5",
+          "name": "Стопица",
+          "syllable": "ду",
+          "rule": "stop",
+          "mark": "m",
+          "bbox": [
+            1461,
+            139,
+            1610,
+            269
+          ],
+          "markBox": [
+            1470,
+            178,
+            1525,
+            209
+          ],
+          "glyphs": [
+            {
+              "role": "base",
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "mark",
+              "codepoints": [
+                "U+1CF06"
+              ]
+            }
+          ],
+          "turnApplied": false,
+          "notes": [
+            {
+              "id": "n5-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s6",
+          "name": "Стопица с очком",
+          "syllable": "ше",
+          "rule": "eye",
+          "mark": "r",
+          "bbox": [
+            1685,
+            137,
+            1826,
+            271
+          ],
+          "markBox": [
+            1695,
+            171,
+            1730,
+            230
+          ],
+          "glyphs": [
+            {
+              "role": "base",
+              "codepoints": [
+                "U+1CF57"
+              ]
+            },
+            {
+              "role": "mark",
+              "codepoints": [
+                "U+1CF22"
+              ]
+            }
+          ],
+          "turnApplied": true,
+          "notes": [
+            {
+              "id": "n6-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n6-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ]
+    }
+  ],
+  "lookahead": [
+    {
+      "id": "s7",
+      "name": "Голубчик борзый",
+      "syllable": "мо",
+      "rule": "dove",
+      "mark": null,
+      "bbox": [
+        440,
+        351,
+        569,
+        488
+      ],
+      "markBox": null,
+      "glyphs": [
+        {
+          "role": "base",
+          "codepoints": [
+            "U+1CF5E"
+          ]
+        }
+      ],
+      "turnApplied": false,
+      "notes": [
+        {
+          "id": "n7-1",
+          "degree": 6,
+          "midi": 64,
+          "durationUnits": 2
+        },
+        {
+          "id": "n7-2",
+          "degree": 7,
+          "midi": 65,
+          "durationUnits": 2
+        }
+      ],
+      "verification": "manual_required"
+    },
+    {
+      "id": "s8",
+      "name": "Крюк светлый",
+      "syllable": "я",
+      "rule": "light",
+      "mark": "p",
+      "bbox": [
+        590,
+        351,
+        818,
+        488
+      ],
+      "markBox": [
+        610,
+        392,
+        660,
+        435
+      ],
+      "glyphs": [
+        {
+          "role": "base",
+          "codepoints": [
+            "U+1CF50",
+            "U+1CF31"
+          ]
+        },
+        {
+          "role": "mark",
+          "codepoints": [
+            "U+1CF07"
+          ]
+        }
+      ],
+      "turnApplied": false,
+      "notes": [
+        {
+          "id": "n8-1",
+          "degree": 8,
+          "midi": 67,
+          "durationUnits": 4
+        }
+      ],
+      "verification": "manual_required"
+    }
+  ],
+  "withoutTurn": [
+    {
+      "id": "s1",
+      "name": "Параклит",
+      "syllable": "Бла",
+      "rule": "paraklit",
+      "mark": "m",
+      "bbox": [
+        398,
+        138,
+        631,
+        276
+      ],
+      "markBox": [
+        404,
+        182,
+        460,
+        219
+      ],
+      "glyphs": [
+        {
+          "role": "base",
+          "codepoints": [
+            "U+1CF52"
+          ]
+        },
+        {
+          "role": "mark",
+          "codepoints": [
+            "U+1CF06"
+          ]
+        }
+      ],
+      "turnApplied": false,
+      "notes": [
+        {
+          "id": "n1-1",
+          "degree": 7,
+          "midi": 65,
+          "durationUnits": 4
+        }
+      ],
+      "verification": "manual_required"
+    },
+    {
+      "id": "s2",
+      "name": "Стопица с очком",
+      "syllable": "го",
+      "rule": "eye",
+      "mark": "r",
+      "bbox": [
+        675,
+        139,
+        836,
+        275
+      ],
+      "markBox": [
+        687,
+        177,
+        720,
+        231
+      ],
+      "glyphs": [
+        {
+          "role": "base",
+          "codepoints": [
+            "U+1CF57"
+          ]
+        },
+        {
+          "role": "mark",
+          "codepoints": [
+            "U+1CF22"
+          ]
+        }
+      ],
+      "turnApplied": false,
+      "notes": [
+        {
+          "id": "n2-1",
+          "degree": 7,
+          "midi": 65,
+          "durationUnits": 2
+        },
+        {
+          "id": "n2-2",
+          "degree": 6,
+          "midi": 64,
+          "durationUnits": 2
+        }
+      ],
+      "verification": "manual_required"
+    },
+    {
+      "id": "s3",
+      "name": "Голубчик борзый",
+      "syllable": "сло",
+      "rule": "dove",
+      "mark": null,
+      "bbox": [
+        932,
+        140,
+        1094,
+        273
+      ],
+      "markBox": null,
+      "glyphs": [
+        {
+          "role": "base",
+          "codepoints": [
+            "U+1CF5E"
+          ]
+        }
+      ],
+      "turnApplied": false,
+      "notes": [
+        {
+          "id": "n3-1",
+          "degree": 6,
+          "midi": 64,
+          "durationUnits": 2
+        },
+        {
+          "id": "n3-2",
+          "degree": 7,
+          "midi": 65,
+          "durationUnits": 2
+        }
+      ],
+      "verification": "manual_required"
+    },
+    {
+      "id": "s4",
+      "name": "Крюк светлый",
+      "syllable": "ви",
+      "rule": "light",
+      "mark": "p",
+      "bbox": [
+        1127,
+        133,
+        1347,
+        270
+      ],
+      "markBox": [
+        1133,
+        170,
+        1183,
+        209
+      ],
+      "glyphs": [
+        {
+          "role": "base",
+          "codepoints": [
+            "U+1CF50",
+            "U+1CF31"
+          ]
+        },
+        {
+          "role": "mark",
+          "codepoints": [
+            "U+1CF07"
+          ]
+        }
+      ],
+      "turnApplied": false,
+      "notes": [
+        {
+          "id": "n4-1",
+          "degree": 8,
+          "midi": 67,
+          "durationUnits": 4
+        }
+      ],
+      "verification": "manual_required"
+    },
+    {
+      "id": "s5",
+      "name": "Стопица",
+      "syllable": "ду",
+      "rule": "stop",
+      "mark": "m",
+      "bbox": [
+        1461,
+        139,
+        1610,
+        269
+      ],
+      "markBox": [
+        1470,
+        178,
+        1525,
+        209
+      ],
+      "glyphs": [
+        {
+          "role": "base",
+          "codepoints": [
+            "U+1CF56"
+          ]
+        },
+        {
+          "role": "mark",
+          "codepoints": [
+            "U+1CF06"
+          ]
+        }
+      ],
+      "turnApplied": false,
+      "notes": [
+        {
+          "id": "n5-1",
+          "degree": 7,
+          "midi": 65,
+          "durationUnits": 4
+        }
+      ],
+      "verification": "manual_required"
+    },
+    {
+      "id": "s6",
+      "name": "Стопица с очком",
+      "syllable": "ше",
+      "rule": "eye",
+      "mark": "r",
+      "bbox": [
+        1685,
+        137,
+        1826,
+        271
+      ],
+      "markBox": [
+        1695,
+        171,
+        1730,
+        230
+      ],
+      "glyphs": [
+        {
+          "role": "base",
+          "codepoints": [
+            "U+1CF57"
+          ]
+        },
+        {
+          "role": "mark",
+          "codepoints": [
+            "U+1CF22"
+          ]
+        }
+      ],
+      "turnApplied": false,
+      "notes": [
+        {
+          "id": "n6-1",
+          "degree": 7,
+          "midi": 65,
+          "durationUnits": 2
+        },
+        {
+          "id": "n6-2",
+          "degree": 6,
+          "midi": 64,
+          "durationUnits": 2
+        }
+      ],
+      "verification": "manual_required"
+    }
+  ]
+}

@@ -1,0 +1,1713 @@
+{
+  "id": "priidite",
+  "title": "Приидите, поклонимся",
+  "tradition": "знаменное пение",
+  "verification": "manual_required",
+  "source": {
+    "file": "sources/grigoriev.pdf",
+    "page": 23,
+    "sha256": "3434c6c449b2e4a7759bdb72ea2fffc71dbc4246d9231c2e282a7dd096385e72",
+    "annotator": null
+  },
+  "playback": {
+    "secondsPerUnit": 0.15
+  },
+  "phrases": [
+    {
+      "id": "p1",
+      "text": "Приидите, поклонимся Цареви нашему Богу.",
+      "signs": [
+        {
+          "id": "s1",
+          "name": "Запятая с крыжем",
+          "rule": "z",
+          "mark": "5",
+          "token": "z5",
+          "turnApplied": false,
+          "syllable": "При",
+          "bbox": [
+            265,
+            1369,
+            342,
+            1445
+          ],
+          "sprite": 0,
+          "notes": [
+            {
+              "id": "n1-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s2",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "6",
+          "token": "s6",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            342,
+            1369,
+            382,
+            1445
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n2-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s3",
+          "name": "Крюк светлый",
+          "rule": "l",
+          "mark": "7",
+          "token": "l7",
+          "turnApplied": false,
+          "syllable": "дѣ",
+          "bbox": [
+            382,
+            1369,
+            496,
+            1445
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n3-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s4",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "те",
+          "bbox": [
+            496,
+            1369,
+            599,
+            1445
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n4-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s5",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "по",
+          "bbox": [
+            599,
+            1369,
+            729,
+            1445
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n5-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s6",
+          "name": "Запятая",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6",
+          "turnApplied": false,
+          "syllable": "кло",
+          "bbox": [
+            729,
+            1369,
+            809,
+            1445
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n6-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s7",
+          "name": "Стрела простая",
+          "rule": "v",
+          "mark": "7",
+          "token": "v7",
+          "turnApplied": false,
+          "syllable": "ним",
+          "bbox": [
+            809,
+            1369,
+            937,
+            1445
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n7-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s8",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ся",
+          "bbox": [
+            937,
+            1369,
+            1049,
+            1445
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n8-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s9",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "Ца",
+          "bbox": [
+            1049,
+            1369,
+            1157,
+            1445
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n9-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s10",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ре",
+          "bbox": [
+            1157,
+            1369,
+            1255,
+            1445
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n10-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s11",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ви",
+          "bbox": [
+            1255,
+            1369,
+            1357,
+            1445
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n11-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s12",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "на",
+          "bbox": [
+            1357,
+            1369,
+            1474,
+            1445
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n12-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s13",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ше",
+          "bbox": [
+            1474,
+            1369,
+            1607,
+            1445
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n13-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s14",
+          "name": "Запятая",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6",
+          "turnApplied": false,
+          "syllable": "му",
+          "bbox": [
+            1607,
+            1369,
+            1689,
+            1445
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n14-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s15",
+          "name": "Статья мрачная",
+          "rule": "m",
+          "mark": "7",
+          "token": "m7",
+          "turnApplied": false,
+          "syllable": "Бо",
+          "bbox": [
+            1689,
+            1369,
+            1815,
+            1445
+          ],
+          "sprite": 6,
+          "notes": [
+            {
+              "id": "n15-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s16",
+          "name": "Крыж",
+          "rule": "x",
+          "mark": "5",
+          "token": "x5",
+          "turnApplied": false,
+          "syllable": "гу",
+          "bbox": [
+            1815,
+            1369,
+            1883,
+            1445
+          ],
+          "sprite": 7,
+          "notes": [
+            {
+              "id": "n16-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 12
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ],
+      "breathAfter": false
+    },
+    {
+      "id": "p2",
+      "text": "Приидите, поклонимся Христу Цареви и Богу нашему.",
+      "signs": [
+        {
+          "id": "s17",
+          "name": "Запятая с крыжем",
+          "rule": "z",
+          "mark": "5",
+          "token": "z5",
+          "turnApplied": false,
+          "syllable": "При",
+          "bbox": [
+            271,
+            1529,
+            345,
+            1605
+          ],
+          "sprite": 0,
+          "notes": [
+            {
+              "id": "n17-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s18",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "6",
+          "token": "s6",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            345,
+            1529,
+            374,
+            1605
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n18-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s19",
+          "name": "Крюк светлый",
+          "rule": "l",
+          "mark": "7",
+          "token": "l7",
+          "turnApplied": false,
+          "syllable": "дѣ",
+          "bbox": [
+            374,
+            1529,
+            468,
+            1605
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n19-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s20",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "те",
+          "bbox": [
+            468,
+            1529,
+            548,
+            1605
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n20-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s21",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "по",
+          "bbox": [
+            548,
+            1529,
+            679,
+            1605
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n21-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s22",
+          "name": "Запятая",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6",
+          "turnApplied": false,
+          "syllable": "кло",
+          "bbox": [
+            679,
+            1529,
+            751,
+            1605
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n22-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s23",
+          "name": "Стрела простая",
+          "rule": "v",
+          "mark": "7",
+          "token": "v7",
+          "turnApplied": false,
+          "syllable": "ним",
+          "bbox": [
+            751,
+            1529,
+            882,
+            1605
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n23-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s24",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ся",
+          "bbox": [
+            882,
+            1529,
+            1042,
+            1605
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n24-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s25",
+          "name": "Запятая",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6",
+          "turnApplied": false,
+          "syllable": "Хри",
+          "bbox": [
+            1042,
+            1529,
+            1095,
+            1605
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n25-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s26",
+          "name": "Стрела простая",
+          "rule": "v",
+          "mark": "7",
+          "token": "v7",
+          "turnApplied": false,
+          "syllable": "сту",
+          "bbox": [
+            1095,
+            1529,
+            1229,
+            1605
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n26-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s27",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "Ца",
+          "bbox": [
+            1229,
+            1529,
+            1303,
+            1605
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n27-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s28",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ре",
+          "bbox": [
+            1303,
+            1529,
+            1380,
+            1605
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n28-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s29",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ви",
+          "bbox": [
+            1380,
+            1529,
+            1458,
+            1605
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n29-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s30",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            1458,
+            1529,
+            1543,
+            1605
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n30-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s31",
+          "name": "Статья мрачная",
+          "rule": "m",
+          "mark": "7",
+          "token": "m7",
+          "turnApplied": false,
+          "syllable": "Бо",
+          "bbox": [
+            1543,
+            1529,
+            1670,
+            1605
+          ],
+          "sprite": 6,
+          "notes": [
+            {
+              "id": "n31-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s32",
+          "name": "Запятая",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6",
+          "turnApplied": false,
+          "syllable": "гу",
+          "bbox": [
+            1670,
+            1529,
+            1730,
+            1605
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n32-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s33",
+          "name": "Статья простая",
+          "rule": "a",
+          "mark": "7",
+          "token": "a7",
+          "turnApplied": false,
+          "syllable": "на",
+          "bbox": [
+            1730,
+            1529,
+            1847,
+            1605
+          ],
+          "sprite": 8,
+          "notes": [
+            {
+              "id": "n33-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s34",
+          "name": "Палка",
+          "rule": "b",
+          "mark": "6",
+          "token": "b6",
+          "turnApplied": false,
+          "syllable": "ше",
+          "bbox": [
+            1847,
+            1529,
+            1927,
+            1605
+          ],
+          "sprite": 9,
+          "notes": [
+            {
+              "id": "n34-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s35",
+          "name": "Крыж",
+          "rule": "x",
+          "mark": "5",
+          "token": "x5",
+          "turnApplied": false,
+          "syllable": "му",
+          "bbox": [
+            1927,
+            1529,
+            1997,
+            1605
+          ],
+          "sprite": 7,
+          "notes": [
+            {
+              "id": "n35-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 12
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ],
+      "breathAfter": false
+    },
+    {
+      "id": "p3",
+      "text": "Приидите, поклонимся и припадем к самому Господу Исусу Христу Цареви и Богу нашему.",
+      "signs": [
+        {
+          "id": "s36",
+          "name": "Запятая с крыжем",
+          "rule": "z",
+          "mark": "5",
+          "token": "z5",
+          "turnApplied": false,
+          "syllable": "При",
+          "bbox": [
+            271,
+            1690,
+            353,
+            1769
+          ],
+          "sprite": 0,
+          "notes": [
+            {
+              "id": "n36-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s37",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "6",
+          "token": "s6",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            353,
+            1690,
+            396,
+            1769
+          ],
+          "sprite": 1,
+          "notes": [
+            {
+              "id": "n37-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s38",
+          "name": "Крюк светлый",
+          "rule": "l",
+          "mark": "7",
+          "token": "l7",
+          "turnApplied": false,
+          "syllable": "дѣ",
+          "bbox": [
+            396,
+            1690,
+            504,
+            1769
+          ],
+          "sprite": 2,
+          "notes": [
+            {
+              "id": "n38-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s39",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "те",
+          "bbox": [
+            504,
+            1690,
+            589,
+            1769
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n39-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s40",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "по",
+          "bbox": [
+            589,
+            1690,
+            716,
+            1769
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n40-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s41",
+          "name": "Запятая",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6",
+          "turnApplied": false,
+          "syllable": "кло",
+          "bbox": [
+            716,
+            1690,
+            793,
+            1769
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n41-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s42",
+          "name": "Стрела простая",
+          "rule": "v",
+          "mark": "7",
+          "token": "v7",
+          "turnApplied": false,
+          "syllable": "ним",
+          "bbox": [
+            793,
+            1690,
+            939,
+            1769
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n42-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s43",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ся",
+          "bbox": [
+            939,
+            1690,
+            1061,
+            1769
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n43-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s44",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            1061,
+            1690,
+            1169,
+            1769
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n44-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s45",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "при",
+          "bbox": [
+            1169,
+            1690,
+            1271,
+            1769
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n45-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s46",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "па",
+          "bbox": [
+            1271,
+            1690,
+            1384,
+            1769
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n46-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s47",
+          "name": "Стрела простая",
+          "rule": "v",
+          "mark": "7",
+          "token": "v7",
+          "turnApplied": false,
+          "syllable": "дем",
+          "bbox": [
+            1384,
+            1690,
+            1563,
+            1769
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n47-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s48",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "к·са",
+          "bbox": [
+            1563,
+            1690,
+            1684,
+            1769
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n48-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s49",
+          "name": "Запятая",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6",
+          "turnApplied": false,
+          "syllable": "мо",
+          "bbox": [
+            1684,
+            1690,
+            1767,
+            1769
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n49-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s50",
+          "name": "Стрела простая",
+          "rule": "v",
+          "mark": "7",
+          "token": "v7",
+          "turnApplied": false,
+          "syllable": "му",
+          "bbox": [
+            1767,
+            1690,
+            1895,
+            1769
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n50-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s51",
+          "name": "Стрела простая",
+          "rule": "v",
+          "mark": "7",
+          "token": "v7",
+          "turnApplied": false,
+          "syllable": "Го",
+          "bbox": [
+            246,
+            1853,
+            372,
+            1925
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n51-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s52",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "спо",
+          "bbox": [
+            372,
+            1853,
+            463,
+            1925
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n52-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s53",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ду",
+          "bbox": [
+            463,
+            1853,
+            551,
+            1925
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n53-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s54",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "І",
+          "bbox": [
+            551,
+            1853,
+            631,
+            1925
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n54-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s55",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "су",
+          "bbox": [
+            631,
+            1853,
+            711,
+            1925
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n55-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s56",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "су",
+          "bbox": [
+            711,
+            1853,
+            861,
+            1925
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n56-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s57",
+          "name": "Запятая",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6",
+          "turnApplied": false,
+          "syllable": "Хри",
+          "bbox": [
+            861,
+            1853,
+            932,
+            1925
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n57-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s58",
+          "name": "Стрела простая",
+          "rule": "v",
+          "mark": "7",
+          "token": "v7",
+          "turnApplied": false,
+          "syllable": "сту",
+          "bbox": [
+            932,
+            1853,
+            1060,
+            1925
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n58-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s59",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "Ца",
+          "bbox": [
+            1060,
+            1853,
+            1140,
+            1925
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n59-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s60",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ре",
+          "bbox": [
+            1140,
+            1853,
+            1218,
+            1925
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n60-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s61",
+          "name": "Стопица",
+          "rule": "s",
+          "mark": "7",
+          "token": "s7",
+          "turnApplied": false,
+          "syllable": "ви",
+          "bbox": [
+            1218,
+            1853,
+            1325,
+            1925
+          ],
+          "sprite": 3,
+          "notes": [
+            {
+              "id": "n61-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s62",
+          "name": "Запятая",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6",
+          "turnApplied": false,
+          "syllable": "и",
+          "bbox": [
+            1325,
+            1853,
+            1387,
+            1925
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n62-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s63",
+          "name": "Статья простая",
+          "rule": "a",
+          "mark": "7",
+          "token": "a7",
+          "turnApplied": false,
+          "syllable": "Бо",
+          "bbox": [
+            1387,
+            1853,
+            1485,
+            1925
+          ],
+          "sprite": 8,
+          "notes": [
+            {
+              "id": "n63-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s64",
+          "name": "Запятая",
+          "rule": "c",
+          "mark": "6",
+          "token": "c6",
+          "turnApplied": false,
+          "syllable": "гу",
+          "bbox": [
+            1485,
+            1853,
+            1550,
+            1925
+          ],
+          "sprite": 4,
+          "notes": [
+            {
+              "id": "n64-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s65",
+          "name": "Стрела простая",
+          "rule": "v",
+          "mark": "7",
+          "token": "v7",
+          "turnApplied": false,
+          "syllable": "на",
+          "bbox": [
+            1550,
+            1853,
+            1694,
+            1925
+          ],
+          "sprite": 5,
+          "notes": [
+            {
+              "id": "n65-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s66",
+          "name": "Палка",
+          "rule": "b",
+          "mark": "6",
+          "token": "b6",
+          "turnApplied": false,
+          "syllable": "ше",
+          "bbox": [
+            1694,
+            1853,
+            1768,
+            1925
+          ],
+          "sprite": 9,
+          "notes": [
+            {
+              "id": "n66-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "s67",
+          "name": "Крыж",
+          "rule": "x",
+          "mark": "5",
+          "token": "x5",
+          "turnApplied": false,
+          "syllable": "му",
+          "bbox": [
+            1768,
+            1853,
+            1841,
+            1925
+          ],
+          "sprite": 7,
+          "notes": [
+            {
+              "id": "n67-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 12
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ],
+      "breathAfter": false
+    }
+  ]
+}
