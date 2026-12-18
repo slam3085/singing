@@ -236,7 +236,7 @@
             <a id="source" target="_blank" rel="noopener">Источник</a>
             <a href="./analysis/">Сверка с хором</a>
         </div>
-        <div class="warning">Учебная расшифровка. Требуется сверка с певцом. Процент показывает совпадение высоты с этой версией.</div>
+        <div class="warning" id="warning">Учебная расшифровка. Требуется сверка с певцом. Процент показывает совпадение высоты с этой версией.</div>
 
         <!-- Выбор режима -->
         <div class="mode-selector">
@@ -1030,5 +1030,20 @@
     loadChant().catch(e => setStatus(e.message, 'bad'));
     </script>
     <script type="module" src="cards.mjs"></script>
+    <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .catch(e => console.warn('SW registration failed:', e));
+  });
+}
+if (!isSecureContext) {
+  const w = document.getElementById('warning');
+  if (w) {
+    w.textContent = 'Микрофон недоступен: откройте через HTTPS или localhost.';
+    w.style.display = 'block';
+  }
+}
+</script>
 </body>
 </html>
