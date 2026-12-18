@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { layout } from "../card-layout.mjs";
+import { layout } from "../app/card-layout.mjs";
 
 test("[4] single note", () => {
   assert.deepEqual(layout([{ degree: 4, beats: 1 }]), {

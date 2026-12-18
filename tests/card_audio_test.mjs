@@ -35,7 +35,7 @@ test('card playback, synthetic two-note response and cancellation',async t=>{
         Object.defineProperty(globalThis,k,{value:v,configurable:true});
         t.after(()=>previous ? Object.defineProperty(globalThis,k,previous) : delete globalThis[k]);
     }
-    const {play,stop}=await import('../card-audio.mjs');
+    const {play,stop}=await import('../app/card-audio.mjs');
     t.after(stop);
     const notes=[{midi:65,name:'фа',beats:1},{midi:64,name:'ми',beats:1}];
     await play(notes,{slow:true});

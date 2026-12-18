@@ -4,13 +4,15 @@ from PIL import Image
 import numpy as np
 from music21 import stream, note, tempo, converter
 root=Path(__file__).resolve().parent
-scan=root.parent/'obikhod_296.jpg'
-book=root/'sources/grigoriev.pdf'
+chant_dir=root.parent/'znamenny'
+obikhod=root.parent/'data/obikhod'
+scan=obikhod/'obikhod_296.jpg'
+book=obikhod/'sources/grigoriev.pdf'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 assert sha(scan)=='0eec7075f7f2b18a87f78717f1f3e96bb780a6d0a18868a0cfc4000af33a052e'
 assert sha(book)=='3434c6c449b2e4a7759bdb72ea2fffc71dbc4246d9231c2e282a7dd096385e72'
 def save(name,obj):
-    (root/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    (chant_dir/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 scale=[55,57,59,60,62,64,65,67,69,70,72,74]
 kb=dict(source=dict(title="Е. А. Григорьев. Пособие по изучению церковного пения и чтения",edition="Рига, 2001, 2-е издание",pages=318,sha256=sha(book),url="https://samstar-biblio.ucoz.ru/KnigiRaznye/Grigoriev_ch-bel.pdf"),
  index={"9–12":"Звукоряд и выбор высоты","17–20":"Длительности и чтение помет","20–28":"Однотоновые и двухтоновые знамёна","36–38":"Указательные пометы","43–48":"Упражнения и контрольные разводы","49–103":"Осмогласие","241–252":"Таблицы знамён","253–290":"Лица и фиты","291–310":"Попевки"},
@@ -68,7 +70,7 @@ def decode(turn):
 line=decode(True)
 alternative=decode(False)
 chant=dict(id="obikhod-296-l1",title="Благослови, душе — первая строка",tradition="знаменный распев",
- source=dict(file="../obikhod_296.jpg",sha256=sha(scan),annotator=None,recording=None),
+ source=dict(file="data/obikhod/obikhod_296.jpg",sha256=sha(scan),annotator=None,recording=None),
  verification="manual_required",tuning=dict(a4Hz=440),playback=dict(secondsPerUnit=.20),
  phrases=[dict(id="p1",text="Благослови, душе",breathAfter=False,signs=line[:6])],lookahead=line[6:],withoutTurn=alternative[:6])
 save("line-296.json",chant)
@@ -90,12 +92,12 @@ def audio(signs,stem):
             t=np.arange(4800*dur)/24000
             angle=2*np.pi*440*(2**((n["midi"]-69)/12))*t
             samples.append((np.sin(angle)+.18*np.sin(2*angle))*np.clip(np.minimum(t/.025,(t[-1]-t)/.06),0,1))
-    part.write("midi",fp=str(root/(stem+".mid")))
-    with wave.open(str(root/(stem+".wav")),"wb") as w:
+    part.write("midi",fp=str(chant_dir/(stem+".mid")))
+    with wave.open(str(chant_dir/(stem+".wav")),"wb") as w:
         w.setparams((1,2,24000,0,"NONE","not compressed"))
         w.writeframes((np.concatenate(samples)*15500).astype("<i2").tobytes())
     seq=[n["midi"] for s in signs[:6] for n in s["notes"]]
-    assert [n.pitch.midi for n in converter.parse(str(root/(stem+".mid"))).recurse().notes]==seq
+    assert [n.pitch.midi for n in converter.parse(str(chant_dir/(stem+".mid"))).recurse().notes]==seq
     assert sum(map(len,samples))==115200
 audio(line,"line-296")
 audio(alternative,"without-turn")
@@ -122,4 +124,4 @@ b,strong,small{{display:block}}b{{font:30px Georgia}}small{{font-size:13px}}audi
 <a href="sources/grigoriev.pdf#page=26">Григорьев, с. 26</a> · <a href="line-296.json">Разметка</a> · <a href="knowledge.json">База</a> · <a href="line-296.mid">MIDI</a>
 <script>const cards=document.querySelectorAll('article'),players=document.querySelectorAll('audio');
 for (const a of players){{a.onplay=()=>players.forEach(b=>{{if(b!==a)b.pause()}});a.ontimeupdate=()=>{{if(!a.paused)cards.forEach((c,i)=>c.classList.toggle('active',i===Math.floor(a.currentTime/.8)))}};a.onpause=()=>cards.forEach(c=>c.classList.remove('active'))}}</script></html>"""
-(root/"index.html").write_text(html,encoding="utf-8")
+(chant_dir/"index.html").write_text(html,encoding="utf-8")

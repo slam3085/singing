@@ -12,7 +12,7 @@
     <style>
         @font-face {
             font-family: "Mezenets";
-            src: url("./Mezenets-Regular.ttf") format("truetype");
+            src: url("./assets/Mezenets-Regular.ttf") format("truetype");
             font-display: swap;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -192,7 +192,7 @@
             .calibration-progress { width: 100%; }
         }
     </style>
-    <link rel="stylesheet" href="cards.css">
+    <link rel="stylesheet" href="app/cards.css">
 </head>
 <body>
     <div class="container">
@@ -261,7 +261,7 @@
             </select></label>
             <label>Фрагмент <select id="part"></select></label>
             <a id="source" target="_blank" rel="noopener">Источник</a>
-            <a href="./analysis/">Сверка с хором</a>
+            <a href="./tools/analysis/index.html">Сверка с хором</a>
         </div>
         <div class="warning" id="warning">Учебная расшифровка. Требуется сверка с певцом. Процент показывает совпадение высоты с этой версией.</div>
 
@@ -460,7 +460,7 @@
         if (el('piece').value !== slug) return;
         fullChant = data;
         const page = data.source.page;
-        el('source').href = page ? './znamenny/sources/grigoriev.pdf#page=' + page : './obikhod_296.jpg';
+        el('source').href = page ? './data/obikhod/sources/grigoriev.pdf#page=' + page : './data/obikhod/obikhod_296.jpg';
         el('source').textContent = page ? 'Григорьев, с. ' + page : 'Обиход, с. 296';
         el('part').replaceChildren(new Option('Целиком', 'all'),
             ...data.phrases.map((p,i) => new Option((i+1) + '. ' + p.text, i)));
@@ -1085,7 +1085,7 @@
     el('part').onchange = selectPart;
     loadChant().catch(e => setStatus(e.message, 'bad'));
     </script>
-    <script type="module" src="cards.mjs"></script>
+    <script type="module" src="app/cards.mjs"></script>
     <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

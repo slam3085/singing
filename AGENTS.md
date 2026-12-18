@@ -11,10 +11,17 @@ Web-тренажер старообрядческого знаменного п�
 
 ### Корень проекта
 - `index.html` — основной тренажер (полностью функциональный)
-- `Mezenets-Regular.ttf` — шрифт для знаменной нотации (SIL OFL)
+- `sw.js`, `manifest.webmanifest`, `serve-https.py` — PWA и сервер
+- `app/` — JS/CSS приложения: `cards.mjs` (+ `cards-scheduler`, `card-lessons`, `card-audio`, `card-pitch`, `card-layout`), `cards.css`
+- `assets/` — `Mezenets-Regular.ttf` (шрифт для знаменной нотации, SIL OFL)
+- `icons/` — PWA-иконки
+
+### `data/obikhod/` — сырые источники
 - `obikhod_296.jpg` — скан обиходной страницы 296 («Благослови, душе»)
 - `obikhod_297.jpg`, `obikhod_298.jpg` — следующие страницы (не размечены)
 - `blagoslovi_znamennyj.pdf`, `blagoslovi_lapaev.pdf` — PDF с крюковой записью
+- `sources/grigoriev.pdf` — учебник Григорьева (2001)
+- `pdf_pages/`, `scan_296/`, `work/` — промежуточные файлы (не использовать)
 
 ### `znamenny/` — данные и демо для первой строки
 - `README.md` — описание источника и метода разметки
@@ -22,10 +29,13 @@ Web-тренажер старообрядческого знаменного п�
 - `line-296.json` — разметка первой строки (phrases → signs → notes)
 - `line-296.mid`, `line-296.wav` — MIDI и WAV эталонной мелодии
 - `without-turn.mid`, `without-turn.wav` — альтернативный вариант без опевания
-- `grigoriev_line.py` — скрипт, который воспроизводит JSON, HTML, MIDI, WAV
 - `index.html` — демо-страница (отдельная от корневой)
-- `sources/grigoriev.pdf` — учебник Григорьева (2001)
-- `work/` — промежуточные файлы (не использовать)
+- `decode.py` — декодер крюковой записи
+
+### `tools/` — инструменты обработки данных
+- `grigoriev_line.py` — скрипт, который воспроизводит JSON, HTML, MIDI, WAV (пишет в `znamenny/`)
+- `analysis/` — сверка с хором (`measure.py`, `measurements.json`, `index.html`)
+- `make-icons.py` — генерация PWA-иконок
 
 ### `docs/superpowers/`
 - `specs/2026-12-18-znamennoe-karaoke-design.md` — дизайн-спека
@@ -67,7 +77,7 @@ Web-тренажер старообрядческого знаменного п�
 
 ## Синтез эталона
 
-`grigoriev_line.py` генерирует WAV:
+`tools/grigoriev_line.py` генерирует WAV:
 - `np.sin(angle) + 0.18 * np.sin(2 * angle)` (основной + вторая гармоника)
 - ADSR: attack 25ms, release 60ms
 - Темп: 75 тихих шагов в минуту (1 тихая = 0.2 с)
@@ -114,7 +124,7 @@ Web-тренажер старообрядческого знаменного п�
 ## Что осталось сделать
 
 - [ ] Проверить киноварь (COLR/CPAL v0) в браузере — может не отрендериться в Safari/Firefox
-- [ ] Расширить разметку на вторую и третью строки (obikhod_297.jpg, obikhod_298.jpg)
+- [ ] Расширить разметку на вторую и третью строки (data/obikhod/obikhod_297.jpg, data/obikhod/obikhod_298.jpg)
 - [ ] Проверить с компетентным певцом (verification: manual_required)
 - [ ] Добавить поддержку нескольких фраз (сейчас только `phrases[0]`)
 - [ ] Оптимизация DTW: ограничение на длинные горизонтальные/вертикальные шаги (MAX_DTW_RUN = 2)
@@ -122,7 +132,7 @@ Web-тренажер старообрядческого знаменного п�
 ## Валидация
 
 - `verification: "manual_required"` — сохранять до проверки с компетентным певцом
-- SHA-256 скана и учебника проверяются в `grigoriev_line.py`
+- SHA-256 скана и учебника проверяются в `tools/grigoriev_line.py`
 - `line-296.mid` сверяется с `line-296.json` (assert в скрипте)
 
 ## Сервер

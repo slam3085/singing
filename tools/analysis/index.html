@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приидите, поклонимся · Сверка с хором</title>
+<style>
+*{box-sizing:border-box} body{background:#f8f6ef;color:#30271f;margin:0 auto;padding:24px 16px 70px;max-width:1120px;font:16px/1.5 system-ui}
+a,h1,h2{color:#883321} h1,h2{font-family:Georgia,serif;margin:18px 0 8px} h1{font-size:clamp(25px,4vw,36px)} p{max-width:90ch;margin:10px 0}
+section{padding:18px;background:#fffdf8;border:1px solid #e6dece;border-radius:12px;margin:18px 0}
+.row{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}select,button{padding:9px 13px;border:1px solid #c9b8a4;background:white;border-radius:7px;font:inherit;color:inherit}button{background:#873420;color:white;cursor:pointer} button:disabled{opacity:.55}
+input{accent-color:#843522}strong{font-variant-numeric:tabular-nums} .muted,small{font-size:14px;color:#686056}
+.legend{font-size:14px;margin:15px 0 0}.scroll{overflow:auto}canvas{width:100%;min-width:740px;height:340px;display:block}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:10px;white-space:nowrap;border-bottom:1px solid #eadfce}th:first-child,td:first-child{text-align:left}
+#summary{padding:12px 0;font-size:18px}#hint{font-size:14px}label{cursor:pointer}summary{cursor:pointer}
+</style>
+<a href="../../index.html">← К тренажёру</a>
+<h1>Приидите, поклонимся</h1>
+<p>Сравнение с <a href="https://predanie.ru/audio/324892-priidite-poklonimsya/">мужским хором «Древнерусский распев»</a>. В записи четыре раздела. Первые три сопоставлены по порядку с тремя возглашениями из <a href="../../data/obikhod/sources/grigoriev.pdf#page=23">пособия Григорьева, с. 23</a>. Редакции могут различаться.</p>
+<section>
+<div class="row"><select id="phrase" aria-label="Возглашение"><option>1 · Цареви нашему Богу</option><option>2 · Христу Цареви</option><option>3 · И припадем</option></select>
+<label><input id="tune" type="checkbox" checked> Подстроить высоту</label>
+<label><input id="fit" type="checkbox"> Уравнять длительность</label></div>
+<div id="summary">Загружаю измерения…</div>
+<div class="row legend"><b style="color:#963321">━ Эталон тренажёра</b>
+<label style="color:#1565c0"><input type="checkbox" id="app" checked> Наш детектор</label>
+<label style="color:#08725a"><input type="checkbox" id="praat" checked> Praat</label></div>
+<div class="scroll"><canvas id="chart" aria-label="Высота в полутонах MIDI по секундам от начала фрагмента"></canvas></div>
+<div class="row"><button id="listen">Слушать хор</button><button id="organ">Слушать ноты</button><button id="stop" disabled>Стоп</button><span id="hint"></span></div>
+<p class="muted">Слоги под графиком относятся к тренажёру. Переключатели меняют только наложение и звучание нот. Запись звучит в исходном темпе и загружается с Предание.ру по нажатию.</p>
+<details><summary>Открыть MP3 с устройства</summary><p>Если плеер сайта недоступен, скачайте именно эту запись по ссылке выше и выберите файл. Для другой записи график не подойдёт.</p><input type="file" id="local" accept="audio/mpeg"></details>
+</section>
+<h2>Длительность звучания</h2>
+<div class="scroll"><table><thead><tr><th>Фрагмент</th><th>Хор, с</th><th>Тренажёр, с</th><th>Разница, с</th><th>Сдвиг от −12</th></tr></thead><tbody id="times"></tbody></table></div>
+<p>Первое возглашение почти совпадает по длине. В середине хор поднимается выше нашей мелодии. В третьем разделе слышимую разницу нельзя объяснить одним темпом. Время между разделами исключено.</p>
+<h2>Как детектор слышит записи</h2>
+<div class="scroll"><table><thead><tr><th>Запись</th><th>Praat, кадров</th><th>Оба</th><th>В пределах ±50 ¢</th><th>Медиана |Δ|</th><th>Разница ≈ октава</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="muted">Доля совпадений рассчитана среди кадров, где высоту нашли оба алгоритма. Октава означает расхождение на 1200 ± 50 центов. Praat тоже может ошибаться на хоре. Это проверка согласованности, а не оценка певцов.</p>
+<details><summary>Как получены цифры</summary>
+<p>MP3 декодированы в моно, 48 кГц. Каждые 25 мс детектор из index.html анализирует 2048 отсчётов. Порог громкости на 15 дБ ниже медианы кадров с определённой высотой. Praat использует автокорреляцию в диапазоне 72–540 Гц, шаг 5 мс. Сравнение по центрам окон. Комнатное эхо, микрофон и акустика устройства в тест не входят.</p>
+<p>Границы разделов взяты от первого до последнего кадра Praat с высотой в окнах 0–13, 13–29, 29–50 с. Время отсчитывается от начала каждого раздела. Подстройка применяет к нотам постоянный сдвиг на медиану разностей Praat и нот при совмещении концов. Растяжение равномерное, без подгонки отдельных слогов. Показатель над графиком учитывает все кадры Praat, в том числе за концом эталона. Это прямое сравнение без DTW.</p>
+<p>«Сретение» и поморский обиход использованы только для проверки детектора. Расчёты можно повторить с <a href="measure.py">measure.py</a> и исходными файлами. <a href="measurements.json">Данные измерений</a>.</p></details>
+<script>
+const $=id=>document.getElementById(id);
+const url='https://predanie.ru/uploads/ftp/muzhskoy-hor-izdatel/russkaya-pravoslavnaya-vsenoschnaya-v-den-pamyat/02-priidite-poklonimsya.mp3';
+const audio=new Audio(); audio.preload='none';
+let data,part,span,ratio,shift,raf,ctx,osc,playing='',start,local;
+const fmt=n=>n.toFixed(2).replace('.',',');
+function stop(){
+  playing='';cancelAnimationFrame(raf);audio.pause();
+  if(osc)osc.stop();osc=null;
+  $('stop').disabled=true;$('hint').textContent='';
+  if(part)draw();
+}
+function update(){
+  stop();
+  part=data.phrases[$('phrase').selectedIndex];
+  const length=part.notes.at(-1)[0], duration=part.points.at(-1)[0];
+  ratio=$('fit').checked?duration/length:1;
+  shift=$('tune').checked?part.offset:-12;
+  span=Math.max(duration,ratio*length);
+  let voiced=0,ok=0;
+  for(const [t,m] of part.points){
+    if(m===null)continue;
+    voiced++;
+    const n=part.notes.find(([end])=>t<end*ratio);
+    if(n&&Math.abs(n[1]+shift-m)<=.5)ok++;
+  }
+  $('summary').innerHTML='<strong>'+fmt(duration)+' с</strong> хор · <strong>'+fmt(ratio*length)+' с</strong> ноты · '+Math.round(ok/voiced*100)+'% кадров Praat в пределах ±50 ¢ от нот';
+  draw();
+}
+function draw(cursor){
+ const c=$('chart'),w=c.clientWidth,h=c.clientHeight;
+ const scale=window.devicePixelRatio||1;
+ c.width=w*scale;c.height=h*scale;
+ const g=c.getContext('2d');g.scale(scale,scale);
+ const x=t=>44+t/span*(w-65),y=m=>18+(58-m)*18;
+ g.font='12px system-ui';g.fillStyle='#62584b';
+ for(let i=44;i<=58;i+=2){g.fillText(i,14,y(i)+4);g.fillStyle='#e7e1d7';g.fillRect(44,y(i),w-65,1);g.fillStyle='#62584b'}
+ for(let i=0;i<=span;i++){g.fillText(i+'с',x(i)-5,h-10);g.fillStyle='#eee9dd';g.fillRect(x(i),18,1,255);g.fillStyle='#62584b'}
+ let prev=0;
+ for(const [end,m,syl] of part.notes){
+   const l=x(prev),r=x(end*ratio),v=y(m+shift);
+   g.fillStyle='#96332120';g.fillRect(l,v-9,r-l,18);g.fillStyle='#963321';g.fillRect(l,v-1.6,r-l,3.2);
+   g.textAlign='center';g.fillText(syl,(l+r)/2,305,r-l-1);prev=end*ratio;
+ }
+ for(const [key,i,color] of [['app',2,'#1565c0'],['praat',1,'#08725a']]){
+   if(!$(key).checked)continue;
+   g.strokeStyle=color;g.lineWidth=i===2?3:1.4;g.beginPath();let last=null;
+   for(const p of part.points){
+     const m=p[i];if(m===null||m<44||m>58){last=null;continue}
+     if(last===null||Math.abs(last-m)>3)g.moveTo(x(p[0]),y(m));else g.lineTo(x(p[0]),y(m));last=m;
+   }g.stroke();
+ }
+ if(cursor!=null) {g.fillStyle='#211c16';g.fillRect(x(cursor),18,2,290)}
+}
+function tick(){
+ if(!playing)return;
+ const t=playing==='audio'?audio.currentTime-part.start:ctx.currentTime-start;
+ if(t>=(playing==='audio'?part.points.at(-1)[0]:part.notes.at(-1)[0]*ratio))return stop();
+ draw(Math.max(0,t));raf=requestAnimationFrame(tick);
+}
+$('stop').onclick=stop;
+$('listen').onclick=async()=>{
+ stop();playing='audio';$('stop').disabled=false;
+ try{
+   if(!audio.src)audio.src=url;
+   audio.currentTime=part.start;
+   $('hint').textContent='Загружаю запись…';
+   await audio.play();
+   if(playing==='audio'){$('hint').textContent='';tick()}
+ }catch(e){if(playing==='audio'){stop();$('hint').textContent='Откройте MP3 с устройства ниже.'}}
+};
+$('local').onchange=e=>{
+ stop();if(local)URL.revokeObjectURL(local);
+ if(e.target.files.length)audio.src=local=URL.createObjectURL(e.target.files[0]);
+};
+$('organ').onclick=()=>{
+ stop();ctx??=new AudioContext();ctx.resume();osc=ctx.createOscillator();
+ const amp=ctx.createGain();amp.gain.value=.09;osc.connect(amp);amp.connect(ctx.destination);
+ osc.setPeriodicWave(ctx.createPeriodicWave(new Float32Array(9),new Float32Array([0,1,.38,.22,.12,.055,.03,.012,.008])));
+ start=ctx.currentTime+.05;let t=start;
+ for(const [end,m] of part.notes){osc.frequency.setValueAtTime(440*2**((m+shift-69)/12),t);t=start+ratio*end}
+ osc.start(start);osc.stop(t);playing='organ';$('stop').disabled=false;tick();
+};
+const sources=[['Древнерусский распев','https://predanie.ru/audio/324892-priidite-poklonimsya/'],['Сретение','https://sretenie.ee/znamennoje-penije/'],['Андроников монастырь · 30 с','https://spaso-andronikov.moseparh.ru/o-znamennom-penii/']];
+fetch('measurements.json').then(r=>r.json()).then(d=>{
+ data=d;
+ for(const [i,p] of d.phrases.entries()){
+   const len=p.notes.at(-1)[0],dur=p.points.at(-1)[0];
+   $('times').innerHTML+='<tr><td>'+(i+1)+' · '+fmt(p.start)+'–'+fmt(p.stop)+' с</td><td>'+fmt(dur)+'</td><td>'+fmt(len)+'</td><td>'+fmt(len-dur)+'</td><td>+'+Math.round(100*(p.offset+12))+' ¢</td></tr>';
+ }
+ for(const [i,s] of d.stats.entries()){
+   $('stats').innerHTML+='<tr><td><a href="'+sources[i][1]+'">'+sources[i][0]+'</a></td><td>'+s.praat+'</td><td>'+s.both+'</td><td>'+s.within+' ('+(100*s.within/s.both).toFixed(1)+'%)</td><td>'+s.median+' ¢</td><td>'+s.octave+'</td></tr>';
+ }
+ for(const id of ['phrase','tune','fit'])$(id).onchange=update;
+ for(const id of ['app','praat'])$(id).onchange=()=>draw();
+ window.onresize=()=>draw();update();
+}).catch(e=>$('summary').textContent='Ошибка загрузки данных. Откройте страницу через локальный сервер.');
+</script></html>

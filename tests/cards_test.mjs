@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { schedule, queue } from '../cards-scheduler.mjs';
+import { schedule, queue } from '../app/cards-scheduler.mjs';
 
 const S = 1000;
 const M = 60 * S;

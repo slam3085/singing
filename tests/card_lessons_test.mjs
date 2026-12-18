@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {exercise,lessons,timeline} from '../card-lessons.mjs';
+import {exercise,lessons,timeline} from '../app/card-lessons.mjs';
 const read = slug=>JSON.parse(readFileSync(new URL('../znamenny/'+slug+'.json',import.meta.url)));
 const data = read('knowledge');
 

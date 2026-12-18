@@ -43,7 +43,7 @@ test('sw.js: cache-first с STATIC-списком', () => {
   assert(sw.includes("addEventListener('install'"));
   assert(sw.includes("addEventListener('fetch'"));
   assert(sw.includes('./index.html'));
-  assert(sw.includes('./Mezenets-Regular.ttf'));
+  assert(sw.includes('./assets/Mezenets-Regular.ttf'));
 });
 
 test('sw.js: оффлайн-fallback не отдаёт undefined на холодном кэше', () => {

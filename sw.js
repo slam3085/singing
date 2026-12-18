@@ -1,8 +1,8 @@
-const CACHE = 'znamenny-v1';
+const CACHE = 'znamenny-v2';
 const STATIC = [
-  './', './index.html', './cards.css',
-  './cards.mjs', './cards-scheduler.mjs', './card-lessons.mjs', './card-audio.mjs',
-  './Mezenets-Regular.ttf',
+  './', './index.html', './app/cards.css',
+  './app/cards.mjs', './app/cards-scheduler.mjs', './app/card-lessons.mjs', './app/card-audio.mjs',
+  './assets/Mezenets-Regular.ttf',
   './znamenny/knowledge.json', './znamenny/line-296.json', './znamenny/priidite.json',
   './znamenny/otche.json', './znamenny/priidite.png', './znamenny/otche.png',
   './znamenny/line-296.wav', './znamenny/without-turn.wav'

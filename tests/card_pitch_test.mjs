@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkPitch } from '../card-pitch.mjs';
+import { checkPitch } from '../app/card-pitch.mjs';
 
 test('returns "ok" for exact match', () => {
   const targets = [60];
