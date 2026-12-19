@@ -1,0 +1,222 @@
+/* ===== Карточки (знамёна) ===== */
+#cards { gap: 12px; padding-bottom: 16px; }
+.cards-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px;
+}
+.cards-head h2 { font: 600 24px/1.1 Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif; }
+#counts {
+    max-width: 54%;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: right;
+    color: #857a6b;
+}
+#taskChips {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 2px 2px 4px;
+}
+#taskChips button {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 7px 13px;
+    border: 1px solid #d2c5aa;
+    border-radius: 999px;
+    background: #fbf8f0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #4c443a;
+    white-space: nowrap;
+}
+#taskChips button.on {
+    border-color: #a33b24;
+    background: #a33b24;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(140, 45, 25, .24);
+}
+.cards-tools {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 2px;
+    font-size: 12px;
+    color: #857a6b;
+}
+.cards-tools label { display: flex; align-items: center; gap: 6px; }
+.cards-tools select {
+    max-width: 150px;
+    min-height: 44px;
+    padding: 5px 10px;
+    border: 1px solid #e3d9c5;
+    border-radius: 10px;
+    background: #fbf8f0;
+    font-size: 16px;
+    color: #4c443a;
+}
+label.task-select { display: none; }
+#cards article {
+    flex: 0 0 auto;
+    padding: 16px 14px 18px;
+    border: 1px solid #e3d9c5;
+    border-radius: 18px;
+    background: #fffdf7;
+    box-shadow: inset 0 1px 0 #fff;
+    text-align: center;
+}
+#question {
+    max-width: 34em;
+    min-height: 38px;
+    margin: 0 auto;
+    font-size: 13.5px;
+    color: #4c443a;
+}
+#symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 118px;
+    margin: 4px 0;
+    color: #1e1a15;
+}
+#symbol.sign-glyphs { font-size: 94px; line-height: 1.2; }
+#symbol.scan { margin: 16px auto; }
+#reveal { width: 100%; margin-top: 4px; }
+#cards .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: #fffdf7;
+    color: #241f19;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+#cards .btn:disabled { opacity: .45; }
+#cards .btn.primary {
+    color: #fff9ef;
+    background: linear-gradient(170deg, #b7472d, #8e2f1b);
+    box-shadow: 0 4px 14px rgba(140, 45, 25, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+#cards .btn.ghost {
+    border-color: #d2c5aa;
+    background: #fbf8f0;
+    color: #4c443a;
+}
+#practice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0 2px;
+    font-size: 12px;
+    color: #857a6b;
+}
+#practice .btn { min-height: 40px; padding: 7px 14px; font-size: 13px; }
+#feedback { min-height: 18px; margin-top: 6px; font-size: 13px; font-weight: 600; color: #a33b24; }
+#answer {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #e3d9c5;
+    text-align: left;
+}
+#name { margin-bottom: 6px; font: 600 22px/1.2 Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif; color: #a33b24; }
+#reading { font-size: 14px; color: #4c443a; }
+#model {
+    margin: 12px 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: #f7f2e6;
+    text-align: center;
+}
+#rhythm { margin-top: 6px; font-size: 12px; color: #857a6b; }
+#contour {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 30px;
+    gap: 4px;
+    margin-top: 10px;
+}
+#contour span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #f7e6df;
+    font-size: 10px;
+    color: #862d19;
+    text-align: center;
+}
+#contour small { align-self: end; font-size: 10px; color: #857a6b; }
+#usage { margin-top: 12px; font-size: 13px; line-height: 1.45; color: #4c443a; }
+#example { margin-top: 12px; border-top: 1px solid #e3d9c5; padding-top: 10px; }
+#example summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #a33b24; }
+#exampleName { margin: 8px 0 6px; font-size: 12px; color: #857a6b; }
+#fragment { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+#fragment > div {
+    flex: 0 0 auto;
+    min-width: 96px;
+    padding: 8px;
+    border: 1px solid #e3d9c5;
+    border-radius: 10px;
+    font: 14px/1.3 Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    text-align: center;
+}
+#fragment > div.selected { border-color: #a33b24; background: #f9e8c7; }
+#fragment .sign-glyphs { min-height: 48px; font-size: 40px; justify-content: center; display: flex; align-items: center; }
+#fragment .scan { margin: 0 auto 2px; }
+#explain { margin-top: 8px; font-size: 12px; line-height: 1.45; color: #4c443a; }
+#refs { margin-top: 12px; font-size: 11.5px; color: #857a6b; }
+#refs a { color: #a33b24; }
+#grades { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+#grades .btn {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 52px;
+    border: 1px solid #e3d9c5;
+    background: #f1ebdd;
+    font-size: 14px;
+    color: #4c443a;
+}
+#grades .btn small { font-size: 10.5px; font-weight: 400; color: #857a6b; }
+#grades .btn:nth-child(1) { background: #f7e3dc; }
+#grades .btn:nth-child(2) { background: #f8eed6; }
+#grades .btn:nth-child(3) { background: #e7efe3; }
+#grades .btn:nth-child(4) { background: #e3ecf3; }
+#storageNote { font-size: 11px; color: #a33b24; }
+.cards-foot { flex: 0 0 auto; text-align: center; }
+#fragment .lit { background: #336a57; color: #fff; }
+
+@media (max-width: 768px) {
+    .cards-tools select { font-size: 16px; }
+    label.task-select { display: none; }
+    #task { display: none; }
+    #symbol.sign-glyphs { font-size: 84px; }
+    #question { font-size: 13px; }
+    .cards-head h2 { font-size: 22px; }
+    #contour { grid-auto-rows: 26px; }
+    #grades { grid-template-columns: repeat(2, 1fr); }
+    #grades button { min-height: 44px; }
+    #taskChips button { min-height: 44px; }
+}
+
+@media (min-width: 769px) {
+    #cards { max-width: 640px; width: 100%; margin: 0 auto; }
+    #taskChips { display: none; }
+    label.task-select { display: flex; }
+    #cards article { padding: 22px 22px 24px; }
+    #symbol.sign-glyphs { font-size: 110px; }
+}

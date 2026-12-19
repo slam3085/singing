@@ -1,0 +1,679 @@
+{
+  "id": "lestvitsa",
+  "title": "Гамма · Лествица",
+  "tradition": "учебный звукоряд · вверх и вниз",
+  "verification": "manual_required",
+  "annotator": null,
+  "source": {
+    "file": "data/obikhod/sources/grigoriev.pdf",
+    "page": 10,
+    "url": "https://samstar-biblio.ucoz.ru/KnigiRaznye/Grigoriev_ch-bel.pdf#page=10"
+  },
+  "playback": {
+    "secondsPerUnit": 0.4
+  },
+  "phrases": [
+    {
+      "id": "up",
+      "text": "Вверх",
+      "breathAfter": true,
+      "signs": [
+        {
+          "id": "up-s1",
+          "name": "Стопица · Гораздо низко с крыжем",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF00"
+              ]
+            }
+          ],
+          "syllable": "ут",
+          "notes": [
+            {
+              "id": "up-n1",
+              "degree": 1,
+              "midi": 55,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s2",
+          "name": "Стопица · Низко с крыжем",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF01"
+              ]
+            }
+          ],
+          "syllable": "ре",
+          "notes": [
+            {
+              "id": "up-n2",
+              "degree": 2,
+              "midi": 57,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s3",
+          "name": "Стопица · Цата",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF02"
+              ]
+            }
+          ],
+          "syllable": "ми",
+          "notes": [
+            {
+              "id": "up-n3",
+              "degree": 3,
+              "midi": 59,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s4",
+          "name": "Стопица · Гораздо низко",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF03"
+              ]
+            }
+          ],
+          "syllable": "ут",
+          "notes": [
+            {
+              "id": "up-n4",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s5",
+          "name": "Стопица · Низко",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF04"
+              ]
+            }
+          ],
+          "syllable": "ре",
+          "notes": [
+            {
+              "id": "up-n5",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s6",
+          "name": "Стопица · Средне",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF05"
+              ]
+            }
+          ],
+          "syllable": "ми",
+          "notes": [
+            {
+              "id": "up-n6",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s7",
+          "name": "Стопица · Мало повыше",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF06"
+              ]
+            }
+          ],
+          "syllable": "фа",
+          "notes": [
+            {
+              "id": "up-n7",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s8",
+          "name": "Стопица · Повыше",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF07"
+              ]
+            }
+          ],
+          "syllable": "соль",
+          "notes": [
+            {
+              "id": "up-n8",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s9",
+          "name": "Стопица · Высоко",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF08"
+              ]
+            }
+          ],
+          "syllable": "ля",
+          "notes": [
+            {
+              "id": "up-n9",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s10",
+          "name": "Стопица · Мало повыше с хохлом",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF09"
+              ]
+            }
+          ],
+          "syllable": "фа",
+          "notes": [
+            {
+              "id": "up-n10",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s11",
+          "name": "Стопица · Повыше с хохлом",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF0A"
+              ]
+            }
+          ],
+          "syllable": "соль",
+          "notes": [
+            {
+              "id": "up-n11",
+              "degree": 11,
+              "midi": 72,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "up-s12",
+          "name": "Стопица · Высоко с хохлом",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF0B"
+              ]
+            }
+          ],
+          "syllable": "ля",
+          "notes": [
+            {
+              "id": "up-n12",
+              "degree": 12,
+              "midi": 74,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ]
+    },
+    {
+      "id": "down",
+      "text": "Вниз",
+      "breathAfter": true,
+      "signs": [
+        {
+          "id": "down-s1",
+          "name": "Стопица · Высоко с хохлом",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF0B"
+              ]
+            }
+          ],
+          "syllable": "ля",
+          "notes": [
+            {
+              "id": "down-n1",
+              "degree": 12,
+              "midi": 74,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s2",
+          "name": "Стопица · Повыше с хохлом",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF0A"
+              ]
+            }
+          ],
+          "syllable": "соль",
+          "notes": [
+            {
+              "id": "down-n2",
+              "degree": 11,
+              "midi": 72,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s3",
+          "name": "Стопица · Мало повыше с хохлом",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF09"
+              ]
+            }
+          ],
+          "syllable": "фа",
+          "notes": [
+            {
+              "id": "down-n3",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s4",
+          "name": "Стопица · Высоко",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF08"
+              ]
+            }
+          ],
+          "syllable": "ля",
+          "notes": [
+            {
+              "id": "down-n4",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s5",
+          "name": "Стопица · Повыше",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF07"
+              ]
+            }
+          ],
+          "syllable": "соль",
+          "notes": [
+            {
+              "id": "down-n5",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s6",
+          "name": "Стопица · Мало повыше",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF06"
+              ]
+            }
+          ],
+          "syllable": "фа",
+          "notes": [
+            {
+              "id": "down-n6",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s7",
+          "name": "Стопица · Средне",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF05"
+              ]
+            }
+          ],
+          "syllable": "ми",
+          "notes": [
+            {
+              "id": "down-n7",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s8",
+          "name": "Стопица · Низко",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF04"
+              ]
+            }
+          ],
+          "syllable": "ре",
+          "notes": [
+            {
+              "id": "down-n8",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s9",
+          "name": "Стопица · Гораздо низко",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF03"
+              ]
+            }
+          ],
+          "syllable": "ут",
+          "notes": [
+            {
+              "id": "down-n9",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s10",
+          "name": "Стопица · Цата",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF02"
+              ]
+            }
+          ],
+          "syllable": "ми",
+          "notes": [
+            {
+              "id": "down-n10",
+              "degree": 3,
+              "midi": 59,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s11",
+          "name": "Стопица · Низко с крыжем",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF01"
+              ]
+            }
+          ],
+          "syllable": "ре",
+          "notes": [
+            {
+              "id": "down-n11",
+              "degree": 2,
+              "midi": 57,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        },
+        {
+          "id": "down-s12",
+          "name": "Стопица · Гораздо низко с крыжем",
+          "glyphs": [
+            {
+              "codepoints": [
+                "U+1CF56"
+              ]
+            },
+            {
+              "role": "pitch-mark",
+              "codepoints": [
+                "U+1CF00"
+              ]
+            }
+          ],
+          "syllable": "ут",
+          "notes": [
+            {
+              "id": "down-n12",
+              "degree": 1,
+              "midi": 55,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required"
+        }
+      ]
+    }
+  ]
+}

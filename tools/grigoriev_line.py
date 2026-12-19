@@ -39,6 +39,8 @@ for key,name,cp,offsets,refs in [
  ("comma","Запятая",0x5d,[0],"20 №2, 242 №22")]:
     mod={"light":["U+1CF31"],"dark":["U+1CF30"],"triple":["U+1CF32"]}.get(key,[])
     kb["signs"][key]=dict(name=name,codepoints=[f"U+{0x1cf00+cp:X}"]+mod,offsets=offsets,units=[4] if len(offsets)==1 else [2,2],refs=refs)
+from expand_cards import extend
+extend(kb["signs"])
 save("knowledge.json",kb)
 data=[
  ("Бла","paraklit","m",[398,138,631,276],[404,182,460,219]),

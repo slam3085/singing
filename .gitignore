@@ -4,3 +4,12 @@
 .opencode/
 .certs/
 node_modules/
+
+dist/
+test-results/
+playwright-report/
+
+# Local benchmark datasets and generated reports
+.local/
+.local/pitch-benchmark*/
+.local/pitch-benchmark*.log

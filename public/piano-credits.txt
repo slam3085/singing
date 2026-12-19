@@ -1,0 +1,6 @@
+Salamander Grand Piano by Alexander Holm
+License: Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+Source: https://tonejs.github.io/audio/salamander/C4.mp3
+https://sfzlab.github.io/sfz-website/instruments/alexander-holm/salamander-grand-piano/
+C4 sample, played with pitch transposition and a release envelope.

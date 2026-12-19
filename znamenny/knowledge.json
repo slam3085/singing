@@ -111,6 +111,111 @@
       "previous.final",
       "U+1CF22",
       36
+    ],
+    "borzaya": [
+      "Борзая",
+      "Указательная помета",
+      "",
+      "U+1CF24",
+      12
+    ],
+    "tikhaya": [
+      "Тихая",
+      "Указательная помета",
+      "",
+      "U+1CF23",
+      12
+    ],
+    "kachka": [
+      "Качка",
+      "Указательная помета",
+      "",
+      "U+1CF29",
+      12
+    ],
+    "kupnaya": [
+      "Купная",
+      "Указательная помета",
+      "",
+      "U+1CF28",
+      12
+    ],
+    "udarka": [
+      "Ударка",
+      "Указательная помета",
+      "",
+      "U+1CF25",
+      12
+    ],
+    "zakidka": [
+      "Закидка",
+      "Указательная помета",
+      "",
+      "",
+      12
+    ],
+    "skoba": [
+      "Скобка",
+      "Указательная помета",
+      "",
+      "U+1CF2B",
+      12
+    ],
+    "lomka": [
+      "Ломка",
+      "Указательная помета",
+      "",
+      "U+1CF27",
+      12
+    ],
+    "podvertka-red": [
+      "Подвертка (красная)",
+      "Указательная помета",
+      "",
+      "U+1CF26",
+      12
+    ],
+    "otsechka": [
+      "Отсечка",
+      "Чёрный добавочный знак",
+      "",
+      "U+1CF35",
+      12
+    ],
+    "zaderzhka": [
+      "Задержка",
+      "Чёрный добавочный знак",
+      "",
+      "U+1CF33",
+      12
+    ],
+    "podchashie": [
+      "Подчашие",
+      "Чёрный добавочный знак",
+      "",
+      "U+1CF36",
+      12
+    ],
+    "podvertka-black": [
+      "Подвертка (чёрная)",
+      "Чёрный добавочный знак",
+      "",
+      "U+1CF36",
+      12
+    ],
+    "oblachko": [
+      "Облачко",
+      "Чёрный добавочный знак",
+      "",
+      "U+1CF3A",
+      12
+    ],
+    "sorochya": [
+      "Сорочья ножка",
+      "Чёрный добавочный знак",
+      "",
+      "U+1CF3B",
+      12
     ]
   },
   "rules": {
@@ -258,6 +363,128 @@
         4
       ],
       "refs": "20 №2, 242 №22"
+    },
+    "statya": {
+      "name": "Статия простая",
+      "codepoints": [
+        "U+1CF86"
+      ],
+      "offsets": [
+        0
+      ],
+      "units": [
+        8
+      ],
+      "refs": "22 №1",
+      "verification": "manual_required",
+      "annotator": null
+    },
+    "statya-dark": {
+      "name": "Статия мрачная",
+      "codepoints": [
+        "U+1CF86",
+        "U+1CF30"
+      ],
+      "offsets": [
+        0
+      ],
+      "units": [
+        8
+      ],
+      "refs": "22 №2",
+      "verification": "manual_required",
+      "annotator": null
+    },
+    "statya-light": {
+      "name": "Статия светлая",
+      "codepoints": [
+        "U+1CF86",
+        "U+1CF31"
+      ],
+      "offsets": [
+        0
+      ],
+      "units": [
+        8
+      ],
+      "refs": "22 №3",
+      "verification": "manual_required",
+      "annotator": null
+    },
+    "statya-comma": {
+      "name": "Статия с запятой",
+      "codepoints": [
+        "U+1CF87"
+      ],
+      "offsets": [
+        0
+      ],
+      "units": [
+        8
+      ],
+      "refs": "22 №4",
+      "verification": "manual_required",
+      "annotator": null
+    },
+    "statya-cross": {
+      "name": "Статия с крыжем",
+      "codepoints": [
+        "U+1CF88"
+      ],
+      "offsets": [
+        0
+      ],
+      "units": [
+        8
+      ],
+      "refs": "22 №5",
+      "verification": "manual_required",
+      "annotator": null
+    },
+    "arrow": {
+      "name": "Стрела простая",
+      "codepoints": [
+        "U+1CF92"
+      ],
+      "offsets": [
+        0
+      ],
+      "units": [
+        8
+      ],
+      "refs": "22 №6",
+      "verification": "manual_required",
+      "annotator": null
+    },
+    "arrow-thunder": {
+      "name": "Стрела громная",
+      "codepoints": [
+        "U+1CFA2"
+      ],
+      "offsets": [
+        0
+      ],
+      "units": [
+        8
+      ],
+      "refs": "22 №7",
+      "verification": "manual_required",
+      "annotator": null
+    },
+    "cross": {
+      "name": "Крыж",
+      "codepoints": [
+        "U+1CF81"
+      ],
+      "offsets": [
+        0
+      ],
+      "units": [
+        12
+      ],
+      "refs": "22 №8",
+      "verification": "manual_required",
+      "annotator": null
     }
   }
 }

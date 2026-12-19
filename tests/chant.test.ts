@@ -1,0 +1,144 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { allSigns, buildReference, eventOrigin, positionAt } from '../src/domain/chant';
+import { DTW_HOP_MS } from '../src/domain/dtw';
+import { evaluateSigns } from '../src/domain/evaluation';
+import type { Chant, ScaleDegree, UserFrame } from '../src/types';
+
+const dir = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'znamenny');
+const read = <T>(slug: string): T =>
+  JSON.parse(readFileSync(join(dir, `${slug}.json`), 'utf8')) as T;
+
+describe('chant data invariants', () => {
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+  for (const file of files) {
+    const data = JSON.parse(readFileSync(join(dir, file), 'utf8')) as Partial<Chant>;
+    if (!Array.isArray(data.phrases)) continue;
+    it(`${file}: ids, notes and verification are consistent`, () => {
+      const signIds = new Set<string>();
+      const noteIds = new Set<string>();
+      for (const phrase of data.phrases!) {
+        for (const sign of phrase.signs) {
+          expect(typeof sign.syllable).toBe('string');
+          expect(signIds.has(sign.id)).toBe(false);
+          signIds.add(sign.id);
+          for (const note of sign.notes) {
+            expect(noteIds.has(note.id)).toBe(false);
+            noteIds.add(note.id);
+            expect(Number.isInteger(note.durationUnits) && note.durationUnits > 0).toBe(true);
+            expect(Number.isInteger(note.degree) && note.degree >= 1 && note.degree <= 12).toBe(
+              true,
+            );
+            expect(Number.isInteger(note.midi) && note.midi >= 0 && note.midi <= 127).toBe(true);
+          }
+        }
+      }
+      expect(data.verification).toBe('manual_required');
+    });
+  }
+
+  it('priidite matches the textbook rows on pp. 23 and 42', () => {
+    const priidite = read<Chant>('priidite');
+    const expected = [
+      ['5677767777777675', '2222224222222246'],
+      ['5677767767777776765', '2222224224222242426'],
+      ['56777677777776777777767777676765', '22222242222422442222224222242426'],
+    ];
+    for (const [i, phrase] of priidite.phrases.entries()) {
+      const notes = phrase.signs.flatMap((s) => s.notes);
+      expect(notes.map((n) => n.degree).join('')).toBe(expected[i]![0]);
+      expect(notes.map((n) => n.durationUnits / 2).join('')).toBe(expected[i]![1]);
+    }
+  });
+});
+
+describe('reference timeline', () => {
+  const line = read<Chant>('line-296');
+
+  it('builds contiguous events and 25 ms reference frames', () => {
+    const timeline = buildReference(line, 0);
+    const noteCount = allSigns(line).reduce((n, s) => n + s.notes.length, 0);
+    expect(timeline.events.length).toBe(noteCount);
+    expect(timeline.events[0]!.start).toBe(0);
+    for (let i = 1; i < timeline.events.length; i++) {
+      expect(timeline.events[i]!.start).toBeCloseTo(timeline.events[i - 1]!.end, 10);
+    }
+    expect(timeline.duration).toBeCloseTo(4.8, 10);
+    expect(timeline.refFrames.length).toBe(Math.round((timeline.duration * 1000) / DTW_HOP_MS));
+    expect(timeline.refFrames[0]!.t).toBe(0);
+    expect(timeline.refFrames.at(-1)!.t).toBeLessThan(timeline.duration);
+    expect(positionAt(timeline.events, 0.5)?.index).toBe(0);
+    expect(eventOrigin(timeline.events, 2)).toBe(timeline.events.find((e) => e.index === 2)!.start);
+  });
+
+  it('transposes event midi', () => {
+    const base = buildReference(line, 0);
+    const shifted = buildReference(line, -12);
+    expect(shifted.events.map((e) => e.midi)).toEqual(base.events.map((e) => e.midi - 12));
+  });
+});
+
+describe('singing evaluation', () => {
+  const chant = read<Chant>('line-296');
+  const timeline = buildReference(chant, 0);
+  const signs = allSigns(chant);
+  const exactFrames: UserFrame[] = timeline.refFrames.map((f) => ({
+    t: f.t,
+    midi: f.midi,
+    isPause: f.isPause,
+  }));
+
+  it('scores exact and shifted performances', () => {
+    const good = evaluateSigns(signs, timeline.events, timeline.refFrames, exactFrames, 0);
+    expect(good.scored).toBe(signs.length);
+    expect(good.results.every((r) => r.cls === 'good')).toBe(true);
+    expect(good.pct).toBe(100);
+
+    const badFrames = exactFrames.map((f) => ({ ...f, midi: f.midi === null ? null : f.midi + 2 }));
+    const bad = evaluateSigns(signs, timeline.events, timeline.refFrames, badFrames, 0);
+    expect(bad.results.every((r) => r.cls === 'bad')).toBe(true);
+    expect(bad.goodCount).toBe(0);
+    expect(bad.pct).toBe(0);
+  });
+
+  it('marks insufficient coverage as unknown', () => {
+    const silent: UserFrame[] = exactFrames.map((f) => ({ ...f, midi: null, isPause: true }));
+    const result = evaluateSigns(signs, timeline.events, timeline.refFrames, silent, 0);
+    expect(
+      result.results.every((r) => r.cls === 'unknown' && r.status === 'недостаточно данных'),
+    ).toBe(true);
+    expect(result.scored).toBe(0);
+    expect(result.pct).toBeNull();
+  });
+
+  it('evaluates a suffix from a sign offset', () => {
+    const offset = 2;
+    const result = evaluateSigns(signs, timeline.events, timeline.refFrames, exactFrames, offset);
+    expect(result.results.map((r) => r.globalIdx)).toEqual(
+      signs.slice(offset).map((_, i) => offset + i),
+    );
+    expect(result.results[0]!.sign.id).toBe(signs[offset]!.id);
+  });
+});
+
+describe('scale shape', () => {
+  it('has 12 degrees 1..12', () => {
+    const scale = read<{ scale: ScaleDegree[] }>('knowledge').scale;
+    expect(scale.map((s) => s.degree)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
+  });
+});
+
+it('scales timing at 60% without changing pitches or the scoring frame interval', () => {
+  const chant = read<Chant>('otche');
+  const normal = buildReference(chant, -12);
+  const slow = buildReference(chant, -12, 0.6);
+  expect(slow.duration).toBeCloseTo(normal.duration / 0.6);
+  slow.events.forEach((event, i) => {
+    expect(event.start).toBeCloseTo(normal.events[i]!.start / 0.6);
+    expect(event.end).toBeCloseTo(normal.events[i]!.end / 0.6);
+    expect(event.midi).toBe(normal.events[i]!.midi);
+  });
+  expect(slow.refFrames[1]!.t - slow.refFrames[0]!.t).toBeCloseTo(DTW_HOP_MS / 1000);
+});
