@@ -1,7 +1,8 @@
 """Учебная лествица: пометы по Григорьеву, Рига, 2001, с. 9–10.
 
-Порядок помет сверяется с горкой на с. 10; стопицы — учебная
-ритмизация звукоряда, а не факсимиле отдельного песнопения.
+Полная лествица (крайние столбцы горки): три запятые с крыжем,
+запятая, два мрачных крюка, три светлых и три тресветлых крюка.
+Длительности остаются равными для учебного пения звукоряда.
 Unicode: https://unicode.org/charts/nameslist/n_1CF00.html
 """
 import json
@@ -10,7 +11,12 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 knowledge = json.loads((root / 'znamenny/knowledge.json').read_text())
 scale = knowledge['scale']
-stop = knowledge['signs']['stop']
+comma_cross = {
+    'name': 'Запятая с крыжем',
+    'codepoints': knowledge['signs']['comma']['codepoints'] + ['U+1CF40'],
+}
+signs = [comma_cross] * 3 + [knowledge['signs'][key] for key in
+                           ['comma'] + ['dark'] * 2 + ['light'] * 3 + ['triple'] * 3]
 mark_names = [
     'Гораздо низко с крыжем', 'Низко с крыжем', 'Цата',
     'Гораздо низко', 'Низко', 'Средне',
@@ -25,15 +31,15 @@ for direction, degrees in [('up', scale), ('down', list(reversed(scale)))]:
         'breathAfter': True,
         'signs': [{
             'id': f'{direction}-s{i}',
-            'name': f"{stop['name']} · {mark_names[step['degree'] - 1]}",
+            'name': f"{signs[step['degree'] - 1]['name']} · {mark_names[step['degree'] - 1]}",
             'glyphs': [
-                {'codepoints': stop['codepoints']},
+                {'codepoints': signs[step['degree'] - 1]['codepoints']},
                 {'role': 'pitch-mark',
                  'codepoints': [f"U+{0x1CF00 + step['degree'] - 1:X}"]},
             ],
             'syllable': step['name'],
             'notes': [{'id': f'{direction}-n{i}', 'degree': step['degree'],
-                       'midi': step['midiExample'], 'durationUnits': stop['units'][0]}],
+                       'midi': step['midiExample'], 'durationUnits': 4}],
             'verification': 'manual_required',
         } for i, step in enumerate(degrees, 1)],
     })
