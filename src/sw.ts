@@ -35,6 +35,16 @@ worker.addEventListener('fetch', (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
+      if (request.mode === 'navigate') {
+        try {
+          const response = await fetch(request, { cache: 'no-cache' });
+          if (response.ok) return response;
+        } catch {
+          // Keep the installed version available offline.
+        }
+        const shell = await cache.match('./index.html');
+        if (shell) return shell;
+      }
       // All cached resources are public, same-origin files; Vite varies bundles by Origin.
       const hit = await cache.match(request, { ignoreVary: true });
       if (hit) return hit;

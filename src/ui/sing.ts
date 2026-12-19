@@ -39,9 +39,11 @@ export interface SingScreen {
   loadChant(): Promise<void>;
   leave(): void;
   enter(): void;
+  busy(): boolean;
 }
 
-export function createSingScreen(): SingScreen {
+export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
+  let savingRecordings = 0;
   let fullChant: Chant | null = null;
   let chant: Chant | null = null;
   let scale: ScaleDegree[] | null = null;
@@ -329,6 +331,7 @@ export function createSingScreen(): SingScreen {
     const generation = captureGeneration;
     capture = null;
     if (completedCapture) {
+      savingRecordings++;
       el('recordingStatus').textContent = 'Сохраняю запись…';
       void completedCapture
         .finish()
@@ -343,12 +346,17 @@ export function createSingScreen(): SingScreen {
         .catch(() => {
           if (generation === captureGeneration)
             el('recordingStatus').textContent = 'Не удалось подготовить запись.';
+        })
+        .finally(() => {
+          savingRecordings--;
+          onIdle();
         });
     }
     stopReference();
     isRecording = false;
     if (rafId != null) cancelAnimationFrame(rafId);
     rafId = null;
+    queueMicrotask(onIdle);
   }
 
   function evaluate(signOffset: number): void {
@@ -538,6 +546,7 @@ export function createSingScreen(): SingScreen {
       pending = false;
       lockControls(false);
       alert(e instanceof Error ? e.message : String(e));
+      onIdle();
       return;
     }
     pending = false;
@@ -697,6 +706,7 @@ export function createSingScreen(): SingScreen {
   });
 
   return {
+    busy: () => pending || isRecording || savingRecordings > 0,
     loadChant,
     leave,
     enter,

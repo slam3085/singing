@@ -7,7 +7,14 @@ import { createSingScreen } from './ui/sing';
 type SectionName = 'sing' | 'cards';
 
 function init(): void {
-  const sing = createSingScreen();
+  let updateReady = false;
+  let reloading = false;
+  function applyUpdate(): void {
+    if (!updateReady || reloading || document.hidden || sing.busy()) return;
+    reloading = true;
+    window.location.reload();
+  }
+  const sing = createSingScreen(applyUpdate);
   const cards = createCardsScreen();
   const singSection = el('sing');
   const cardsSection = el('cards');
@@ -37,10 +44,42 @@ function init(): void {
   });
 
   if ('serviceWorker' in navigator && import.meta.env.PROD) {
+    let hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) {
+        hadController = true;
+        return;
+      }
+      updateReady = true;
+      applyUpdate();
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch((e: unknown) => {
-        console.warn('SW registration failed:', e);
+      const registrationPromise = navigator.serviceWorker.register('./sw.js', {
+        updateViaCache: 'none',
       });
+      void registrationPromise
+        .then((registration) => {
+          let checking = false;
+          const checkUpdate = async () => {
+            applyUpdate();
+            if (document.hidden || checking) return;
+            checking = true;
+            try {
+              await registration.update();
+            } catch {
+              // Offline: continue using the installed version.
+            } finally {
+              checking = false;
+            }
+          };
+          document.addEventListener('visibilitychange', () => void checkUpdate());
+          window.addEventListener('pageshow', () => void checkUpdate());
+          window.addEventListener('online', () => void checkUpdate());
+          void checkUpdate();
+        })
+        .catch((e: unknown) => {
+          console.warn('SW registration failed:', e);
+        });
     });
   }
   if (!window.isSecureContext) {

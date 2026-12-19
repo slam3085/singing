@@ -109,6 +109,27 @@ test('production installs a complete offline shell before opening cards', async 
   await expect(page.locator('#singTitle')).toContainText('Лествица');
 });
 
+test('service worker update waits until the singing recording is saved', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await page.reload();
+  await expect(page.locator('#scoreDisplay')).not.toBeEmpty();
+  await page.locator('#btnStart').click();
+  await expect(page.locator('#recordingStatus')).toContainText('Идёт запись');
+  await page.evaluate(() => {
+    document.body.dataset.beforeUpdate = 'true';
+    navigator.serviceWorker.dispatchEvent(new Event('controllerchange'));
+  });
+  await expect(page.locator('body')).toHaveAttribute('data-before-update', 'true');
+  await expect(page.locator('#recordingStatus')).toContainText('Идёт запись');
+  const reloaded = page.waitForEvent('load');
+  await page.locator('#btnStop').click();
+  await reloaded;
+  await expect(page.locator('body')).not.toHaveAttribute('data-before-update');
+  await page.locator('#recordingsPanel > summary').click();
+  await expect(page.locator('.recording-entry')).toHaveCount(1);
+});
+
 test('synthetic microphone starts without calibration, records, evaluates and releases tracks', async ({
   page,
 }, info) => {
