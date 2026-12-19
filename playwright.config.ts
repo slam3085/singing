@@ -22,6 +22,16 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['iPhone 13'], defaultBrowserType: 'chromium' } },
+    {
+      name: 'webkit-notation',
+      testMatch: 'notation.spec.ts',
+      use: {
+        ...devices['iPhone 13'],
+        browserName: 'webkit',
+        launchOptions: { args: [] },
+        permissions: [],
+      },
+    },
   ],
   webServer: {
     command: 'npm run preview',

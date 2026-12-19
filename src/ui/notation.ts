@@ -9,7 +9,54 @@ const slots = [
   { x: 68, y: 23, width: 11, height: 20 },
 ];
 let fontReady: Promise<FontFace[]> | undefined;
-const pitchRightEdges = new Map<string, number>();
+interface PitchImage {
+  url: string;
+  width: number;
+  height: number;
+  y: number;
+}
+const pitchImages = new Map<string, PitchImage>();
+
+function pitchImage(mark: string): PitchImage {
+  const cached = pitchImages.get(mark);
+  if (cached) return cached;
+  const canvas = document.createElement('canvas');
+  canvas.width = 400;
+  canvas.height = 300;
+  const context = canvas.getContext('2d')!;
+  context.font = '200px Mezenets';
+  // WebKit drops isolated combining marks in SVG. NBSP provides a base in Canvas.
+  context.fillText(`\u00a0${mark}`, 100, 220);
+  const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+  let left = canvas.width;
+  let top = canvas.height;
+  let right = -1;
+  let bottom = -1;
+  for (let y = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++) {
+      if (!pixels.data[(y * canvas.width + x) * 4 + 3]) continue;
+      left = Math.min(left, x);
+      top = Math.min(top, y);
+      right = Math.max(right, x);
+      bottom = Math.max(bottom, y);
+    }
+  }
+  if (right < left) throw new Error('Не удалось отрисовать красную помету');
+  const crop = document.createElement('canvas');
+  crop.width = right - left + 1;
+  crop.height = bottom - top + 1;
+  crop
+    .getContext('2d')!
+    .putImageData(context.getImageData(left, top, crop.width, crop.height), 0, 0);
+  const result = {
+    url: crop.toDataURL(),
+    width: crop.width / 2,
+    height: crop.height / 2,
+    y: 100 + (top - 220) / 2,
+  };
+  pitchImages.set(mark, result);
+  return result;
+}
 
 function svgElement<K extends keyof SVGElementTagNameMap>(
   name: K,
@@ -55,33 +102,17 @@ export function createScoreNotation(sign: Sign, id: string): SVGSVGElement {
     black.setAttribute('mask', `url(#${maskId})`);
   }
 
-  const red = svgElement('text', { x: 30, y: 100, class: 'pitch-mark' });
-  red.textContent = signGlyphs({ glyphs: pitchGroups });
+  const red = svgElement('image', { class: 'pitch-mark' });
   svg.append(red);
   svg.style.visibility = 'hidden';
   fontReady ??= document.fonts.load('100px Mezenets');
   void fontReady.then(() => {
-    const mark = red.textContent ?? '';
-    const size = getComputedStyle(svg);
-    const cacheKey = `${mark}:${size.width}:${size.height}:${size.fontSize}`;
-    let right = pitchRightEdges.get(cacheKey);
-    if (right === undefined) {
-      // Upcoming cells can be display:none. Measure in a separate, laid-out SVG.
-      const measure = svgElement('svg', {
-        class: 'score-notation',
-        viewBox: '20 0 140 110',
-      });
-      measure.style.cssText = `position:absolute;left:-10000px;visibility:hidden;width:${size.width};height:${size.height};font-size:${size.fontSize}`;
-      const sample = svgElement('text', { x: 30, y: 100 });
-      sample.textContent = mark;
-      measure.append(sample);
-      document.body.append(measure);
-      const box = sample.getBBox();
-      right = box.x + box.width - 30;
-      measure.remove();
-      pitchRightEdges.set(cacheKey, right);
-    }
-    red.setAttribute('x', String(80 - 100 * (sign.notation?.pitchMarkGapEm ?? 0.12) - right));
+    const image = pitchImage(signGlyphs({ glyphs: pitchGroups }));
+    red.setAttribute('href', image.url);
+    red.setAttribute('width', String(image.width));
+    red.setAttribute('height', String(image.height));
+    red.setAttribute('y', String(image.y));
+    red.setAttribute('x', String(80 - 100 * (sign.notation?.pitchMarkGapEm ?? 0.12) - image.width));
     svg.style.removeProperty('visibility');
   });
   return svg;
