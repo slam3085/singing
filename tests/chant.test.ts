@@ -52,6 +52,52 @@ describe('chant data invariants', () => {
       expect(notes.map((n) => n.durationUnits / 2).join('')).toBe(expected[i]![1]);
     }
   });
+
+  it('lestvitsa preserves the approved priznaki and occupied slots in both directions', () => {
+    const chant = read<Chant>('lestvitsa');
+    const up = chant.phrases[0]!.signs;
+    const down = chant.phrases[1]!.signs;
+    const modifiers = [
+      null,
+      'U+1CF42',
+      'U+1CF43',
+      null,
+      'U+1CF42',
+      'U+1CF43',
+      null,
+      'U+1CF42',
+      'U+1CF43',
+      null,
+      'U+1CF42',
+      'U+1CF43',
+    ];
+    const slots = [
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      [2],
+      [2],
+      [1, 2],
+      [1, 2],
+      [1, 2],
+      [1, 2, 3],
+      [1, 2, 3],
+      [1, 2, 3],
+    ];
+    expect(up).toHaveLength(12);
+    expect(down).toHaveLength(12);
+    up.forEach((sign, i) => {
+      const codepoints = sign.glyphs![0]!.codepoints;
+      expect(codepoints.filter((cp) => cp === 'U+1CF42' || cp === 'U+1CF43')).toEqual(
+        modifiers[i] ? [modifiers[i]] : [],
+      );
+      expect(sign.notation).toEqual({ pitchMarkGapEm: 0.12, ...(slots[i] && { slots: slots[i] }) });
+      expect(down[11 - i]!.glyphs).toEqual(sign.glyphs);
+      expect(down[11 - i]!.notation).toEqual(sign.notation);
+      expect(sign.notes[0]!.durationUnits).toBe(4);
+    });
+  });
 });
 
 describe('reference timeline', () => {

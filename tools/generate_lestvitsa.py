@@ -3,6 +3,7 @@
 Полная лествица (крайние столбцы горки): три запятые с крыжем,
 запятая, два мрачных крюка, три светлых и три тресветлых крюка.
 Длительности остаются равными для учебного пения звукоряда.
+Согласованные признаки и три слота: docs/lestvitsa.md.
 Unicode: https://unicode.org/charts/nameslist/n_1CF00.html
 """
 import json
@@ -23,6 +24,26 @@ mark_names = [
     'Мало повыше', 'Повыше', 'Высоко',
     'Мало повыше с хохлом', 'Повыше с хохлом', 'Высоко с хохлом',
 ]
+
+
+def black_glyphs(degree):
+    codepoints = list(signs[degree - 1]['codepoints'])
+    # Priznak must immediately follow the base neume to enable font shaping.
+    if degree in (2, 3, 5, 6, 8, 9, 11, 12):
+        codepoints.insert(1, 'U+1CF42' if degree % 3 == 2 else 'U+1CF43')
+    # Render the same three fixed positions, masking unoccupied slots in the UI.
+    if degree >= 5:
+        codepoints[-1] = 'U+1CF32'
+    return codepoints
+
+
+def notation(degree):
+    result = {'pitchMarkGapEm': 0.12}
+    if degree >= 5:
+        result['slots'] = [2] if degree <= 6 else [1, 2] if degree <= 9 else [1, 2, 3]
+    return result
+
+
 phrases = []
 for direction, degrees in [('up', scale), ('down', list(reversed(scale)))]:
     phrases.append({
@@ -33,10 +54,11 @@ for direction, degrees in [('up', scale), ('down', list(reversed(scale)))]:
             'id': f'{direction}-s{i}',
             'name': f"{signs[step['degree'] - 1]['name']} · {mark_names[step['degree'] - 1]}",
             'glyphs': [
-                {'codepoints': signs[step['degree'] - 1]['codepoints']},
+                {'codepoints': black_glyphs(step['degree'])},
                 {'role': 'pitch-mark',
                  'codepoints': [f"U+{0x1CF00 + step['degree'] - 1:X}"]},
             ],
+            'notation': notation(step['degree']),
             'syllable': step['name'],
             'notes': [{'id': f'{direction}-n{i}', 'degree': step['degree'],
                        'midi': step['midiExample'], 'durationUnits': 4}],

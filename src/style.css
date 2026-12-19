@@ -670,6 +670,9 @@
 
 .sign-glyphs:has(.pitch-mark) { display: block; }
 .sign-glyphs .pitch-mark { color: #b3261e; }
+.score-notation { display: block; width: 1.55em; height: 1.22em; }
+.score-notation text { font: 100px Mezenets; }
+.score-notation .pitch-mark { fill: #b3261e; }
 
 .recording-status, .recordings-panel p {
   font-size: 13px;

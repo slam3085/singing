@@ -18,6 +18,10 @@ export interface Sign {
   mark?: string | null;
   sprite?: number | null;
   glyphs?: Glyph[];
+  notation?: {
+    slots?: number[];
+    pitchMarkGapEm: number;
+  };
   turnApplied?: boolean;
   notes: Note[];
   verification?: string;

@@ -20,6 +20,7 @@ import {
   type PitchBounds,
   pitchRangeLabel,
 } from './graph';
+import { createScoreNotation } from './notation';
 import { loadPiano, pianoTone } from './piano';
 import { createRecordingArchive } from './recordings';
 import { outputTime } from './reference-audio';
@@ -109,7 +110,9 @@ export function createSingScreen(): SingScreen {
       cell.id = `sign-${i}`;
       const glyph = document.createElement('div');
       glyph.className = 'sign-glyphs';
-      if (sign.glyphs?.some((g) => g.role === 'pitch-mark')) {
+      if (sign.notation) {
+        glyph.append(createScoreNotation(sign, cell.id));
+      } else if (sign.glyphs?.some((g) => g.role === 'pitch-mark')) {
         for (const group of sign.glyphs) {
           const span = document.createElement('span');
           if (group.role === 'pitch-mark') span.className = 'pitch-mark';
@@ -368,7 +371,8 @@ export function createSingScreen(): SingScreen {
       row.className = `sign-result ${result?.cls ?? 'unknown'}`;
       const glyph = document.createElement('div');
       glyph.className = 'sign-glyphs';
-      glyph.textContent = signGlyphs(sign);
+      if (sign.notation) glyph.append(createScoreNotation(sign, `result-${i}`));
+      else glyph.textContent = signGlyphs(sign);
       const label = document.createElement('div');
       label.textContent = sign.syllable;
       row.title = `${sign.name}: ${result?.status ?? 'Без оценки'}`;
