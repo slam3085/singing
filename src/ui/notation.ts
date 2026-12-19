@@ -68,6 +68,15 @@ function svgElement<K extends keyof SVGElementTagNameMap>(
 }
 
 export function createScoreNotation(sign: Sign, id: string): SVGSVGElement {
+  if (sign.vector) {
+    const vector = svgElement('svg', {
+      viewBox: sign.vector.viewBox,
+      class: 'score-notation vector-notation',
+      'aria-hidden': 'true',
+    });
+    vector.append(svgElement('use', { href: sign.vector.src }));
+    return vector;
+  }
   const svg = svgElement('svg', {
     viewBox: '20 0 140 110',
     class: 'score-notation',

@@ -53,6 +53,49 @@ describe('chant data invariants', () => {
     }
   });
 
+  it('photo exercise keeps both pages in one playable chant, including the page transition', () => {
+    const chant = read<Chant>('photo-exercise');
+    const signs = allSigns(chant);
+    expect(signs).toHaveLength(110);
+    expect(chant.phrases).toHaveLength(11);
+    expect(chant.phrases[5]!.signs.map((s) => s.syllable)).toEqual([
+      'Прї',
+      'и',
+      'ди',
+      'те',
+      'по',
+      'кло',
+      'ним',
+      'ся',
+      'и',
+      'при',
+      'па',
+      'демъ',
+      'Хри',
+      'стꙋ.',
+    ]);
+    expect(signs.at(-1)!.syllable).toBe('ю.');
+    const letters = (text: string) => text.replace(/[\s.,—]/gu, '');
+    for (const phrase of chant.phrases) {
+      expect(letters(phrase.signs.map((s) => s.syllable).join(''))).toBe(letters(phrase.text));
+    }
+    const scale = read<{ scale: ScaleDegree[] }>('knowledge').scale;
+    const sprite = readFileSync(join(dir, 'photo-exercise.svg'), 'utf8');
+    expect(sprite).not.toMatch(/<(?:image|text)\b|data:image/);
+    for (const sign of signs) {
+      expect(sign.notes.length).toBeGreaterThan(0);
+      expect(sign.vector?.src).toMatch(/^\.\/znamenny\/photo-exercise\.svg#v\d+$/);
+      expect(sprite).toContain(`id="${sign.vector!.src.split('#')[1]}"`);
+      expect(sign.vector!.viewBox).toBe('0 0 135 110');
+      for (const note of sign.notes) {
+        expect(note.midi).toBe(scale[note.degree - 1]!.midiExample);
+      }
+    }
+    const timeline = buildReference(chant, 0);
+    expect(timeline.events.at(-1)!.signId).toBe(signs.at(-1)!.id);
+    expect(timeline.refFrames.length).toBeGreaterThan(0);
+  });
+
   it('lestvitsa preserves the approved priznaki and occupied slots in both directions', () => {
     const chant = read<Chant>('lestvitsa');
     const up = chant.phrases[0]!.signs;

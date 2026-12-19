@@ -81,6 +81,9 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   const micMode = el<HTMLSelectElement>('micMode');
   const utRegister = el<HTMLSelectElement>('utRegister');
   try {
+    const savedPiece = localStorage.getItem('znamenny.piece');
+    if (savedPiece && Array.from(pieceSelect.options).some((o) => o.value === savedPiece))
+      pieceSelect.value = savedPiece;
     const savedMode = localStorage.getItem('znamenny.micMode');
     if (savedMode === 'headphones') micMode.value = savedMode;
     const savedRegister = localStorage.getItem('znamenny.utRegister');
@@ -112,7 +115,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       cell.id = `sign-${i}`;
       const glyph = document.createElement('div');
       glyph.className = 'sign-glyphs';
-      if (sign.notation) {
+      if (sign.notation || sign.vector) {
         glyph.append(createScoreNotation(sign, cell.id));
       } else if (sign.glyphs?.some((g) => g.role === 'pitch-mark')) {
         for (const group of sign.glyphs) {
@@ -379,7 +382,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       row.className = `sign-result ${result?.cls ?? 'unknown'}`;
       const glyph = document.createElement('div');
       glyph.className = 'sign-glyphs';
-      if (sign.notation) glyph.append(createScoreNotation(sign, `result-${i}`));
+      if (sign.notation || sign.vector) glyph.append(createScoreNotation(sign, `result-${i}`));
       else glyph.textContent = signGlyphs(sign);
       const label = document.createElement('div');
       label.textContent = sign.syllable;
@@ -685,6 +688,11 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     setStatus('Остановлено.', 'info');
   });
   pieceSelect.addEventListener('change', () => {
+    try {
+      localStorage.setItem('znamenny.piece', pieceSelect.value);
+    } catch {
+      /* Selection remains available without persistent storage. */
+    }
     void loadChant().catch((e: unknown) =>
       setStatus(e instanceof Error ? e.message : String(e), 'bad'),
     );

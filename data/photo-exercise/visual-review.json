@@ -1,0 +1,708 @@
+{
+  "status": "pending_user_review",
+  "reviewedCount": 110,
+  "userCorrections": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    13,
+    14,
+    15
+  ],
+  "preservedInitialExamples": [
+    1,
+    7,
+    8,
+    10,
+    11
+  ],
+  "corrections": [
+    {
+      "number": 2,
+      "before": {
+        "black": "k2.2",
+        "red": "5",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.1",
+        "red": "5",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 3,
+      "before": {
+        "black": "k3.3",
+        "red": "6",
+        "lomka": false
+      },
+      "after": {
+        "black": "k3.2",
+        "red": "6",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 4,
+      "before": {
+        "black": "k0.23",
+        "red": "7",
+        "lomka": false
+      },
+      "after": {
+        "black": "k0.12",
+        "red": "7",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 5,
+      "before": {
+        "black": "k2.23",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.12",
+        "red": "8",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 6,
+      "before": {
+        "black": "k2.23",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "k3.12",
+        "red": "8",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 9,
+      "before": {
+        "black": "k2.123",
+        "red": "11",
+        "lomka": false
+      },
+      "after": {
+        "black": "k3.123",
+        "red": "11",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 12,
+      "before": {
+        "black": "k2.23",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.12",
+        "red": "8",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 13,
+      "before": {
+        "black": "k2.23",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.12",
+        "red": "8",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 14,
+      "before": {
+        "black": "k0.23",
+        "red": "7",
+        "lomka": false
+      },
+      "after": {
+        "black": "k0.12",
+        "red": "7",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 15,
+      "before": {
+        "black": "k3.3",
+        "red": "6",
+        "lomka": false
+      },
+      "after": {
+        "black": "k3.2",
+        "red": "6",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 16,
+      "before": {
+        "black": "k2.2",
+        "red": "5",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.1",
+        "red": "5",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 31,
+      "before": {
+        "black": "s0+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s0+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 32,
+      "before": {
+        "black": "s0+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s0+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 33,
+      "before": {
+        "black": "s0+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s0+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 36,
+      "before": {
+        "black": "k2.23+",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "p0+",
+        "red": "8",
+        "lomka": false,
+        "stroke": "upper-inside",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 37,
+      "before": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 38,
+      "before": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 39,
+      "before": {
+        "black": "s0+",
+        "red": "7",
+        "lomka": false
+      },
+      "after": {
+        "black": "s0+",
+        "red": "7",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 42,
+      "before": {
+        "black": "p0",
+        "red": "5",
+        "lomka": false
+      },
+      "after": {
+        "black": "p0",
+        "red": "5",
+        "lomka": false,
+        "stroke": "upper-inside",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 44,
+      "before": {
+        "black": "k0.23",
+        "red": "7",
+        "lomka": false
+      },
+      "after": {
+        "black": "k0.12",
+        "red": "7",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 48,
+      "before": {
+        "black": "k0.23",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "k0.12",
+        "red": "r",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 59,
+      "before": {
+        "black": "k3.3",
+        "red": "6",
+        "lomka": false
+      },
+      "after": {
+        "black": "k3.2",
+        "red": "6",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 60,
+      "before": {
+        "black": "k3.3",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "k3.2",
+        "red": "r",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 69,
+      "before": {
+        "black": "k0.23",
+        "red": "7",
+        "lomka": false
+      },
+      "after": {
+        "black": "k0.12",
+        "red": "7",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 77,
+      "before": {
+        "black": "k2.2",
+        "red": "5",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.1",
+        "red": "5",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 81,
+      "before": {
+        "black": "k2.23~",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.12~",
+        "red": "8",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": [
+          -7,
+          0
+        ]
+      }
+    },
+    {
+      "number": 84,
+      "before": {
+        "black": "k2.23~",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.12~",
+        "red": "8",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": [
+          21,
+          11
+        ]
+      }
+    },
+    {
+      "number": 85,
+      "before": {
+        "black": "s0+",
+        "red": "6",
+        "lomka": false
+      },
+      "after": {
+        "black": "s3+",
+        "red": "6",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 86,
+      "before": {
+        "black": "s0+",
+        "red": "7",
+        "lomka": false
+      },
+      "after": {
+        "black": "s0+",
+        "red": "7",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 87,
+      "before": {
+        "black": "k2.23~",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.12~",
+        "red": "8",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": [
+          4,
+          -1
+        ]
+      }
+    },
+    {
+      "number": 89,
+      "before": {
+        "black": "p0!",
+        "red": "6",
+        "lomka": false
+      },
+      "after": {
+        "black": "p0",
+        "red": "6",
+        "lomka": false,
+        "stroke": "tip",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 91,
+      "before": {
+        "black": "k2.23!",
+        "red": "8",
+        "lomka": true
+      },
+      "after": {
+        "black": "k2.12",
+        "red": "8",
+        "lomka": true,
+        "stroke": "lower-inside",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 97,
+      "before": {
+        "black": "k2.23",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.12",
+        "red": "8",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 98,
+      "before": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 99,
+      "before": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 100,
+      "before": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 101,
+      "before": {
+        "black": "b0+",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "b0+",
+        "red": "8",
+        "lomka": false,
+        "stroke": "palka-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 102,
+      "before": {
+        "black": "k2.23~",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.12~",
+        "red": "8",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": [
+          -6,
+          -2
+        ]
+      }
+    },
+    {
+      "number": 104,
+      "before": {
+        "black": "k2.23",
+        "red": "8",
+        "lomka": false
+      },
+      "after": {
+        "black": "k2.12",
+        "red": "8",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 105,
+      "before": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 106,
+      "before": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 107,
+      "before": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 108,
+      "before": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false
+      },
+      "after": {
+        "black": "s3+",
+        "red": "r",
+        "lomka": false,
+        "stroke": "stop-right",
+        "hookOffset": null
+      }
+    },
+    {
+      "number": 109,
+      "before": {
+        "black": "k0.23~",
+        "red": "7",
+        "lomka": false
+      },
+      "after": {
+        "black": "k0.12~",
+        "red": "7",
+        "lomka": false,
+        "stroke": null,
+        "hookOffset": [
+          21,
+          13
+        ]
+      }
+    }
+  ],
+  "rules": [
+    "One square: select left or middle slot from source, not default right slot.",
+    "Two squares: left and middle slots, not middle and right.",
+    "Flag height is read independently for each occurrence.",
+    "Inner and right strokes are separate observed components, not inferred from notes.",
+    "Lower hooks are positioned from each original body; a shared horizontal shift is not used."
+  ],
+  "semanticDataPreserved": true
+}

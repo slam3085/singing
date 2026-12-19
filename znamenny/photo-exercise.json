@@ -1,0 +1,6042 @@
+{
+  "id": "photo-exercise",
+  "title": "Господи Исусе Христе · упражнение по фото",
+  "tradition": "предварительное чтение · две страницы целиком",
+  "verification": "manual_required",
+  "annotator": null,
+  "source": {
+    "file": "data/photo-exercise/",
+    "pages": [
+      19,
+      20
+    ],
+    "annotator": null,
+    "sha256": {
+      "19": "55a0482d035f085f06ce37d81e3867b5dd942b75c99e144112c185a80690ccbd",
+      "20": "baa657a1e90d816879e4173df432d03190d52c7484bd3a62af35683f860c8259"
+    },
+    "fontSha256": "1dc0c0889505e7b989d79a6a4e6105ede5aec1b7a25398469a25c338bebc6fb5"
+  },
+  "playback": {
+    "secondsPerUnit": 0.2
+  },
+  "phrases": [
+    {
+      "id": "p1",
+      "text": "Господи їсꙋсе Христе, Сыне Божїи, помилꙋй насъ.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s1",
+          "syllable": "Го",
+          "legacyToken": "k4",
+          "mark": "4",
+          "rule": "p",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              125,
+              110,
+              240,
+              177
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v1",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "p0",
+            "red": "4",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Параклит",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n1-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "syllable": "спо",
+          "legacyToken": "k5",
+          "mark": "5",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              240,
+              115,
+              350,
+              178
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v2",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.1",
+            "red": "5",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n2-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "syllable": "ди",
+          "legacyToken": "k6",
+          "mark": "6",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              350,
+              104,
+              450,
+              174
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v3",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k3.2",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n3-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "syllable": "ї",
+          "legacyToken": "k7",
+          "mark": "7",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              450,
+              96,
+              560,
+              168
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v4",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k0.12",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n4-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "syllable": "сꙋ",
+          "legacyToken": "k8",
+          "mark": "8",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              560,
+              92,
+              680,
+              173
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v5",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.12",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n5-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "syllable": "се",
+          "legacyToken": "k8",
+          "mark": "9",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              680,
+              102,
+              790,
+              181
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v6",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k3.12",
+            "red": "9",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n6-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "syllable": "Хри",
+          "legacyToken": "k7",
+          "mark": "10",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              790,
+              122,
+              880,
+              187
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v7",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k0.123",
+            "red": "10",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 10,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n7-1",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "syllable": "сте",
+          "legacyToken": "k8",
+          "mark": "11",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              120,
+              222,
+              240,
+              299
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v8",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.123",
+            "red": "11",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 11,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n8-1",
+              "degree": 11,
+              "midi": 72,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s9",
+          "syllable": "Сы",
+          "legacyToken": "k8",
+          "mark": "12",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              240,
+              220,
+              350,
+              295
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v9",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k3.123",
+            "red": "12",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 12,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n9-1",
+              "degree": 12,
+              "midi": 74,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s10",
+          "syllable": "не",
+          "legacyToken": "k8",
+          "mark": "11",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              350,
+              214,
+              455,
+              292
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v8",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.123",
+            "red": "11",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 11,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n10-1",
+              "degree": 11,
+              "midi": 72,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s11",
+          "syllable": "Бо",
+          "legacyToken": "k7",
+          "mark": "10",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              455,
+              209,
+              560,
+              288
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v7",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k0.123",
+            "red": "10",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 10,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n11-1",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s12",
+          "syllable": "жї",
+          "legacyToken": "k8",
+          "mark": "9",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              560,
+              210,
+              680,
+              284
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v6",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k3.12",
+            "red": "9",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n12-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s13",
+          "syllable": "и",
+          "legacyToken": "k8",
+          "mark": "8",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              680,
+              217,
+              790,
+              294
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v5",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.12",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n13-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s14",
+          "syllable": "по",
+          "legacyToken": "k7",
+          "mark": "7",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              790,
+              230,
+              880,
+              304
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v4",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k0.12",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n14-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s15",
+          "syllable": "ми",
+          "legacyToken": "k6",
+          "mark": "6",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              120,
+              345,
+              230,
+              417
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v3",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k3.2",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n15-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s16",
+          "syllable": "лꙋй",
+          "legacyToken": "k5",
+          "mark": "5",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              230,
+              350,
+              350,
+              418
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v2",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.1",
+            "red": "5",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n16-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s17",
+          "syllable": "насъ.",
+          "legacyToken": "a4",
+          "mark": "4",
+          "rule": "x",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              350,
+              348,
+              435,
+              415
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v10",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "x0",
+            "red": "4",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крыж",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n17-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "text": "Господи помилꙋй.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s18",
+          "syllable": "Го",
+          "legacyToken": "k7",
+          "mark": "7",
+          "rule": "p",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              120,
+              460,
+              225,
+              535
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v11",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "p0",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Параклит",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n18-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s19",
+          "syllable": "спо",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              225,
+              460,
+              335,
+              537
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n19-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s20",
+          "syllable": "ди",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              335,
+              459,
+              450,
+              540
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n20-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s21",
+          "syllable": "по",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              450,
+              459,
+              560,
+              540
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n21-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s22",
+          "syllable": "ми",
+          "legacyToken": "gr",
+          "mark": "r",
+          "rule": "v",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              560,
+              463,
+              690,
+              541
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v13",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "v0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стрела простая",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n22-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ]
+        },
+        {
+          "id": "s23",
+          "syllable": "лꙋй.",
+          "legacyToken": "a7",
+          "mark": "r",
+          "rule": "x",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              690,
+              462,
+              790,
+              544
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v14",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "x0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крыж",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n23-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "text": "Господи помилꙋй.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s24",
+          "syllable": "Го",
+          "legacyToken": "k7",
+          "mark": "7",
+          "rule": "p",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              120,
+              582,
+              225,
+              660
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v11",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "p0",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Параклит",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n24-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s25",
+          "syllable": "спо",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              225,
+              584,
+              335,
+              665
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n25-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s26",
+          "syllable": "ди",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              335,
+              584,
+              450,
+              665
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n26-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s27",
+          "syllable": "по",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              450,
+              584,
+              560,
+              669
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n27-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s28",
+          "syllable": "ми",
+          "legacyToken": "g8",
+          "mark": "8",
+          "rule": "a",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              560,
+              588,
+              690,
+              670
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v15",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "a2fL",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Статия",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n28-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ]
+        },
+        {
+          "id": "s29",
+          "syllable": "лꙋй.",
+          "legacyToken": "a7",
+          "mark": "7",
+          "rule": "x",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              690,
+              591,
+              790,
+              673
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v16",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "x0",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крыж",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n29-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "text": "Господи помилꙋй.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s30",
+          "syllable": "Го",
+          "legacyToken": "k7+",
+          "mark": "7",
+          "rule": "p",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              115,
+              715,
+              225,
+              791
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v17",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "p0+",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Параклит с задержкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "zaderzhka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              34
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n30-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ]
+        },
+        {
+          "id": "s31",
+          "syllable": "спо",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              225,
+              721,
+              335,
+              798
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v18",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n31-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s32",
+          "syllable": "ди",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              335,
+              721,
+              450,
+              800
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v18",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n32-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s33",
+          "syllable": "по",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              450,
+              721,
+              560,
+              801
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v18",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n33-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s34",
+          "syllable": "ми",
+          "legacyToken": "g8",
+          "mark": "8",
+          "rule": "a",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              560,
+              723,
+              690,
+              809
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v15",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "a2fL",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Статия",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n34-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ]
+        },
+        {
+          "id": "s35",
+          "syllable": "лꙋй.",
+          "legacyToken": "a7",
+          "mark": "7",
+          "rule": "x",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              690,
+              733,
+              790,
+              812
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v16",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "x0",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крыж",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n35-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "text": "Господи помилꙋй.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s36",
+          "syllable": "Го",
+          "legacyToken": "k8+",
+          "mark": "8",
+          "rule": "p",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              80,
+              844,
+              205,
+              928
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v19",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "p0+",
+            "red": "8",
+            "lomka": false,
+            "stroke": "upper-inside",
+            "hookOffset": null
+          },
+          "name": "Параклит с задержкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "zaderzhka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              34
+            ],
+            "warnings": [
+              "Не установлено музыкальное значение внутреннего штриха; использовано базовое чтение с явными пометами."
+            ],
+            "turnApplied": false,
+            "status": "context_review"
+          },
+          "notes": [
+            {
+              "id": "n36-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ]
+        },
+        {
+          "id": "s37",
+          "syllable": "спо",
+          "legacyToken": "sro",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              205,
+              852,
+              320,
+              941
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v20",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n37-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s38",
+          "syllable": "ди",
+          "legacyToken": "sro",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              320,
+              855,
+              435,
+              940
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v20",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n38-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s39",
+          "syllable": "по",
+          "legacyToken": "s7+",
+          "mark": "7",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              435,
+              858,
+              570,
+              947
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v21",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0+",
+            "red": "7",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n39-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s40",
+          "syllable": "ми",
+          "legacyToken": "g6",
+          "mark": "6",
+          "rule": "a",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              570,
+              863,
+              700,
+              948
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v22",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "a3D",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Статия",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n40-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ]
+        },
+        {
+          "id": "s41",
+          "syllable": "лꙋй.",
+          "legacyToken": "a5",
+          "mark": "5",
+          "rule": "x",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              700,
+              866,
+              800,
+              954
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v23",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "x2",
+            "red": "5",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крыж",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n41-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "text": "Прїидите поклонимся и припадемъ Христꙋ.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s42",
+          "syllable": "Прї",
+          "legacyToken": "k5",
+          "mark": "5",
+          "rule": "p",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              70,
+              990,
+              195,
+              1078
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v24",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "p0",
+            "red": "5",
+            "lomka": false,
+            "stroke": "upper-inside",
+            "hookOffset": null
+          },
+          "name": "Параклит",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [
+              "Не установлено музыкальное значение внутреннего штриха; использовано базовое чтение с явными пометами."
+            ],
+            "turnApplied": false,
+            "status": "context_review"
+          },
+          "notes": [
+            {
+              "id": "n42-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s43",
+          "syllable": "и",
+          "legacyToken": "s6",
+          "mark": "6",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              195,
+              1000,
+              280,
+              1086
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v25",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n43-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s44",
+          "syllable": "ди",
+          "legacyToken": "k7",
+          "mark": "7",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              280,
+              1004,
+              410,
+              1096
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v4",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k0.12",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n44-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s45",
+          "syllable": "те",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              410,
+              1011,
+              535,
+              1098
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n45-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s46",
+          "syllable": "по",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              535,
+              1020,
+              650,
+              1100
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n46-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s47",
+          "syllable": "кло",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              650,
+              1020,
+              750,
+              1106
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n47-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s48",
+          "syllable": "ним",
+          "legacyToken": "k8",
+          "mark": "r",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              750,
+              1020,
+              865,
+              1106
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v26",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k0.12",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n48-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s49",
+          "syllable": "ся",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 19,
+            "bbox": [
+              865,
+              1019,
+              930,
+              1104
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n49-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s50",
+          "syllable": "и",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              105,
+              64,
+              200,
+              137
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v12",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n50-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s51",
+          "syllable": "при",
+          "legacyToken": "s6",
+          "mark": "6",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              200,
+              64,
+              290,
+              137
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v25",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n51-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s52",
+          "syllable": "па",
+          "legacyToken": "s7",
+          "mark": "7",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              290,
+              64,
+              385,
+              137
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v27",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n52-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s53",
+          "syllable": "демъ",
+          "legacyToken": "g8",
+          "mark": "8",
+          "rule": "a",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              385,
+              64,
+              485,
+              137
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v15",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "a2fL",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Статия",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n53-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ]
+        },
+        {
+          "id": "s54",
+          "syllable": "Хри",
+          "legacyToken": "cr",
+          "mark": "r",
+          "rule": "b",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              485,
+              64,
+              580,
+              137
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v28",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "b2",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Палка",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n54-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s55",
+          "syllable": "стꙋ.",
+          "legacyToken": "a7",
+          "mark": "7",
+          "rule": "x",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              580,
+              64,
+              675,
+              132
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v16",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "x0",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крыж",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n55-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "text": "Не ѹклони сердца моего въ словеса лꙋкавствїя, непщевати вины о грѣсѣхъ.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s56",
+          "syllable": "Не",
+          "legacyToken": "k4",
+          "mark": "4",
+          "rule": "p",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              80,
+              180,
+              190,
+              241
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v1",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "p0",
+            "red": "4",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Параклит",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n56-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s57",
+          "syllable": "ѹ",
+          "legacyToken": "ar",
+          "mark": "r",
+          "rule": "c",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              190,
+              176,
+              280,
+              236
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v29",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "c0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Запятая",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n57-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s58",
+          "syllable": "кло",
+          "legacyToken": "e5",
+          "mark": "5",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              280,
+              174,
+              375,
+              237
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v30",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "5",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n58-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s59",
+          "syllable": "ни",
+          "legacyToken": "k6",
+          "mark": "6",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              375,
+              169,
+              475,
+              235
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v3",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k3.2",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n59-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s60",
+          "syllable": "се",
+          "legacyToken": "kr",
+          "mark": "r",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              475,
+              168,
+              575,
+              234
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v31",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k3.2",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n60-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s61",
+          "syllable": "рдца",
+          "legacyToken": "a5",
+          "mark": "5",
+          "rule": "c",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              575,
+              173,
+              675,
+              236
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v32",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "c2",
+            "red": "5",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Запятая",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n61-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s62",
+          "syllable": "мо",
+          "legacyToken": "s6",
+          "mark": "6",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              675,
+              172,
+              775,
+              235
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v25",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n62-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s63",
+          "syllable": "е",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              775,
+              168,
+              850,
+              234
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v33",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n63-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s64",
+          "syllable": "го",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              80,
+              291,
+              190,
+              358
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v33",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n64-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s65",
+          "syllable": "въ сло",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              190,
+              286,
+              280,
+              351
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v33",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n65-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s66",
+          "syllable": "ве",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              280,
+              286,
+              375,
+              351
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v33",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n66-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s67",
+          "syllable": "са",
+          "legacyToken": "a5",
+          "mark": "5",
+          "rule": "c",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              375,
+              291,
+              475,
+              344
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v32",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "c2",
+            "red": "5",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Запятая",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n67-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s68",
+          "syllable": "лꙋ",
+          "legacyToken": "s6",
+          "mark": "6",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              475,
+              286,
+              575,
+              350
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v25",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n68-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s69",
+          "syllable": "ка",
+          "legacyToken": "k7",
+          "mark": "7",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              575,
+              286,
+              675,
+              350
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v4",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k0.12",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n69-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s70",
+          "syllable": "вствї",
+          "legacyToken": "cr",
+          "mark": "r",
+          "rule": "b",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              675,
+              286,
+              775,
+              344
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v34",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "b0",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Палка",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n70-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s71",
+          "syllable": "я",
+          "legacyToken": "e6",
+          "mark": "6",
+          "rule": "a",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              775,
+              291,
+              850,
+              348
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v35",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "a3",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Статия",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n71-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ]
+        },
+        {
+          "id": "s72",
+          "syllable": "не",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              80,
+              410,
+              190,
+              479
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v33",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n72-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s73",
+          "syllable": "пще",
+          "legacyToken": "s7",
+          "mark": "7",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              190,
+              408,
+              280,
+              479
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v27",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n73-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s74",
+          "syllable": "ва",
+          "legacyToken": "g8",
+          "mark": "8",
+          "rule": "a",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              280,
+              405,
+              375,
+              477
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v15",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "a2fL",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Статия",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n74-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ]
+        },
+        {
+          "id": "s75",
+          "syllable": "ти",
+          "legacyToken": "s6",
+          "mark": "6",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              375,
+              407,
+              475,
+              476
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v25",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n75-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s76",
+          "syllable": "ви",
+          "legacyToken": "a4",
+          "mark": "4",
+          "rule": "c",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              475,
+              409,
+              575,
+              469
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v36",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "c0",
+            "red": "4",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Запятая",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n76-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s77",
+          "syllable": "ны",
+          "legacyToken": "k5",
+          "mark": "5",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              575,
+              409,
+              675,
+              470
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v2",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.1",
+            "red": "5",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n77-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s78",
+          "syllable": "о",
+          "legacyToken": "er",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              675,
+              409,
+              775,
+              474
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v37",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n78-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s79",
+          "syllable": "грѣ",
+          "legacyToken": "cr",
+          "mark": "r",
+          "rule": "b",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              775,
+              412,
+              850,
+              478
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v28",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "b2",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Палка",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n79-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s80",
+          "syllable": "сѣхъ.",
+          "legacyToken": "a4",
+          "mark": "4",
+          "rule": "x",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              80,
+              531,
+              185,
+              591
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v10",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "x0",
+            "red": "4",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крыж",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n80-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "text": "Ѡ",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s81",
+          "syllable": "Ѡ",
+          "legacyToken": "k8~",
+          "mark": "8",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              70,
+              640,
+              180,
+              721
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v38",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.12~",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": [
+              -7,
+              0
+            ]
+          },
+          "name": "Крюк с подчашием",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "podchashie"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              26,
+              35
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n81-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            },
+            {
+              "id": "n81-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s82",
+          "syllable": "—",
+          "legacyToken": "s6o",
+          "mark": "6",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              180,
+              640,
+              280,
+              721
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v39",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3o",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица с очком",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              25,
+              26
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n82-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n82-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s83",
+          "syllable": "—",
+          "legacyToken": "g7",
+          "mark": "7",
+          "rule": "v",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              280,
+              640,
+              380,
+              717
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v40",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "v0",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стрела простая",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n83-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ]
+        },
+        {
+          "id": "s84",
+          "syllable": "—",
+          "legacyToken": "k8~",
+          "mark": "8",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              380,
+              640,
+              485,
+              721
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v41",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.12~",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": [
+              21,
+              11
+            ]
+          },
+          "name": "Крюк с подвёрткой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "podvertka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              26,
+              35
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n84-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n84-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s85",
+          "syllable": "—",
+          "legacyToken": "s6+",
+          "mark": "6",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              485,
+              640,
+              580,
+              721
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v42",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3+",
+            "red": "6",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n85-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s86",
+          "syllable": "—",
+          "legacyToken": "s7+",
+          "mark": "7",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              580,
+              640,
+              675,
+              721
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v21",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0+",
+            "red": "7",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n86-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s87",
+          "syllable": "—",
+          "legacyToken": "k8~",
+          "mark": "8",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              675,
+              640,
+              775,
+              721
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v43",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.12~",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": [
+              4,
+              -1
+            ]
+          },
+          "name": "Крюк с подчашием",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "podchashie"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              26,
+              35
+            ],
+            "warnings": [
+              "Нисходящее окончание перед «равно»: требуется сверка приоритета опевания."
+            ],
+            "turnApplied": false,
+            "status": "context_review"
+          },
+          "notes": [
+            {
+              "id": "n87-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            },
+            {
+              "id": "n87-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s88",
+          "syllable": "—.",
+          "legacyToken": "e8",
+          "mark": "r",
+          "rule": "a",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              775,
+              640,
+              860,
+              722
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v44",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "a2fL",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Статия",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              36
+            ],
+            "warnings": [
+              "Нисходящее окончание перед «равно»: требуется сверка приоритета опевания."
+            ],
+            "turnApplied": false,
+            "status": "context_review"
+          },
+          "notes": [
+            {
+              "id": "n88-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p9",
+      "text": "Веселитеся небеса.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s89",
+          "syllable": "Ве",
+          "legacyToken": "k6",
+          "mark": "6",
+          "rule": "p",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              70,
+              766,
+              180,
+              850
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v45",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "p0",
+            "red": "6",
+            "lomka": false,
+            "stroke": "tip",
+            "hookOffset": null
+          },
+          "name": "Параклит с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              34
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n89-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s90",
+          "syllable": "се",
+          "legacyToken": "sr",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              180,
+              767,
+              280,
+              849
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v33",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "r",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n90-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s91",
+          "syllable": "ли",
+          "legacyToken": "k8",
+          "mark": "8",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              280,
+              767,
+              390,
+              849
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v46",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.12",
+            "red": "8",
+            "lomka": true,
+            "stroke": "lower-inside",
+            "hookOffset": null
+          },
+          "name": "Крюк с ломкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "lomka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              36,
+              244
+            ],
+            "warnings": [
+              "Не установлено музыкальное значение внутреннего штриха; использовано базовое чтение с явными пометами."
+            ],
+            "turnApplied": false,
+            "status": "context_review"
+          },
+          "notes": [
+            {
+              "id": "n91-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n91-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s92",
+          "syllable": "те",
+          "legacyToken": "s6",
+          "mark": "6",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              390,
+              765,
+              485,
+              847
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v25",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n92-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s93",
+          "syllable": "ся",
+          "legacyToken": "s7o",
+          "mark": "7",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              485,
+              775,
+              580,
+              845
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v47",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s0o",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Стопица с очком",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              25,
+              26
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n93-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n93-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s94",
+          "syllable": "не",
+          "legacyToken": "a5",
+          "mark": "5",
+          "rule": "c",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              580,
+              777,
+              675,
+              843
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v32",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "c2",
+            "red": "5",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Запятая",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n94-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s95",
+          "syllable": "бе",
+          "legacyToken": "c6",
+          "mark": "6",
+          "rule": "b",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              675,
+              776,
+              775,
+              845
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v48",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "b3",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Палка",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n95-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s96",
+          "syllable": "са.",
+          "legacyToken": "e5",
+          "mark": "5",
+          "rule": "a",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              775,
+              777,
+              860,
+              845
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v49",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "a2",
+            "red": "5",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Статия",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n96-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "text": "Миръ и велїю милость.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s97",
+          "syllable": "Миръ",
+          "legacyToken": "k8",
+          "mark": "8",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              65,
+              902,
+              190,
+              980
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v5",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.12",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n97-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s98",
+          "syllable": "и",
+          "legacyToken": "sro",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              190,
+              910,
+              300,
+              980
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v20",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n98-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s99",
+          "syllable": "ве",
+          "legacyToken": "sro",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              300,
+              916,
+              410,
+              982
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v20",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n99-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s100",
+          "syllable": "лї",
+          "legacyToken": "sro",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              410,
+              916,
+              515,
+              982
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v20",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n100-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s101",
+          "syllable": "ю",
+          "legacyToken": "c8+",
+          "mark": "9",
+          "rule": "b",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              515,
+              916,
+              610,
+              986
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v50",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "b3+",
+            "red": "9",
+            "lomka": false,
+            "stroke": "palka-right",
+            "hookOffset": null
+          },
+          "name": "Палка с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              34
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n101-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s102",
+          "syllable": "ми",
+          "legacyToken": "k8~",
+          "mark": "8",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              610,
+              912,
+              720,
+              986
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v51",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.12~",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": [
+              -6,
+              -2
+            ]
+          },
+          "name": "Крюк с подчашием",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "podchashie"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              26,
+              35
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n102-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            },
+            {
+              "id": "n102-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s103",
+          "syllable": "лость.",
+          "legacyToken": "e6",
+          "mark": "6",
+          "rule": "x",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              720,
+              918,
+              865,
+              989
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v52",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "x3",
+            "red": "6",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крыж",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n103-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "text": "Церкви красныи раю.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s104",
+          "syllable": "Цер",
+          "legacyToken": "k8",
+          "mark": "8",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              65,
+              1042,
+              190,
+              1127
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v5",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k2.12",
+            "red": "8",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Крюк",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n104-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ]
+        },
+        {
+          "id": "s105",
+          "syllable": "кви",
+          "legacyToken": "sro",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              190,
+              1050,
+              300,
+              1128
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v20",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n105-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s106",
+          "syllable": "кра",
+          "legacyToken": "sro",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              300,
+              1051,
+              410,
+              1128
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v20",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n106-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s107",
+          "syllable": "сны",
+          "legacyToken": "sro",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              410,
+              1051,
+              515,
+              1128
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v20",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n107-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s108",
+          "syllable": "и",
+          "legacyToken": "sro",
+          "mark": "r",
+          "rule": "s",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              515,
+              1051,
+              610,
+              1128
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v20",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "s2+",
+            "red": "r",
+            "lomka": false,
+            "stroke": "stop-right",
+            "hookOffset": null
+          },
+          "name": "Стопица с отсечкой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "otsechka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n108-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s109",
+          "syllable": "ра",
+          "legacyToken": "k7~",
+          "mark": "7",
+          "rule": "k",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              610,
+              1050,
+              720,
+              1128
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v53",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "k0.12~",
+            "red": "7",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": [
+              21,
+              13
+            ]
+          },
+          "name": "Крюк с подвёрткой",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "podvertka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              26,
+              35
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n109-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n109-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ]
+        },
+        {
+          "id": "s110",
+          "syllable": "ю.",
+          "legacyToken": "e5",
+          "mark": "5",
+          "rule": "a",
+          "verification": "manual_required",
+          "source": {
+            "page": 20,
+            "bbox": [
+              720,
+              1058,
+              850,
+              1127
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/photo-exercise.svg#v49",
+            "viewBox": "0 0 135 110"
+          },
+          "visual": {
+            "black": "a2",
+            "red": "5",
+            "lomka": false,
+            "stroke": null,
+            "hookOffset": null
+          },
+          "name": "Статия",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22
+            ],
+            "warnings": [],
+            "turnApplied": false,
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n110-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "readingReference": {
+    "file": "data/obikhod/sources/grigoriev.pdf",
+    "edition": "Рига, 2001, 2-е издание",
+    "method": "По согласованным визуальным признакам и правилам пособия; не по legacyToken",
+    "kryzhDurationPolicy": "12 единиц: приблизительно 4+2 удара, с.22",
+    "annotator": null
+  }
+}

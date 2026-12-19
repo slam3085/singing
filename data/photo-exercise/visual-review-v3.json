@@ -1,0 +1,90 @@
+{
+  "status": "accepted_visual_by_user",
+  "round": 3,
+  "reviewedPiMarks": [
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    28,
+    34,
+    36,
+    53,
+    74,
+    81,
+    84,
+    87,
+    91,
+    97,
+    101,
+    102,
+    104
+  ],
+  "closedPiMarks": [
+    6,
+    9,
+    12,
+    101
+  ],
+  "preservedOpenPiExamples": [
+    5,
+    8,
+    10
+  ],
+  "flippedStems": [
+    28,
+    34,
+    53,
+    74,
+    88
+  ],
+  "middleFlags": [
+    37,
+    38,
+    58,
+    98,
+    99,
+    100,
+    105,
+    106,
+    107,
+    108
+  ],
+  "smallLowerLeftStrokes": [
+    54,
+    79
+  ],
+  "raisedFlag": 12,
+  "tipStroke": 89,
+  "palkaVerticalStem": 101,
+  "changedNumbers": [
+    6,
+    9,
+    12,
+    28,
+    34,
+    37,
+    38,
+    53,
+    54,
+    58,
+    74,
+    79,
+    88,
+    89,
+    98,
+    99,
+    100,
+    101,
+    105,
+    106,
+    107,
+    108
+  ],
+  "semanticDataPreserved": true,
+  "acceptanceQuote": "Так ну вроде пойдет",
+  "acceptanceScope": "Графическое согласование; не музыкальная верификация"
+}

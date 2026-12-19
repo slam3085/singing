@@ -20,7 +20,7 @@ function staticAssets(): Plugin {
           .filter((file) => /\.(js|css|ttf|mp3)$/.test(file))
           .map((file) => `./${file}`),
         ...(await readdir('znamenny'))
-          .filter((file) => /\.(json|png|wav)$/.test(file))
+          .filter((file) => /\.(json|png|svg|wav)$/.test(file))
           .map((file) => `./znamenny/${file}`),
       ];
       const version = createHash('sha256');

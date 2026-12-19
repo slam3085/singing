@@ -6,7 +6,7 @@ import type { Chant } from '../src/types';
 import { outputTime, scheduleVoice } from '../src/ui/reference-audio';
 
 describe('reference playback timing', () => {
-  for (const slug of ['priidite', 'otche', 'line-296']) {
+  for (const slug of ['priidite', 'otche', 'line-296', 'photo-exercise']) {
     it(`${slug}: notes, transitions and display follow the audible clock`, () => {
       const chant = JSON.parse(readFileSync(`znamenny/${slug}.json`, 'utf8')) as Chant;
       const { events, duration } = buildReference(chant, -12);

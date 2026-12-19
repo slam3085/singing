@@ -17,6 +17,7 @@ export interface Sign {
   rule?: string;
   mark?: string | null;
   sprite?: number | null;
+  vector?: { src: string; viewBox: string };
   glyphs?: Glyph[];
   notation?: {
     slots?: number[];

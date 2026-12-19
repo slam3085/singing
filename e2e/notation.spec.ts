@@ -1,5 +1,86 @@
 import { expect, test } from '@playwright/test';
 
+test('photo exercise renders vector outlines and red marks after reload', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#gearBtn').click();
+  await page.locator('#piece').selectOption('photo-exercise');
+  await page.locator('#sheetDone').click();
+  for (let pass = 0; pass < 2; pass++) {
+    await expect(page.locator('#singTitle')).toContainText('Господи Исусе Христе');
+    const signs = page.locator('#scoreDisplay .vector-notation');
+    await expect(signs).toHaveCount(110);
+    await expect(signs.locator('image, text')).toHaveCount(0);
+    const pixels = await signs.evaluateAll(async (nodes) => {
+      const source = await (await fetch('./znamenny/photo-exercise.svg')).text();
+      const sprite = new DOMParser().parseFromString(source, 'image/svg+xml');
+      const results = [];
+      for (const node of nodes) {
+        const href = node.querySelector('use')!.getAttribute('href')!;
+        const symbol = sprite.getElementById(href.split('#')[1]!)!;
+        const image = new Image();
+        image.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="135" height="110" viewBox="0 0 135 110">${symbol.innerHTML}</svg>`)}`;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = 135;
+        canvas.height = 110;
+        const context = canvas.getContext('2d')!;
+        context.drawImage(image, 0, 0);
+        const data = context.getImageData(0, 0, 135, 110).data;
+        let red = 0;
+        let black = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3]! < 100) continue;
+          if (data[i]! > data[i + 1]! + 50) red++;
+          else if (data[i]! < 80) black++;
+        }
+        const darkAt = (x: number, y: number) => {
+          const i = (y * 135 + x) * 4;
+          return data[i + 3]! > 100 && data[i]! < 80;
+        };
+        const barPixel = (59 * 135 + 37) * 4;
+        results.push({
+          red,
+          black,
+          squares: [darkAt(78, 57), darkAt(91, 45), darkAt(104, 33)],
+          closedPi: data[barPixel + 3]! > 100 && data[barPixel]! > data[barPixel + 1]! + 50,
+        });
+      }
+      return results;
+    });
+    for (const pixel of pixels) {
+      expect(pixel.red).toBeGreaterThan(10);
+      expect(pixel.black).toBeGreaterThan(100);
+    }
+    // User review: position matters as well as the number of squares.
+    const reviewedSlots: Record<number, boolean[]> = {
+      2: [true, false, false],
+      3: [false, true, false],
+      4: [true, true, false],
+      5: [true, true, false],
+      6: [true, true, false],
+      9: [true, true, true],
+      12: [true, true, false],
+      13: [true, true, false],
+      14: [true, true, false],
+      15: [false, true, false],
+    };
+    for (const [number, expected] of Object.entries(reviewedSlots)) {
+      expect(pixels[Number(number) - 1]!.squares, `Знамя № ${number}`).toEqual(expected);
+    }
+    const closedPi = new Set([6, 9, 12, 101]);
+    for (const number of [
+      5, 6, 8, 9, 10, 12, 13, 28, 34, 36, 53, 74, 81, 84, 87, 91, 97, 101, 102, 104,
+    ]) {
+      expect(pixels[number - 1]!.closedPi, `Нижняя перекладина пометы № ${number}`).toBe(
+        closedPi.has(number),
+      );
+    }
+    await expect(page.locator('#scoreDisplay .sign-syllable').last()).toHaveText('ю.');
+    if (pass === 0) await page.reload();
+  }
+  await page.screenshot({ path: `test-results/photo-exercise-${test.info().project.name}.png` });
+});
+
 test('approved ladder notation keeps red marks left after font loading and reload', async ({
   page,
 }) => {

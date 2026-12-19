@@ -21,7 +21,7 @@ test('settings, reference playback and card progress survive navigation and relo
   await expect(page.locator('#tempo')).toHaveValue('60');
   await page.locator('#tempo').fill('80');
   await expect(page.locator('#tempoValue')).toHaveText('80%');
-  await expect(page.locator('#piece option')).toHaveCount(1);
+  await expect(page.locator('#piece option')).toHaveCount(2);
   await expect(page.locator('#piece')).toHaveValue('lestvitsa');
   await expect(page.locator('#transpose, #autoPitch, #btnCalibrate')).toHaveCount(0);
   await expect(page.locator('#utRegister')).toHaveValue('low');
