@@ -9,6 +9,14 @@ test('singing counts in, pauses in place, resumes and cancels count-in', async (
   await page.locator('#btnStart').click();
   for (const count of ['3', '2', '1']) {
     await expect(page.locator('#statusBar')).toHaveText(count);
+    await expect(page.locator('#statusBar')).toHaveClass(/countdown/);
+    if (count === '3') {
+      const size = await page
+        .locator('#statusBar')
+        .evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
+      expect(size).toBeGreaterThanOrEqual(120);
+      await page.screenshot({ path: `test-results/countdown-${test.info().project.name}.png` });
+    }
     await expect(page.locator('#btnPause')).toBeDisabled();
     await expect(page.locator('#recordingStatus')).not.toContainText('Идёт запись');
   }

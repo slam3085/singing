@@ -334,6 +334,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   }
 
   function stopRecording(): void {
+    el('statusBar').classList.remove('countdown');
     lifecycle++;
     pending = false;
     paused = false;
@@ -545,9 +546,10 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   async function countIn(generation: number): Promise<boolean> {
     for (const count of [3, 2, 1]) {
       if (generation !== lifecycle) return false;
-      setStatus(String(count), 'info');
+      setStatus(String(count), 'info countdown');
       await new Promise((resolve) => setTimeout(resolve, 1000));
     }
+    if (generation === lifecycle) el('statusBar').classList.remove('countdown');
     return generation === lifecycle;
   }
 

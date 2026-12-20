@@ -692,3 +692,20 @@
 
 .sign-results[hidden] { display: none; }
 .sign-result.unknown { background: #eee; color: #666; border-color: #ccc; }
+
+/* Count-in stays visible even when the transport is below the fold. */
+.status-bar.countdown {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: rgb(255 249 239 / 90%);
+  color: #8e2f1b;
+  font-size: clamp(120px, 35vmin, 240px);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
