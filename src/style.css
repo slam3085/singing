@@ -701,7 +701,7 @@
   display: grid;
   place-items: center;
   margin: 0;
-  background: rgb(255 249 239 / 90%);
+  background: rgb(255 249 239 / 20%);
   color: #8e2f1b;
   font-size: clamp(120px, 35vmin, 240px);
   font-weight: 800;
