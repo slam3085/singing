@@ -75,6 +75,14 @@ export class SingingCapture {
     return this.error;
   }
 
+  pause(): void {
+    if (this.recorder?.state === 'recording') this.recorder.pause();
+  }
+
+  resume(): void {
+    if (this.recorder?.state === 'paused') this.recorder.resume();
+  }
+
   raw(
     t: number,
     result: PitchResult,

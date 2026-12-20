@@ -64,12 +64,13 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
                 Петь
             </button>
+            <button class="btn primary" id="btnPause" hidden disabled>Пауза</button>
             <button class="btn stop" id="btnStop" disabled hidden>
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
                 Стоп
             </button>
         </div>
-        <div class="status-bar" id="statusBar"></div>
+        <div class="status-bar" id="statusBar" role="status" aria-live="polite"></div>
         <p class="recording-status" id="recordingStatus" role="status">Во время пения записывается микрофон. Запись сохраняется после остановки.</p>
         <details class="recordings-panel" id="recordingsPanel">
             <summary>Мои записи</summary>
@@ -197,8 +198,8 @@
             </label>
             <label class="field">Темп
                 <div class="range-row">
-                    <input type="range" id="tempo" min="40" max="120" step="5" value="60" aria-label="Темп">
-                    <output id="tempoValue">60%</output>
+                    <input type="range" id="tempo" min="40" max="120" step="5" value="100" aria-label="Темп">
+                    <output id="tempoValue">100%</output>
                 </div>
             </label>
             <label class="field">Громкость эталона

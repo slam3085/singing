@@ -71,6 +71,9 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   let recordingSignOffset = 0;
   let lifecycle = 0;
   let pending = false;
+  let paused = false;
+  let recordingOrigin = 0;
+  let recordingStart = 0;
   let rafId: number | null = null;
   let playbackRaf: number | null = null;
   let pianoBuffer: AudioBuffer | undefined;
@@ -81,9 +84,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   const micMode = el<HTMLSelectElement>('micMode');
   const utRegister = el<HTMLSelectElement>('utRegister');
   try {
-    const savedPiece = localStorage.getItem('znamenny.piece');
-    if (savedPiece && Array.from(pieceSelect.options).some((o) => o.value === savedPiece))
-      pieceSelect.value = savedPiece;
+    pieceSelect.value = 'lestvitsa';
     const savedMode = localStorage.getItem('znamenny.micMode');
     if (savedMode === 'headphones') micMode.value = savedMode;
     const savedRegister = localStorage.getItem('znamenny.utRegister');
@@ -224,10 +225,14 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     btnStop.disabled = !busy;
     btnStart.hidden = busy;
     btnStop.hidden = !busy;
+    const pauseButton = el<HTMLButtonElement>('btnPause');
+    pauseButton.hidden = !busy;
+    pauseButton.disabled = !busy || pending;
+    pauseButton.textContent = paused ? 'Продолжить' : 'Пауза';
     cardsTab.disabled = busy;
   }
 
-  function playReference(signStart = 0, recording = false): number {
+  function playReference(signStart = 0, recording = false, resumeAt?: number): number {
     const ctx = ensureAudioContext();
     stopReference();
     if (!referenceGain || referenceGain.context !== ctx) {
@@ -236,9 +241,9 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       referenceGain.connect(ctx.destination);
     }
     void ctx.resume?.();
-    const origin = eventOrigin(events, signStart);
+    const origin = resumeAt ?? eventOrigin(events, signStart);
     const t0 = ctx.currentTime + 0.1;
-    const segment = events.filter((e) => e.index >= signStart);
+    const segment = events.filter((e) => e.index >= signStart && e.end > origin);
     if (!pianoBuffer) throw new Error('Пианино ещё загружается');
     for (const [i, note] of segment.entries()) {
       const next = segment[i + 1];
@@ -250,8 +255,9 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
           referenceGain,
           pianoBuffer,
           note.midi,
-          t0 + note.start - origin,
-          (note.end - note.start) * (articulation.value === 'separate' ? 0.85 : 1),
+          t0 + Math.max(note.start, origin) - origin,
+          (note.end - Math.max(note.start, origin)) *
+            (articulation.value === 'separate' ? 0.85 : 1),
           connected ? Math.min(0.08, (next.end - next.start) / 3) : 0,
         ),
       );
@@ -328,6 +334,9 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   }
 
   function stopRecording(): void {
+    lifecycle++;
+    pending = false;
+    paused = false;
     appendPitchFrame(recordingTracker?.flush() ?? null);
     recordingTracker = null;
     const completedCapture = capture;
@@ -356,6 +365,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
         });
     }
     stopReference();
+    lockControls(false);
     isRecording = false;
     if (rafId != null) cancelAnimationFrame(rafId);
     rafId = null;
@@ -409,8 +419,8 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     );
   }
 
-  function collectFrames(startTime: number | null = null): void {
-    userFrames = [];
+  function collectFrames(startTime: number, origin: number, continuing = false): void {
+    if (!continuing) userFrames = [];
     recordingTracker = new PitchTracker();
     graphBounds = undefined;
     const ctx = ensureAudioContext();
@@ -418,17 +428,13 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     if (!input) return;
     const buf = new Float32Array(input.fftSize);
     const offset = recordingSignOffset;
-    const origin = eventOrigin(events, offset);
-    const startMs = performance.now();
+    recordingOrigin = origin;
+    recordingStart = startTime;
     let nextSample = origin;
     let lastInput: { db: number; minDb: number } | null = null;
     const tick = () => {
       if (!isRecording) return;
-      const t =
-        origin +
-        (startTime == null
-          ? (performance.now() - startMs) / 1000
-          : outputTime(ensureAudioContext()) - startTime);
+      const t = origin + outputTime(ctx) - startTime;
       if (t < origin) {
         rafId = requestAnimationFrame(tick);
         return;
@@ -536,6 +542,15 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     setStatus('', '');
   }
 
+  async function countIn(generation: number): Promise<boolean> {
+    for (const count of [3, 2, 1]) {
+      if (generation !== lifecycle) return false;
+      setStatus(String(count), 'info');
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+    return generation === lifecycle;
+  }
+
   async function begin(offset: number): Promise<void> {
     if (pending || isRecording || isPlaying) return;
     const generation = lifecycle;
@@ -544,8 +559,9 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     try {
       await setupMic();
       await ensureAudioContext().resume();
-      if (generation !== lifecycle) return;
+      if (!(await countIn(generation))) return;
     } catch (e) {
+      if (generation !== lifecycle) return;
       pending = false;
       lockControls(false);
       alert(e instanceof Error ? e.message : String(e));
@@ -580,7 +596,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       const start = playReference(offset, true);
       lockControls(true);
       setStatus('Поём!', 'info');
-      collectFrames(start);
+      collectFrames(start, eventOrigin(events, offset));
     } catch (error) {
       stopRecording();
       lockControls(false);
@@ -608,7 +624,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     lifecycle++;
     pending = false;
     lockControls(false);
-    if (isPlaying || isRecording) el<HTMLButtonElement>('btnStop').click();
+    stopRecording();
     closeResults();
     closeSettingsSheet();
     if (micStream) {
@@ -681,6 +697,44 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   const start = () => void begin(0);
   el('btnStart').addEventListener('click', start);
   el('btnRepeat').addEventListener('click', closeResults);
+  el('btnPause').addEventListener('click', async () => {
+    if (pending) return;
+    if (paused) {
+      const generation = lifecycle;
+      pending = true;
+      lockControls(true);
+      if (!(await countIn(generation))) return;
+      pending = false;
+      paused = false;
+      capture?.resume();
+      const start = playReference(recordingSignOffset, true, graphTime);
+      collectFrames(start, graphTime, true);
+      lockControls(true);
+      el('recordingStatus').textContent = '● Идёт запись микрофона — даже если линия пропадает.';
+      setStatus('Поём!', 'info');
+      return;
+    }
+    if (!isRecording) return;
+    const position = Math.min(
+      duration,
+      Math.max(
+        recordingOrigin,
+        recordingOrigin + outputTime(ensureAudioContext()) - recordingStart,
+      ),
+    );
+    appendPitchFrame(recordingTracker?.flush() ?? null);
+    recordingTracker = null;
+    isRecording = false;
+    if (rafId != null) cancelAnimationFrame(rafId);
+    rafId = null;
+    stopReference();
+    capture?.pause();
+    paused = true;
+    showPosition(position);
+    lockControls(true);
+    el('recordingStatus').textContent = 'Запись на паузе.';
+    setStatus('Пауза', 'info');
+  });
   el('btnStop').addEventListener('click', () => {
     stopRecording();
     highlightSign(-1);
@@ -714,7 +768,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   });
 
   return {
-    busy: () => pending || isRecording || savingRecordings > 0,
+    busy: () => pending || paused || isRecording || savingRecordings > 0,
     loadChant,
     leave,
     enter,

@@ -18,7 +18,7 @@ test('settings, reference playback and card progress survive navigation and relo
   expect(graphGeometry.height).toBeGreaterThanOrEqual(120);
   await page.screenshot({ path: `test-results/${info.project.name}-sing.png`, fullPage: true });
   await page.locator('#gearBtn').click();
-  await expect(page.locator('#tempo')).toHaveValue('60');
+  await expect(page.locator('#tempo')).toHaveValue('100');
   await page.locator('#tempo').fill('80');
   await expect(page.locator('#tempoValue')).toHaveText('80%');
   await expect(page.locator('#piece option')).toHaveCount(2);

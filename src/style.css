@@ -336,10 +336,10 @@
         .transport {
             flex: 0 0 auto;
             display: grid;
-            grid-template-columns: 1fr 1.12fr;
+            grid-template-columns: 1fr 1fr;
             gap: 8px;
         }
-        .transport #btnStop { grid-column: 1 / -1; }
+        .transport #btnStart { grid-column: 1 / -1; }
         .status-bar {
             flex: 0 0 auto;
             min-height: 16px;
