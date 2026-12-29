@@ -21,7 +21,7 @@ test('settings, reference playback and card progress survive navigation and relo
   await expect(page.locator('#tempo')).toHaveValue('100');
   await page.locator('#tempo').fill('80');
   await expect(page.locator('#tempoValue')).toHaveText('80%');
-  await expect(page.locator('#piece option')).toHaveCount(2);
+  await expect(page.locator('#piece option')).toHaveCount(3);
   await expect(page.locator('#piece')).toHaveValue('lestvitsa');
   await expect(page.locator('#transpose, #autoPitch, #btnCalibrate')).toHaveCount(0);
   await expect(page.locator('#utRegister')).toHaveValue('low');
@@ -105,6 +105,12 @@ test('production installs a complete offline shell before opening cards', async 
   await expect(page.locator('#answer')).toBeVisible();
   await page.locator('#singTab').click();
   await page.locator('#gearBtn').click();
+  await page.locator('#piece').selectOption('lesson6-exercise');
+  await expect(page.locator('#singTitle')).toContainText('Величаемъ Тя');
+  await expect(page.locator('#scoreDisplay .vector-notation')).toHaveCount(80);
+  await expect
+    .poll(() => page.evaluate(async () => (await fetch('./znamenny/lesson6-exercise.svg')).ok))
+    .toBe(true);
   await page.locator('#piece').selectOption('lestvitsa');
   await expect(page.locator('#singTitle')).toContainText('Лествица');
 });

@@ -1,0 +1,173 @@
+{
+  "sourceCoordinates": "pixels in numbered source crops; 51 extended by 30px left and 30px down",
+  "method": "manual landmarks checked against dark-pixel spans; paths remain Mezenets components",
+  "signs": {
+    "33": {
+      "kind": "doubleCup",
+      "scale": 0.4,
+      "origin": [
+        139,
+        202
+      ],
+      "cap": [
+        139,
+        3,
+        182,
+        86
+      ],
+      "upperCup": [
+        140,
+        79,
+        187,
+        128
+      ],
+      "lowerCup": [
+        146,
+        126,
+        194,
+        202
+      ],
+      "capJoin": [
+        164,
+        95
+      ],
+      "cupJoin": [
+        [
+          153,
+          123
+        ],
+        [
+          151,
+          141
+        ]
+      ],
+      "redBox": [
+        46,
+        23,
+        106,
+        59
+      ]
+    },
+    "51": {
+      "kind": "flag",
+      "scale": 0.388,
+      "origin": [
+        92,
+        221
+      ],
+      "body": [
+        92,
+        74,
+        150,
+        138
+      ],
+      "axes": [
+        {
+          "top": [
+            125,
+            14
+          ],
+          "bottom": [
+            115,
+            220
+          ],
+          "width": 3.5
+        }
+      ],
+      "redBox": [
+        6,
+        27,
+        82,
+        65
+      ]
+    },
+    "57": {
+      "kind": "flag",
+      "scale": 0.56,
+      "origin": [
+        132,
+        201
+      ],
+      "body": [
+        132,
+        96,
+        182,
+        140
+      ],
+      "axes": [
+        {
+          "top": [
+            157,
+            58
+          ],
+          "bottom": [
+            157,
+            201
+          ],
+          "width": 2
+        },
+        {
+          "top": [
+            134,
+            72
+          ],
+          "bottom": [
+            134,
+            140
+          ],
+          "width": 1.5
+        }
+      ],
+      "redBox": [
+        47,
+        44,
+        100,
+        73
+      ]
+    },
+    "80": {
+      "kind": "flag",
+      "scale": 0.426,
+      "origin": [
+        103,
+        195
+      ],
+      "body": [
+        103,
+        60,
+        159,
+        122
+      ],
+      "axes": [
+        {
+          "top": [
+            134,
+            12
+          ],
+          "bottom": [
+            127,
+            195
+          ],
+          "width": 3
+        },
+        {
+          "top": [
+            161,
+            7
+          ],
+          "bottom": [
+            157,
+            98
+          ],
+          "width": 2.5
+        }
+      ],
+      "redBox": [
+        44,
+        8,
+        92,
+        78
+      ]
+    }
+  }
+}

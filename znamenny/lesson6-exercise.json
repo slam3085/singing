@@ -1,0 +1,4397 @@
+{
+  "id": "lesson6-exercise",
+  "title": "Величаемъ Тя · урок 6",
+  "tradition": "знаменный распев · учебное чтение",
+  "verification": "manual_required",
+  "annotator": null,
+  "source": {
+    "pages": [
+      25,
+      26
+    ],
+    "sha256": {
+      "25": "b5a6e80fb06efceb3fd80a779af6050911c24026fd4ae9e9cc6b8cd7221ffd1e",
+      "26": "dfc5e93d4376f364206a37c6c84bae4a33c9793003bd675addfdb4d532717f8a"
+    },
+    "bboxSize": [
+      2752,
+      3669
+    ],
+    "fontSha256": "1dc0c0889505e7b989d79a6a4e6105ede5aec1b7a25398469a25c338bebc6fb5",
+    "note": "С. 25 и продолжение до начала урока 7. Номер второй страницы принят по порядку. Хеши относятся к исходным JPEG, координаты — к вертикальным снимкам после поворота и масштабирования.",
+    "file": "data/lesson6-review/",
+    "annotator": null,
+    "primaryBook": "data/obikhod/sources/grigoriev.pdf",
+    "bookSha256": "3434c6c449b2e4a7759bdb72ea2fffc71dbc4246d9231c2e282a7dd096385e72",
+    "additionalHornReference": "https://azbyka.ru/otechnik/Boris_Nikolaev/znamennyj-raspev-i-kryukovaja-notatsija-kak-osnova-russkogo-pravoslavnogo-tserkovnogo-penija/"
+  },
+  "playback": {
+    "secondsPerUnit": 0.2
+  },
+  "phrases": [
+    {
+      "id": "p1",
+      "text": "Величаемъ Тя.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s1",
+          "name": "Параклит",
+          "rule": "paraklit",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n1-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 1,
+            "bbox": [
+              385,
+              715,
+              650,
+              922
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s001",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "p0",
+            "red": "m"
+          },
+          "syllable": "Ве"
+        },
+        {
+          "id": "s2",
+          "name": "Палка",
+          "rule": "palka",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n2-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 1,
+            "bbox": [
+              650,
+              705,
+              790,
+              912
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s002",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "b2",
+            "red": "pi"
+          },
+          "syllable": "ли"
+        },
+        {
+          "id": "s3",
+          "name": "Крюк с подчашием",
+          "rule": "kryuk-cup",
+          "mark": "closed",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "podchashie"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              35,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Слева есть штрих крюка. Чашечка под серединой даёт добавочный тихий звук (с. 244, №56). Самостоятельное подчашие на втором фото выглядит иначе."
+          },
+          "notes": [
+            {
+              "id": "n3-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            },
+            {
+              "id": "n3-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 1,
+            "bbox": [
+              790,
+              695,
+              1050,
+              902
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s003",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "k3.12~",
+            "red": "closed"
+          },
+          "syllable": "ча"
+        },
+        {
+          "id": "s4",
+          "name": "Стрела полукрыжевая тихая",
+          "rule": "arrow-quiet",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              36,
+              251
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n4-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n4-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 1,
+            "bbox": [
+              1050,
+              681,
+              1320,
+              889
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s004",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "cr2.2",
+            "red": "pi"
+          },
+          "syllable": "—"
+        },
+        {
+          "id": "s5",
+          "name": "Скамейца",
+          "rule": "skameytsa",
+          "mark": "mdot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 10,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "lower-first-to-avoid-semitone"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              27,
+              246
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n5-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n5-2",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 1,
+            "bbox": [
+              1320,
+              668,
+              1570,
+              877
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s005",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "tri",
+            "red": "mdot"
+          },
+          "syllable": "е"
+        },
+        {
+          "id": "s6",
+          "name": "Крюк",
+          "rule": "kryuk",
+          "mark": "closed",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n6-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 1,
+            "bbox": [
+              1570,
+              654,
+              1860,
+              863
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s006",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "k3.12",
+            "red": "closed"
+          },
+          "syllable": "мъ"
+        },
+        {
+          "id": "s7",
+          "name": "Стрела простая",
+          "rule": "strela-single",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              250
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n7-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 1,
+            "bbox": [
+              1860,
+              639,
+              2160,
+              849
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s007",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "st3",
+            "red": "pi"
+          },
+          "syllable": "Тя."
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "text": "Величай, дꙋше моя.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s8",
+          "name": "Скамейца",
+          "rule": "skameytsa",
+          "mark": "dot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              27,
+              246
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Штрих примыкает сверху к концу скамейцы и соответствует признаку третьей ступени согласия. Отдельной отсечки справа нет (с. 246, №97 и 102)."
+          },
+          "notes": [
+            {
+              "id": "n8-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n8-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 2,
+            "bbox": [
+              405,
+              1023,
+              640,
+              1237
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s008",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "one3",
+            "red": "dot"
+          },
+          "syllable": "Ве"
+        },
+        {
+          "id": "s9",
+          "name": "Палка с подвёрткой",
+          "rule": "palka-turn",
+          "mark": "n",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "podvertka-red"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              35,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n9-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n9-2",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 2,
+            "bbox": [
+              640,
+              1014,
+              850,
+              1228
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s009",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "b2",
+            "red": "n"
+          },
+          "syllable": "ли"
+        },
+        {
+          "id": "s10",
+          "name": "Голубчик тихий",
+          "rule": "golubchik-quiet",
+          "mark": "-",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "following-initial-minus-one",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n10-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            },
+            {
+              "id": "n10-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 2,
+            "bbox": [
+              850,
+              1007,
+              1030,
+              1220
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s010",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "arch",
+            "red": "-"
+          },
+          "syllable": "ча"
+        },
+        {
+          "id": "s11",
+          "name": "Стрела простая",
+          "rule": "strela-single",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              250
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n11-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 2,
+            "bbox": [
+              1030,
+              999,
+              1300,
+              1211
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s011",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "st0",
+            "red": "m"
+          },
+          "syllable": "й"
+        },
+        {
+          "id": "s12",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "dot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n12-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 2,
+            "bbox": [
+              1300,
+              990,
+              1510,
+              1201
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s012",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "dot"
+          },
+          "syllable": "дꙋ"
+        },
+        {
+          "id": "s13",
+          "name": "Стрела мрачная тихая",
+          "rule": "arrow-dark",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              34,
+              36,
+              251
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Черта под серединой стрелы входит в её начертание. Красная черта указывает на тихое чтение. Отдельная отсечка стояла бы справа (с. 251, №203 и 206)."
+          },
+          "notes": [
+            {
+              "id": "n13-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n13-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 2,
+            "bbox": [
+              1510,
+              980,
+              1850,
+              1190
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s013",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "st2.2!",
+            "red": "pi"
+          },
+          "syllable": "ше"
+        },
+        {
+          "id": "s14",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n14-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 2,
+            "bbox": [
+              1850,
+              970,
+              2100,
+              1179
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s014",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "m"
+          },
+          "syllable": "—"
+        },
+        {
+          "id": "s15",
+          "name": "Палка",
+          "rule": "palka",
+          "mark": "dot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n15-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 2,
+            "bbox": [
+              2100,
+              961,
+              2350,
+              1169
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s015",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "b3",
+            "red": "dot"
+          },
+          "syllable": "мо"
+        },
+        {
+          "id": "s16",
+          "name": "Статия",
+          "rule": "statia",
+          "mark": "n",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              247
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n16-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 2,
+            "bbox": [
+              2350,
+              953,
+              2520,
+              1160
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s016",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "a2",
+            "red": "n"
+          },
+          "syllable": "я."
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "text": "Аллилꙋїа, аллилꙋїа",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s17",
+          "name": "Параклит",
+          "rule": "paraklit",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n17-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 3,
+            "bbox": [
+              390,
+              1351,
+              650,
+              1575
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s017",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "p0",
+            "red": "m"
+          },
+          "syllable": "А"
+        },
+        {
+          "id": "s18",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n18-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 3,
+            "bbox": [
+              650,
+              1342,
+              850,
+              1565
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s018",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r"
+          },
+          "syllable": "лли"
+        },
+        {
+          "id": "s19",
+          "name": "Статия",
+          "rule": "statia",
+          "mark": "dot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              247
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n19-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 3,
+            "bbox": [
+              850,
+              1334,
+              1040,
+              1556
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s019",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "a0L",
+            "red": "dot"
+          },
+          "syllable": "лꙋ"
+        },
+        {
+          "id": "s20",
+          "name": "Палка",
+          "rule": "palka",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n20-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 3,
+            "bbox": [
+              1040,
+              1325,
+              1300,
+              1546
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s020",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "b3",
+            "red": "r"
+          },
+          "syllable": "ї"
+        },
+        {
+          "id": "s21",
+          "name": "Статия",
+          "rule": "statia",
+          "mark": "n",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              247
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n21-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 3,
+            "bbox": [
+              1300,
+              1315,
+              1530,
+              1536
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s021",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "a2",
+            "red": "n"
+          },
+          "syllable": "а"
+        },
+        {
+          "id": "s22",
+          "name": "Крюк",
+          "rule": "kryuk",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n22-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 3,
+            "bbox": [
+              1530,
+              1304,
+              1840,
+              1524
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s022",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "k0.12",
+            "red": "m"
+          },
+          "syllable": "а"
+        },
+        {
+          "id": "s23",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n23-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 3,
+            "bbox": [
+              1840,
+              1292,
+              2120,
+              1511
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s023",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r"
+          },
+          "syllable": "лли"
+        },
+        {
+          "id": "s24",
+          "name": "Статия",
+          "rule": "statia",
+          "mark": "dot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              247
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n24-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 3,
+            "bbox": [
+              2120,
+              1282,
+              2340,
+              1500
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s024",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "a0L",
+            "red": "dot"
+          },
+          "syllable": "лꙋ"
+        },
+        {
+          "id": "s25",
+          "name": "Палка",
+          "rule": "palka",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n25-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 3,
+            "bbox": [
+              2340,
+              1274,
+              2520,
+              1492
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s025",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "b3",
+            "red": "r"
+          },
+          "syllable": "ї"
+        },
+        {
+          "id": "s26",
+          "name": "Статия",
+          "rule": "statia",
+          "mark": "n",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "shortened-before-perevodka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              27,
+              247
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Переводка продолжает последний слог «Аллилꙋїа». Она сокращает статию вдвое и ведёт к «Сла» через границу фраз."
+          },
+          "notes": [
+            {
+              "id": "n26-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 4,
+            "bbox": [
+              380,
+              1713,
+              550,
+              1899
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s026",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "a2",
+            "red": "n"
+          },
+          "syllable": "а"
+        },
+        {
+          "id": "s27",
+          "name": "Переводка борзая",
+          "rule": "perevodka",
+          "mark": "borzaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "following-initial-minus-one",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Переводка продолжает последний слог «Аллилꙋїа». Она сокращает статию вдвое и ведёт к «Сла» через границу фраз."
+          },
+          "notes": [
+            {
+              "id": "n27-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n27-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 4,
+            "bbox": [
+              550,
+              1704,
+              840,
+              1895
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s027",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "two",
+            "red": "lomka"
+          },
+          "syllable": "—"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "text": "Слава Тебѣ, Боже.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s28",
+          "name": "Стрела простая",
+          "rule": "strela-single",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              250
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n28-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 4,
+            "bbox": [
+              840,
+              1693,
+              1090,
+              1890
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s028",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "st0",
+            "red": "m"
+          },
+          "syllable": "Сла"
+        },
+        {
+          "id": "s29",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n29-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 4,
+            "bbox": [
+              1090,
+              1683,
+              1340,
+              1885
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s029",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r"
+          },
+          "syllable": "ва"
+        },
+        {
+          "id": "s30",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n30-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 4,
+            "bbox": [
+              1340,
+              1673,
+              1590,
+              1881
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s030",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r"
+          },
+          "syllable": "Те"
+        },
+        {
+          "id": "s31",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n31-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 4,
+            "bbox": [
+              1590,
+              1662,
+              1880,
+              1876
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s031",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "r"
+          },
+          "syllable": "бѣ"
+        },
+        {
+          "id": "s32",
+          "name": "Статия",
+          "rule": "statia",
+          "mark": "dot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              247
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n32-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 4,
+            "bbox": [
+              1880,
+              1651,
+              2150,
+              1871
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s032",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "a0L",
+            "red": "dot"
+          },
+          "syllable": "Бо"
+        },
+        {
+          "id": "s33",
+          "name": "Рог",
+          "rule": "horn",
+          "mark": "n",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              254
+            ],
+            "warnings": [
+              "В справочнике Григорьева на с. 254, №273 совпадает рисунок рога, но нет отдельного развода. Принята одна целая на «ре» по Б. Николаеву."
+            ],
+            "status": "context_review"
+          },
+          "notes": [
+            {
+              "id": "n33-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 4,
+            "bbox": [
+              2150,
+              1641,
+              2400,
+              1866
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s033",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "horn",
+            "red": "n"
+          },
+          "syllable": "же."
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "text": "Святыи Боже.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s34",
+          "name": "Стрела полукрыжевая тихая",
+          "rule": "arrow-quiet",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              36,
+              251
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n34-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n34-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 5,
+            "bbox": [
+              375,
+              2028,
+              650,
+              2224
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s034",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "cr2.2",
+            "red": "pi"
+          },
+          "syllable": "Свя"
+        },
+        {
+          "id": "s35",
+          "name": "Стрела мрачная тихая",
+          "rule": "arrow-dark",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "lower-first-to-avoid-semitone"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              34,
+              36,
+              251
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Черта под серединой стрелы входит в её начертание. Красная черта указывает на тихое чтение. Отдельная отсечка стояла бы справа (с. 251, №203 и 206)."
+          },
+          "notes": [
+            {
+              "id": "n35-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            },
+            {
+              "id": "n35-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 5,
+            "bbox": [
+              650,
+              2022,
+              890,
+              2218
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s035",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "st2.2!",
+            "red": "m"
+          },
+          "syllable": "ты"
+        },
+        {
+          "id": "s36",
+          "name": "Переводка борзая",
+          "rule": "perevodka",
+          "mark": "borzaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "following-initial-minus-one",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n36-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n36-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 5,
+            "bbox": [
+              890,
+              2016,
+              1100,
+              2212
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s036",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "two",
+            "red": "lomka"
+          },
+          "syllable": "и"
+        },
+        {
+          "id": "s37",
+          "name": "Крюк",
+          "rule": "kryuk",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n37-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 5,
+            "bbox": [
+              1100,
+              2010,
+              1380,
+              2206
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s037",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "k2.12",
+            "red": "pi"
+          },
+          "syllable": "Бо"
+        },
+        {
+          "id": "s38",
+          "name": "Стопица с очком",
+          "rule": "stopitsa-ochko",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "После нисходящей пары «равно» повторяет её конец. Для опевания нужна независимо заданная следующая высота. Образец с повтором дан внизу с. 27."
+          },
+          "notes": [
+            {
+              "id": "n38-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n38-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 5,
+            "bbox": [
+              1380,
+              2004,
+              1590,
+              2200
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s038",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0o",
+            "red": "m"
+          },
+          "syllable": "—"
+        },
+        {
+          "id": "s39",
+          "name": "Стрела простая",
+          "rule": "strela-single",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              27,
+              36,
+              250
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "После нисходящей пары «равно» повторяет её конец. Для опевания нужна независимо заданная следующая высота. Образец с повтором дан внизу с. 27."
+          },
+          "notes": [
+            {
+              "id": "n39-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 5,
+            "bbox": [
+              1590,
+              1997,
+              1890,
+              2193
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s039",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "st0",
+            "red": "r"
+          },
+          "syllable": "же."
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "text": "Тебѣ, Господи.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s40",
+          "name": "Голубчик борзый",
+          "rule": "golubchik-quick",
+          "mark": "-",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "following-initial-minus-one",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              243
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n40-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n40-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 6,
+            "bbox": [
+              380,
+              2326,
+              570,
+              2574
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s040",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "gol",
+            "red": "-"
+          },
+          "syllable": "Те"
+        },
+        {
+          "id": "s41",
+          "name": "Крюк",
+          "rule": "kryuk",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n41-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 6,
+            "bbox": [
+              570,
+              2324,
+              820,
+              2572
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s041",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "k2.12",
+            "red": "pi"
+          },
+          "syllable": "бѣ"
+        },
+        {
+          "id": "s42",
+          "name": "Стрела полукрыжевая тихая с задержкой",
+          "rule": "arrow-quiet",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "zaderzhka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              34,
+              36,
+              251
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Квадратик справа удваивает только верхний звук тихой стрелы (с. 251, №205)."
+          },
+          "notes": [
+            {
+              "id": "n42-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n42-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 6,
+            "bbox": [
+              820,
+              2321,
+              1100,
+              2571
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s042",
+            "viewBox": "0 -5 165 140"
+          },
+          "visual": {
+            "black": "cr2.2+",
+            "red": "pi"
+          },
+          "syllable": "Го"
+        },
+        {
+          "id": "s43",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n43-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 6,
+            "bbox": [
+              1100,
+              2318,
+              1310,
+              2569
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s043",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "m"
+          },
+          "syllable": "спо"
+        },
+        {
+          "id": "s44",
+          "name": "Крюк с подчашием",
+          "rule": "kryuk-cup",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "podchashie"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              27,
+              35,
+              36,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Слева есть штрих крюка. Чашечка под серединой даёт добавочный тихий звук (с. 244, №56). Самостоятельное подчашие на втором фото выглядит иначе."
+          },
+          "notes": [
+            {
+              "id": "n44-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n44-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 6,
+            "bbox": [
+              1310,
+              2316,
+              1570,
+              2567
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s044",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "k0.12~",
+            "red": "r"
+          },
+          "syllable": "ди"
+        },
+        {
+          "id": "s45",
+          "name": "Стопица с очком",
+          "rule": "stopitsa-ochko",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n45-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n45-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 6,
+            "bbox": [
+              1570,
+              2313,
+              1810,
+              2565
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s045",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0o",
+            "red": "m"
+          },
+          "syllable": "—"
+        },
+        {
+          "id": "s46",
+          "name": "Стрела полукрыжевая борзая с задержкой",
+          "rule": "arrow-quick",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "zaderzhka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              34,
+              36,
+              250
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "У скорописной борзой пометы нет горизонтальной черты. Квадратик справа продлевает верхний звук (с. 250, №193)."
+          },
+          "notes": [
+            {
+              "id": "n46-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n46-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 6,
+            "bbox": [
+              1810,
+              2310,
+              2200,
+              2563
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s046",
+            "viewBox": "0 -5 165 140"
+          },
+          "visual": {
+            "black": "cr2.2+",
+            "red": "pi"
+          },
+          "syllable": "—"
+        },
+        {
+          "id": "s47",
+          "name": "Палка с подвёрткой",
+          "rule": "palka-turn",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "podvertka-red"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              35,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "У палки красная подвёртка. Стрела с «равно» повторяет второй звук палки."
+          },
+          "notes": [
+            {
+              "id": "n47-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n47-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 6,
+            "bbox": [
+              2200,
+              2307,
+              2440,
+              2561
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s047",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "b0",
+            "red": "m"
+          },
+          "syllable": "—"
+        },
+        {
+          "id": "s48",
+          "name": "Стрела простая",
+          "rule": "strela-single",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              27,
+              36,
+              250
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "У палки красная подвёртка. Стрела с «равно» повторяет второй звук палки."
+          },
+          "notes": [
+            {
+              "id": "n48-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 6,
+            "bbox": [
+              2440,
+              2304,
+              2610,
+              2559
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s048",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "st0",
+            "red": "r"
+          },
+          "syllable": "—."
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "text": "Аминь.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s49",
+          "name": "Стрела полукрыжевая тихая",
+          "rule": "arrow-quiet",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              36,
+              251
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n49-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n49-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 7,
+            "bbox": [
+              330,
+              2692,
+              650,
+              2908
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s049",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "cr2.2",
+            "red": "pi"
+          },
+          "syllable": "А"
+        },
+        {
+          "id": "s50",
+          "name": "Крюк с подчашием",
+          "rule": "kryuk-cup",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "podchashie"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              35,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Слева есть штрих крюка. Чашечка под серединой даёт добавочный тихий звук (с. 244, №56). Самостоятельное подчашие на втором фото выглядит иначе."
+          },
+          "notes": [
+            {
+              "id": "n50-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n50-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 7,
+            "bbox": [
+              650,
+              2692,
+              930,
+              2908
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s050",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "k0.12~",
+            "red": "m"
+          },
+          "syllable": "ми"
+        },
+        {
+          "id": "s51",
+          "name": "Крыж",
+          "rule": "kryzh",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Крыж завершает фразу. Принято учебное продление до 12 единиц."
+          },
+          "notes": [
+            {
+              "id": "n51-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 12
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 25,
+            "row": 7,
+            "bbox": [
+              900,
+              2692,
+              1090,
+              2938
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s051",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "x0",
+            "red": "m"
+          },
+          "syllable": "нь."
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "text": "Подай, Господи.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s52",
+          "name": "Голубчик тихий",
+          "rule": "golubchik-quiet",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "warnings": [
+              "Арка с нижним флажком отличается от №10. Принято чтение тихого голубчика с верхней пометой «м» (ми → фа). У обоих вхождений нет отдельной красной черты, поэтому длительность условна."
+            ],
+            "status": "context_review"
+          },
+          "notes": [
+            {
+              "id": "n52-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            },
+            {
+              "id": "n52-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 1,
+            "bbox": [
+              300,
+              482,
+              530,
+              696
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s052",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "archstop",
+            "red": "m"
+          },
+          "syllable": "По"
+        },
+        {
+          "id": "s53",
+          "name": "Крюк",
+          "rule": "kryuk",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n53-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 1,
+            "bbox": [
+              530,
+              479,
+              855,
+              695
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s053",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "k2.12",
+            "red": "pi"
+          },
+          "syllable": "да"
+        },
+        {
+          "id": "s54",
+          "name": "Голубчик борзый",
+          "rule": "golubchik-quick",
+          "mark": "-",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "following-initial-minus-one",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              243
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n54-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n54-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 1,
+            "bbox": [
+              855,
+              476,
+              990,
+              694
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s054",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "gol",
+            "red": "-"
+          },
+          "syllable": "й"
+        },
+        {
+          "id": "s55",
+          "name": "Крюк",
+          "rule": "kryuk",
+          "mark": "closed",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n55-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 1,
+            "bbox": [
+              990,
+              474,
+              1300,
+              693
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s055",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "k3.12",
+            "red": "closed"
+          },
+          "syllable": "Го"
+        },
+        {
+          "id": "s56",
+          "name": "Палка",
+          "rule": "palka",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n56-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 1,
+            "bbox": [
+              1300,
+              471,
+              1510,
+              692
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s056",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "b3",
+            "red": "r"
+          },
+          "syllable": "спо"
+        },
+        {
+          "id": "s57",
+          "name": "Крыж",
+          "rule": "kryzh",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Крыж завершает фразу. Принято учебное продление до 12 единиц."
+          },
+          "notes": [
+            {
+              "id": "n57-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 12
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 1,
+            "bbox": [
+              1510,
+              469,
+              1740,
+              692
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s057",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "x0!",
+            "red": "pi"
+          },
+          "syllable": "ди."
+        }
+      ]
+    },
+    {
+      "id": "p9",
+      "text": "Бꙋди, Господи, милость Твоя на насъ, якоже ꙋповахомъ на Тя.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s58",
+          "name": "Стрела полукрыжевая тихая с задержкой",
+          "rule": "arrow-quiet",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "zaderzhka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              34,
+              36,
+              251
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Квадратик справа удваивает только верхний звук тихой стрелы (с. 251, №205)."
+          },
+          "notes": [
+            {
+              "id": "n58-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n58-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 2,
+            "bbox": [
+              290,
+              813,
+              590,
+              1008
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s058",
+            "viewBox": "0 -5 165 140"
+          },
+          "visual": {
+            "black": "cr2.2+",
+            "red": "pi"
+          },
+          "syllable": "Бꙋ"
+        },
+        {
+          "id": "s59",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n59-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 2,
+            "bbox": [
+              590,
+              810,
+              810,
+              1008
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s059",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0",
+            "red": "m"
+          },
+          "syllable": "ди"
+        },
+        {
+          "id": "s60",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n60-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 2,
+            "bbox": [
+              810,
+              808,
+              1040,
+              1008
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s060",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "pi"
+          },
+          "syllable": "Го"
+        },
+        {
+          "id": "s61",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n61-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 2,
+            "bbox": [
+              1040,
+              806,
+              1280,
+              1008
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s061",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "спо"
+        },
+        {
+          "id": "s62",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n62-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 2,
+            "bbox": [
+              1280,
+              804,
+              1530,
+              1008
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s062",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "ди"
+        },
+        {
+          "id": "s63",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n63-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 2,
+            "bbox": [
+              1530,
+              802,
+              1770,
+              1008
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s063",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "ми"
+        },
+        {
+          "id": "s64",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n64-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 2,
+            "bbox": [
+              1770,
+              799,
+              2020,
+              1008
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s064",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "лость"
+        },
+        {
+          "id": "s65",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n65-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 2,
+            "bbox": [
+              2020,
+              797,
+              2260,
+              1008
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s065",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "Тво"
+        },
+        {
+          "id": "s66",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n66-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 2,
+            "bbox": [
+              2260,
+              795,
+              2420,
+              1008
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s066",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "я"
+        },
+        {
+          "id": "s67",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n67-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 3,
+            "bbox": [
+              320,
+              1137,
+              560,
+              1344
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s067",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "на"
+        },
+        {
+          "id": "s68",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n68-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 3,
+            "bbox": [
+              560,
+              1134,
+              810,
+              1343
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s068",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "насъ"
+        },
+        {
+          "id": "s69",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n69-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 3,
+            "bbox": [
+              810,
+              1131,
+              1060,
+              1341
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s069",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "я"
+        },
+        {
+          "id": "s70",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n70-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 3,
+            "bbox": [
+              1060,
+              1129,
+              1310,
+              1339
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s070",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "ко"
+        },
+        {
+          "id": "s71",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n71-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 3,
+            "bbox": [
+              1310,
+              1126,
+              1530,
+              1337
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s071",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s2",
+            "red": "r"
+          },
+          "syllable": "же"
+        },
+        {
+          "id": "s72",
+          "name": "Голубчик тихий",
+          "rule": "golubchik-quiet",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "warnings": [
+              "Арка с нижним флажком отличается от №10. Принято чтение тихого голубчика с верхней пометой «м» (ми → фа). У обоих вхождений нет отдельной красной черты, поэтому длительность условна."
+            ],
+            "status": "context_review"
+          },
+          "notes": [
+            {
+              "id": "n72-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            },
+            {
+              "id": "n72-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 3,
+            "bbox": [
+              1530,
+              1124,
+              1770,
+              1336
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s072",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "archstop",
+            "red": "m"
+          },
+          "syllable": "ꙋ"
+        },
+        {
+          "id": "s73",
+          "name": "Стопица",
+          "rule": "stopitsa",
+          "mark": "dot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n73-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 3,
+            "bbox": [
+              1770,
+              1121,
+              1990,
+              1334
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s073",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s3",
+            "red": "dot"
+          },
+          "syllable": "по"
+        },
+        {
+          "id": "s74",
+          "name": "Стрела полукрыжевая борзая с задержкой",
+          "rule": "arrow-quick",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [
+              "zaderzhka"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              34,
+              36,
+              250
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "У скорописной борзой пометы нет горизонтальной черты. Квадратик справа продлевает верхний звук (с. 250, №193)."
+          },
+          "notes": [
+            {
+              "id": "n74-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n74-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 3,
+            "bbox": [
+              1990,
+              1118,
+              2290,
+              1332
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s074",
+            "viewBox": "0 -5 165 140"
+          },
+          "visual": {
+            "black": "cr2.2+",
+            "red": "pi"
+          },
+          "syllable": "ва"
+        },
+        {
+          "id": "s75",
+          "name": "Стопица с очком",
+          "rule": "stopitsa-ochko",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n75-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n75-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 3,
+            "bbox": [
+              2290,
+              1116,
+              2480,
+              1330
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s075",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0o",
+            "red": "m"
+          },
+          "syllable": "—"
+        },
+        {
+          "id": "s76",
+          "name": "Стрела полукрыжевая тихая",
+          "rule": "arrow-quiet",
+          "mark": "pi",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              36,
+              251
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n76-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n76-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 4,
+            "bbox": [
+              285,
+              1467,
+              540,
+              1697
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s076",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "cr2.2",
+            "red": "pi"
+          },
+          "syllable": "—"
+        },
+        {
+          "id": "s77",
+          "name": "Стопица с очком",
+          "rule": "stopitsa-ochko",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n77-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n77-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 4,
+            "bbox": [
+              540,
+              1464,
+              805,
+              1694
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s077",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "s0o",
+            "red": "m"
+          },
+          "syllable": "хомъ"
+        },
+        {
+          "id": "s78",
+          "name": "Стрела простая",
+          "rule": "strela-single",
+          "mark": "m",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              250
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n78-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 4,
+            "bbox": [
+              805,
+              1461,
+              1090,
+              1690
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s078",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "st0",
+            "red": "m"
+          },
+          "syllable": "на"
+        },
+        {
+          "id": "s79",
+          "name": "Палка",
+          "rule": "palka",
+          "mark": "dot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "modifiers": [],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              242
+            ],
+            "warnings": [],
+            "status": "rules_checked"
+          },
+          "notes": [
+            {
+              "id": "n79-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 4,
+            "bbox": [
+              1090,
+              1458,
+              1330,
+              1687
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s079",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "b3",
+            "red": "dot"
+          },
+          "syllable": "—"
+        },
+        {
+          "id": "s80",
+          "name": "Крыж",
+          "rule": "kryzh",
+          "mark": "r",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              27,
+              36,
+              246
+            ],
+            "warnings": [],
+            "status": "rules_checked",
+            "decision": "Крыж завершает фразу. Принято учебное продление до 12 единиц."
+          },
+          "notes": [
+            {
+              "id": "n80-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 12
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "source": {
+            "page": 26,
+            "row": 4,
+            "bbox": [
+              1330,
+              1456,
+              1510,
+              1684
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/lesson6-exercise.svg#s080",
+            "viewBox": "0 -5 145 140"
+          },
+          "visual": {
+            "black": "x0!",
+            "red": "r"
+          },
+          "syllable": "Тя."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,546 @@
+{
+  "round": 7,
+  "baseline": "round 3",
+  "occurrences": [
+    {
+      "id": 1,
+      "spec": "p0",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 2,
+      "spec": "b2",
+      "mark": "pi",
+      "adjustments": {}
+    },
+    {
+      "id": 3,
+      "spec": "k3.12~",
+      "mark": "closed",
+      "adjustments": {}
+    },
+    {
+      "id": 4,
+      "spec": "cr2.2",
+      "mark": "pi",
+      "adjustments": {}
+    },
+    {
+      "id": 5,
+      "spec": "tri",
+      "mark": "mdot",
+      "adjustments": {}
+    },
+    {
+      "id": 6,
+      "spec": "k3.12",
+      "mark": "closed",
+      "adjustments": {}
+    },
+    {
+      "id": 7,
+      "spec": "st3",
+      "mark": "pi",
+      "adjustments": {}
+    },
+    {
+      "id": 8,
+      "spec": "one3",
+      "mark": "dot",
+      "adjustments": {}
+    },
+    {
+      "id": 9,
+      "spec": "b2",
+      "mark": "n",
+      "adjustments": {}
+    },
+    {
+      "id": 10,
+      "spec": "arch",
+      "mark": "-",
+      "adjustments": {}
+    },
+    {
+      "id": 11,
+      "spec": "st0",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 12,
+      "spec": "s3",
+      "mark": "dot",
+      "adjustments": {}
+    },
+    {
+      "id": 13,
+      "spec": "st2.2!",
+      "mark": "pi",
+      "adjustments": {}
+    },
+    {
+      "id": 14,
+      "spec": "s0",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 15,
+      "spec": "b3",
+      "mark": "dot",
+      "adjustments": {}
+    },
+    {
+      "id": 16,
+      "spec": "a2",
+      "mark": "n",
+      "adjustments": {}
+    },
+    {
+      "id": 17,
+      "spec": "p0",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 18,
+      "spec": "s0",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 19,
+      "spec": "a0L",
+      "mark": "dot",
+      "adjustments": {}
+    },
+    {
+      "id": 20,
+      "spec": "b3",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 21,
+      "spec": "a2",
+      "mark": "n",
+      "adjustments": {}
+    },
+    {
+      "id": 22,
+      "spec": "k0.12",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 23,
+      "spec": "s0",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 24,
+      "spec": "a0L",
+      "mark": "dot",
+      "adjustments": {}
+    },
+    {
+      "id": 25,
+      "spec": "b3",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 26,
+      "spec": "a2",
+      "mark": "n",
+      "adjustments": {}
+    },
+    {
+      "id": 27,
+      "spec": "two",
+      "mark": "lomka",
+      "adjustments": {}
+    },
+    {
+      "id": 28,
+      "spec": "st0",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 29,
+      "spec": "s0",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 30,
+      "spec": "s0",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 31,
+      "spec": "s0",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 32,
+      "spec": "a0L",
+      "mark": "dot",
+      "adjustments": {}
+    },
+    {
+      "id": 33,
+      "spec": "horn",
+      "mark": "n",
+      "adjustments": {
+        "rebuild": "connected_double_cup",
+        "profile": 7
+      }
+    },
+    {
+      "id": 34,
+      "spec": "cr2.2",
+      "mark": "pi",
+      "adjustments": {}
+    },
+    {
+      "id": 35,
+      "spec": "st2.2!",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 36,
+      "spec": "two",
+      "mark": "lomka",
+      "adjustments": {}
+    },
+    {
+      "id": 37,
+      "spec": "k2.12",
+      "mark": "pi",
+      "adjustments": {}
+    },
+    {
+      "id": 38,
+      "spec": "s0o",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 39,
+      "spec": "st0",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 40,
+      "spec": "gol",
+      "mark": "-",
+      "adjustments": {}
+    },
+    {
+      "id": 41,
+      "spec": "k2.12",
+      "mark": "pi",
+      "adjustments": {
+        "spec": "k2.12"
+      }
+    },
+    {
+      "id": 42,
+      "spec": "cr2.2+",
+      "mark": "pi",
+      "adjustments": {
+        "viewBox": "0 -5 165 140"
+      }
+    },
+    {
+      "id": 43,
+      "spec": "s0",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 44,
+      "spec": "k0.12~",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 45,
+      "spec": "s0o",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 46,
+      "spec": "cr2.2+",
+      "mark": "pi",
+      "adjustments": {
+        "omitTikhaya": true,
+        "viewBox": "0 -5 165 140"
+      }
+    },
+    {
+      "id": 47,
+      "spec": "b0",
+      "mark": "m",
+      "adjustments": {
+        "spec": "b0"
+      }
+    },
+    {
+      "id": 48,
+      "spec": "st0",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 49,
+      "spec": "cr2.2",
+      "mark": "pi",
+      "adjustments": {}
+    },
+    {
+      "id": 50,
+      "spec": "k0.12~",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 51,
+      "spec": "x0",
+      "mark": "m",
+      "adjustments": {
+        "spec": "x0",
+        "profile": 7
+      }
+    },
+    {
+      "id": 52,
+      "spec": "archstop",
+      "mark": "m",
+      "adjustments": {
+        "rebuild": "shared_arch_stem"
+      }
+    },
+    {
+      "id": 53,
+      "spec": "k2.12",
+      "mark": "pi",
+      "adjustments": {
+        "spec": "k2.12"
+      }
+    },
+    {
+      "id": 54,
+      "spec": "gol",
+      "mark": "-",
+      "adjustments": {}
+    },
+    {
+      "id": 55,
+      "spec": "k3.12",
+      "mark": "closed",
+      "adjustments": {
+        "spec": "k2.12"
+      }
+    },
+    {
+      "id": 56,
+      "spec": "b3",
+      "mark": "r",
+      "adjustments": {}
+    },
+    {
+      "id": 57,
+      "spec": "x0!",
+      "mark": "pi",
+      "adjustments": {
+        "rebuild": "source_landmark_axes",
+        "profile": 7
+      }
+    },
+    {
+      "id": 58,
+      "spec": "cr2.2+",
+      "mark": "pi",
+      "adjustments": {
+        "viewBox": "0 -5 165 140"
+      }
+    },
+    {
+      "id": 59,
+      "spec": "s0",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 60,
+      "spec": "s2",
+      "mark": "pi",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 61,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 62,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 63,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 64,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 65,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 66,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 67,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 68,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 69,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 70,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 71,
+      "spec": "s2",
+      "mark": "r",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 72,
+      "spec": "archstop",
+      "mark": "m",
+      "adjustments": {
+        "rebuild": "shared_arch_stem"
+      }
+    },
+    {
+      "id": 73,
+      "spec": "s3",
+      "mark": "dot",
+      "adjustments": {
+        "spec": "s2"
+      }
+    },
+    {
+      "id": 74,
+      "spec": "cr2.2+",
+      "mark": "pi",
+      "adjustments": {
+        "omitTikhaya": true,
+        "viewBox": "0 -5 165 140"
+      }
+    },
+    {
+      "id": 75,
+      "spec": "s0o",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 76,
+      "spec": "cr2.2",
+      "mark": "pi",
+      "adjustments": {}
+    },
+    {
+      "id": 77,
+      "spec": "s0o",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 78,
+      "spec": "st0",
+      "mark": "m",
+      "adjustments": {}
+    },
+    {
+      "id": 79,
+      "spec": "b3",
+      "mark": "dot",
+      "adjustments": {}
+    },
+    {
+      "id": 80,
+      "spec": "x0!",
+      "mark": "r",
+      "adjustments": {
+        "rebuild": "source_landmark_axes",
+        "profile": 7
+      }
+    }
+  ]
+}

@@ -96,6 +96,45 @@ describe('chant data invariants', () => {
     expect(timeline.refFrames.length).toBeGreaterThan(0);
   });
 
+  it('lesson 6 keeps the reviewed rhythm, syllables and one SVG for each sign', () => {
+    const chant = read<Chant>('lesson6-exercise');
+    const signs = allSigns(chant);
+    expect(chant.phrases).toHaveLength(9);
+    expect(signs).toHaveLength(80);
+    const letters = (s: string) => s.replace(/[\s.,—]/gu, '');
+    for (const phrase of chant.phrases) {
+      expect(letters(phrase.signs.map((s) => s.syllable).join(''))).toBe(letters(phrase.text));
+    }
+    const sprite = readFileSync(join(dir, 'lesson6-exercise.svg'), 'utf8');
+    expect(sprite).not.toMatch(/<(?:image|text)\b|data:image/);
+    signs.forEach((sign, i) => {
+      const id = `s${String(i + 1).padStart(3, '0')}`;
+      expect(sign.vector?.src).toBe(`./znamenny/lesson6-exercise.svg#${id}`);
+      expect(sprite).toContain(`<symbol id="${id}" viewBox="${sign.vector?.viewBox}">`);
+    });
+    const pairs = (n: number) => signs[n - 1]!.notes.map((x) => [x.degree, x.durationUnits]);
+    expect(pairs(8)).toEqual([
+      [5, 2],
+      [6, 2],
+    ]);
+    expect(pairs(13)).toEqual([
+      [7, 4],
+      [8, 4],
+    ]);
+    expect(pairs(35)).toEqual([
+      [5, 4],
+      [7, 4],
+    ]);
+    expect(pairs(38).concat(pairs(39))).toEqual([
+      [7, 2],
+      [6, 2],
+      [6, 8],
+    ]);
+    const timeline = buildReference(chant, 0);
+    expect(timeline.events).toHaveLength(108);
+    expect(timeline.duration).toBeCloseTo(93.6, 6);
+  });
+
   it('lestvitsa preserves the approved priznaki and occupied slots in both directions', () => {
     const chant = read<Chant>('lestvitsa');
     const up = chant.phrases[0]!.signs;

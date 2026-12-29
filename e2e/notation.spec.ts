@@ -1,11 +1,67 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+
+async function selectExercise(page: Page, slug: string) {
+  // The app starts on the ladder on every launch, including a reload.
+  await expect(page.locator('#piece')).toHaveValue('lestvitsa');
+  await expect(page.locator('#scoreDisplay .score-notation')).toHaveCount(24);
+  await page.locator('#gearBtn').click();
+  await page.locator('#piece').selectOption(slug);
+  await page.locator('#sheetDone').click();
+}
+
+test('lesson 6 displays the approved sprite and the corrected notes after reload', async ({
+  page,
+}, info) => {
+  await page.goto('/');
+  for (let pass = 0; pass < 2; pass++) {
+    await selectExercise(page, 'lesson6-exercise');
+    await expect(page.locator('#singTitle')).toHaveText('Величаемъ Тя · урок 6');
+    const signs = page.locator('#scoreDisplay .vector-notation');
+    await expect(signs).toHaveCount(80);
+    await expect(signs.last().locator('use')).toHaveAttribute(
+      'href',
+      './znamenny/lesson6-exercise.svg#s080',
+    );
+    await expect(page.locator('#scoreDisplay .sign-syllable').last()).toHaveText('Тя.');
+    await expect(page.locator('#sign-7')).toHaveAttribute('title', 'Степени: 5 → 6');
+    await expect(page.locator('#sign-12')).toHaveAttribute('title', 'Степени: 7 → 8');
+    await expect(page.locator('#sign-34')).toHaveAttribute('title', 'Степени: 5 → 7');
+    // Sample the painted external <use>, including the red mark, in each engine.
+    await expect
+      .poll(async () => {
+        const png = await signs.nth(12).screenshot();
+        return page.evaluate(
+          async (url) => {
+            const image = new Image();
+            image.src = url;
+            await image.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = image.width;
+            canvas.height = image.height;
+            const ctx = canvas.getContext('2d')!;
+            ctx.drawImage(image, 0, 0);
+            const { data } = ctx.getImageData(0, 0, image.width, image.height);
+            let red = 0;
+            let black = 0;
+            for (let i = 0; i < data.length; i += 4) {
+              if (data[i]! > data[i + 1]! + 50) red++;
+              if (Math.max(data[i]!, data[i + 1]!, data[i + 2]!) < 120) black++;
+            }
+            return red > 5 && black > 25;
+          },
+          `data:image/png;base64,${png.toString('base64')}`,
+        );
+      })
+      .toBe(true);
+    if (pass === 0) await page.reload();
+  }
+  await page.screenshot({ path: `test-results/lesson6-${info.project.name}.png` });
+});
 
 test('photo exercise renders vector outlines and red marks after reload', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#gearBtn').click();
-  await page.locator('#piece').selectOption('photo-exercise');
-  await page.locator('#sheetDone').click();
   for (let pass = 0; pass < 2; pass++) {
+    await selectExercise(page, 'photo-exercise');
     await expect(page.locator('#singTitle')).toContainText('Господи Исусе Христе');
     const signs = page.locator('#scoreDisplay .vector-notation');
     await expect(signs).toHaveCount(110);
