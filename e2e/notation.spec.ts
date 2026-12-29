@@ -1,12 +1,47 @@
+import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
+import { checkPaintedGrid } from './notation-grid';
+
+async function switchTrack(page: Page, slug: string) {
+  await page.locator('#gearBtn').click();
+  await page.locator('#piece').selectOption(slug);
+  await page.locator('#sheetDone').click();
+}
 
 async function selectExercise(page: Page, slug: string) {
   // The app starts on the ladder on every launch, including a reload.
   await expect(page.locator('#piece')).toHaveValue('lestvitsa');
   await expect(page.locator('#scoreDisplay .score-notation')).toHaveCount(24);
-  await page.locator('#gearBtn').click();
-  await page.locator('#piece').selectOption(slug);
-  await page.locator('#sheetDone').click();
+  await switchTrack(page, slug);
+}
+
+async function checkSprite(page: Page, url: string) {
+  const mismatches = await page
+    .locator('#scoreDisplay .vector-notation')
+    .evaluateAll(async (nodes, url) => {
+      const source = await (await fetch(url)).text();
+      const sprite = new DOMParser().parseFromString(source, 'image/svg+xml');
+      const shape = (symbol: Element) =>
+        JSON.stringify([
+          symbol.getAttribute('viewBox'),
+          ...Array.from(symbol.children, (path) =>
+            ['d', 'transform', 'fill'].map((attr) => path.getAttribute(attr)),
+          ),
+        ]);
+      return nodes.flatMap((node, i) => {
+        const [path, fragment] = node.getAttribute('data-src')!.split('#');
+        const expected = sprite.getElementById(fragment!);
+        const actual = document.querySelector(node.querySelector('use')!.getAttribute('href')!);
+        return path === url &&
+          actual &&
+          node.contains(actual) &&
+          expected &&
+          shape(actual) === shape(expected)
+          ? []
+          : [i + 1];
+      });
+    }, url);
+  expect(mismatches).toEqual([]);
 }
 
 test('lesson 6 displays the approved sprite and the corrected notes after reload', async ({
@@ -18,15 +53,13 @@ test('lesson 6 displays the approved sprite and the corrected notes after reload
     await expect(page.locator('#singTitle')).toHaveText('Величаемъ Тя · урок 6');
     const signs = page.locator('#scoreDisplay .vector-notation');
     await expect(signs).toHaveCount(80);
-    await expect(signs.last().locator('use')).toHaveAttribute(
-      'href',
-      './znamenny/lesson6-exercise.svg#s080',
-    );
+    await expect(signs.last()).toHaveAttribute('data-src', './znamenny/lesson6-exercise.svg#s080');
+    await checkSprite(page, './znamenny/lesson6-exercise.svg');
     await expect(page.locator('#scoreDisplay .sign-syllable').last()).toHaveText('Тя.');
     await expect(page.locator('#sign-7')).toHaveAttribute('title', 'Степени: 5 → 6');
     await expect(page.locator('#sign-12')).toHaveAttribute('title', 'Степени: 7 → 8');
     await expect(page.locator('#sign-34')).toHaveAttribute('title', 'Степени: 5 → 7');
-    // Sample the painted external <use>, including the red mark, in each engine.
+    // Sample the painted <use>, including the red mark, in each engine.
     await expect
       .poll(async () => {
         const png = await signs.nth(12).screenshot();
@@ -66,13 +99,11 @@ test('photo exercise renders vector outlines and red marks after reload', async 
     const signs = page.locator('#scoreDisplay .vector-notation');
     await expect(signs).toHaveCount(110);
     await expect(signs.locator('image, text')).toHaveCount(0);
+    await checkSprite(page, './znamenny/photo-exercise.svg');
     const pixels = await signs.evaluateAll(async (nodes) => {
-      const source = await (await fetch('./znamenny/photo-exercise.svg')).text();
-      const sprite = new DOMParser().parseFromString(source, 'image/svg+xml');
       const results = [];
       for (const node of nodes) {
-        const href = node.querySelector('use')!.getAttribute('href')!;
-        const symbol = sprite.getElementById(href.split('#')[1]!)!;
+        const symbol = node.querySelector('symbol')!;
         const image = new Image();
         image.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="135" height="110" viewBox="0 0 135 110">${symbol.innerHTML}</svg>`)}`;
         await image.decode();
@@ -178,4 +209,119 @@ test('approved ladder notation keeps red marks left after font loading and reloa
     if (pass === 0) await page.reload();
   }
   await page.screenshot({ path: `test-results/notation-${test.info().project.name}.png` });
+});
+
+test.describe('notation recovery', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  async function expectFailure(page: Page, message: string) {
+    await expect(page.locator('#scoreErrorText')).toBeVisible();
+    await expect(page.locator('#scoreErrorText')).toContainText(message);
+    await expect(page.locator('#retryScore')).toBeVisible();
+    await expect(page.locator('#btnStart')).toBeDisabled();
+    await expect(page.locator('#scoreDisplay .sign-cell')).toHaveCount(0);
+  }
+
+  for (const [slug, resource, message, other, count] of [
+    ['lestvitsa', '**/*.ttf', 'Mezenets', 'photo-exercise', 24],
+    ['photo-exercise', '**/photo-exercise.svg', 'SVG', 'lesson6-exercise', 110],
+    ['lesson6-exercise', '**/lesson6-exercise.svg', 'SVG', 'lestvitsa', 80],
+  ] as const) {
+    test(`${slug}: retry after a failed resource, switch tracks and reload`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      let requests = 0;
+      await page.route(resource, (route) => {
+        requests++;
+        if (slug !== 'lestvitsa' && requests === 2) {
+          // A successful HTTP response can still lack the referenced symbols.
+          return route.fulfill({
+            contentType: 'image/svg+xml',
+            body: '<svg xmlns="http://www.w3.org/2000/svg"/>',
+          });
+        }
+        return route.abort();
+      });
+      await page.goto('/');
+      if (slug !== 'lestvitsa') await selectExercise(page, slug);
+      await expectFailure(page, message);
+      await page.locator('#scoreError').screenshot({
+        path: `test-results/error-${test.info().project.name}-${slug}.png`,
+      });
+      await switchTrack(page, other);
+      await expect(page.locator('#btnStart')).toBeEnabled();
+      await expect(page.locator('#scoreError')).toBeHidden();
+      await expect(page.locator('#scoreDisplay .sign-cell:visible')).toHaveCount(15);
+      await switchTrack(page, slug);
+      await expectFailure(page, message);
+      expect(requests).toBe(2);
+
+      await page.unroute(resource);
+      await page.getByRole('button', { name: 'Повторить загрузку' }).click();
+      await expect(page.locator('#scoreDisplay .score-notation')).toHaveCount(count);
+      await checkPaintedGrid(page, slug, 'retry');
+      await page.reload();
+      if (slug !== 'lestvitsa') await selectExercise(page, slug);
+      await expect(page.locator('#scoreDisplay .score-notation')).toHaveCount(count);
+      await checkPaintedGrid(page, slug, 'reload');
+      expect(errors).toEqual([]);
+    });
+  }
+
+  for (const [slug, symbolId, part, numbers] of [
+    ['photo-exercise', 'v6', 'mark', [6, 12]],
+    ['photo-exercise', 'v6', 'body', [6, 12]],
+    ['lesson6-exercise', 's040', 'body', [40]],
+    ['lesson6-exercise', 's054', 'body', [54]],
+  ] as const) {
+    test(`an empty SVG ${part} in ${symbolId} blocks singing until retry`, async ({ page }) => {
+      const sprite = readFileSync(`znamenny/${slug}.svg`, 'utf8');
+      const fill = part === 'mark' ? '#b3261e' : 'currentColor';
+      const damaged = sprite.replace(
+        new RegExp(`<symbol id="${symbolId}"[^>]*>.*?</symbol>`, 's'),
+        (symbol) =>
+          symbol.replace(/<path\b[^>]*>/g, (path) =>
+            path.includes(`fill="${fill}"`) ? path.replace(/\bd="[^"]+"/, 'd="M0 0"') : path,
+          ),
+      );
+      expect(damaged !== sprite).toBe(true);
+      await page.route(
+        `**/${slug}.svg`,
+        (route) => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: damaged }),
+        { times: 1 },
+      );
+      await page.goto('/');
+      await selectExercise(page, slug);
+      await expectFailure(
+        page,
+        part === 'mark' ? 'красную помету в SVG' : 'чёрную основу знамени в SVG',
+      );
+      await page.locator('#retryScore').click();
+      for (const number of numbers) {
+        const svg = page.locator(`#sign-${number - 1} .vector-notation`);
+        await expect(svg).toHaveAttribute('data-src', `./znamenny/${slug}.svg#${symbolId}`);
+        if (slug === 'lesson6-exercise') {
+          await expect(svg.locator('path[fill="#b3261e"]')).toHaveCount(0);
+        }
+      }
+      await checkPaintedGrid(page, slug, `restored-${symbolId}-${part}`);
+    });
+  }
+
+  test('an empty Canvas mark is retried without a page reload', async ({ page }) => {
+    await page.addInitScript(() => {
+      const fill = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function (...args) {
+        if (this.font.includes('Mezenets')) {
+          CanvasRenderingContext2D.prototype.fillText = fill;
+          return;
+        }
+        fill.apply(this, args);
+      };
+    });
+    await page.goto('/');
+    await expectFailure(page, 'красную помету');
+    await page.locator('#retryScore').click();
+    await checkPaintedGrid(page, 'lestvitsa', 'mark');
+  });
 });

@@ -13,7 +13,7 @@ interface Session {
   timeout?: ReturnType<typeof setTimeout>;
 }
 
-export function createCardAudio() {
+export function createCardAudio(getTranspose: () => number) {
   let session: Session | null = null;
   let audio: AudioContext | null = null;
 
@@ -64,7 +64,7 @@ export function createCardAudio() {
 
     const state: Session = { sources: [], voice };
     session = state;
-    const events = timeline(notes, slow || voice, Number(el<HTMLInputElement>('octave').value));
+    const events = timeline(notes, slow || voice, getTranspose());
     const last = events.at(-1);
     if (!last) return;
     const length = last.start + last.duration;

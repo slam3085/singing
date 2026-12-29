@@ -13,7 +13,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;
 </style>
 <a href="../../index.html">← К тренажёру</a>
 <h1>Приидите, поклонимся</h1>
-<p>Сравнение с <a href="https://predanie.ru/audio/324892-priidite-poklonimsya/">мужским хором «Древнерусский распев»</a>. В записи четыре раздела. Первые три сопоставлены по порядку с тремя возглашениями из <a href="../../data/obikhod/sources/grigoriev.pdf#page=23">пособия Григорьева, с. 23</a>. Редакции могут различаться.</p>
+<p>Сравнение с <a href="https://predanie.ru/audio/324892-priidite-poklonimsya/">мужским хором «Древнерусский распев»</a>. В записи четыре раздела. Первые три сопоставлены по порядку с тремя возглашениями из <a href="https://raw.githubusercontent.com/slam3085/singing/mobile-pwa/data/obikhod/sources/grigoriev.pdf#page=23">пособия Григорьева, с. 23 (PDF, 12 МБ)</a>. Редакции могут различаться.</p>
 <section>
 <div class="row"><select id="phrase" aria-label="Возглашение"><option>1 · Цареви нашему Богу</option><option>2 · Христу Цареви</option><option>3 · И припадем</option></select>
 <label><input id="tune" type="checkbox" checked> Подстроить высоту</label>
@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;
 <details><summary>Как получены цифры</summary>
 <p>MP3 декодированы в моно, 48 кГц. Каждые 25 мс детектор из index.html анализирует 2048 отсчётов. Порог громкости на 15 дБ ниже медианы кадров с определённой высотой. Praat использует автокорреляцию в диапазоне 72–540 Гц, шаг 5 мс. Сравнение по центрам окон. Комнатное эхо, микрофон и акустика устройства в тест не входят.</p>
 <p>Границы разделов взяты от первого до последнего кадра Praat с высотой в окнах 0–13, 13–29, 29–50 с. Время отсчитывается от начала каждого раздела. Подстройка применяет к нотам постоянный сдвиг на медиану разностей Praat и нот при совмещении концов. Растяжение равномерное, без подгонки отдельных слогов. Показатель над графиком учитывает все кадры Praat, в том числе за концом эталона. Это прямое сравнение без DTW.</p>
-<p>«Сретение» и поморский обиход использованы только для проверки детектора. Расчёты можно повторить с <a href="measure.py">measure.py</a> и исходными файлами. <a href="measurements.json">Данные измерений</a>.</p></details>
+<p>«Сретение» и поморский обиход использованы только для проверки детектора. Расчёты можно повторить с <a href="https://github.com/slam3085/singing/blob/mobile-pwa/tools/analysis/measure.py">measure.py</a> и исходными файлами. <a href="measurements.json">Данные измерений</a>.</p></details>
 <script>
 const $=id=>document.getElementById(id);
 const url='https://predanie.ru/uploads/ftp/muzhskoy-hor-izdatel/russkaya-pravoslavnaya-vsenoschnaya-v-den-pamyat/02-priidite-poklonimsya.mp3';

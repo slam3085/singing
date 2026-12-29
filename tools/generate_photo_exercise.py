@@ -8,7 +8,6 @@ photo_reading.py с постраничными ссылками и явными 
 """
 import hashlib
 import json
-import re
 import subprocess
 from pathlib import Path
 from fontTools.pens.boundsPen import BoundsPen
@@ -16,6 +15,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.svgLib.path import parse_path
+from mezenets import STROKE_BOXES, black_sequence, photo_red
 from photo_reading import read_phrase
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,44 +127,10 @@ BLACK_ROWS = [row.replace('a0L', 'a2fL').replace('a0D', 'a3D') for row in BLACK_
 # 36 и 42: штрих над серединой крюка; 89: у острия; 91: под серединой.
 # Эти отличия не выводятся из нот или названия знамени.
 EXTRA_STROKES = {36: 'upper-inside', 42: 'upper-inside', 89: 'tip', 91: 'lower-inside'}
-STROKE_BOXES = {
-    'upper-inside': (24, 28, 1.8, 33),
-    'lower-inside': (29, 0, 1.8, 33),
-    'tip': (57, 44, 1.5, 23),
-    'stop-right': (30, 14, 1.8, 46),
-    'palka-right': (30, 0, 1.8, 57),
-}
 # Offset from the font anchor, measured against the body in each original.
 # The lower hook sits centrally in 81/102, higher at the right tip in 84/109.
 # Reusing one right-shifted template for all five loses this distinction.
 HOOK_LAYOUT = {81: (-7, 0), 84: (21, 11), 87: (4, -1), 102: (-6, -2), 109: (21, 13)}
-
-
-def black_sequence(spec):
-    match = re.fullmatch(r'([kpsacbxv])([023])(f?)(?:\.([123]+))?([LD]?)([+~o!]?)', spec)
-    if not match:
-        raise ValueError(spec)
-    base, priznak, flip, slots, tonal_range, modifier = match.groups()
-    code = dict(k=0x1cf50, p=0x1cf52, s=0x1cf56, a=0x1cf86, c=0x1cf5d,
-                b=0x1cf5c, x=0x1cf81, v=0x1cf92)[base]
-    if modifier == 'o':
-        assert base == 's'
-        code = 0x1cf57
-    codes = [code]
-    if priznak != '0':
-        codes.append(0x1cf40 + int(priznak))
-    if flip:
-        assert priznak != '0'
-        codes.append(0x1cf44)
-    if slots:
-        codes.append(0x1cf32)
-    elif tonal_range:
-        codes.append(0x1cf31 if tonal_range == 'L' else 0x1cf30)
-    if modifier == '~':
-        codes.append(0x1cf36)
-    elif modifier == '+' and base not in ('s', 'b'):
-        codes.append(0x1cf33)
-    return ''.join(map(chr, codes)), slots
 
 
 def select_slots(path, slots):
@@ -226,8 +192,8 @@ def make_vectors():
             inputs['black-' + spec] = black_sequence(spec)[0]
     for marks in RED_ROWS:
         for mark in marks.split():
-            inputs['red-' + mark] = '\u00a0' + chr(0x1cf22 if mark == 'r' else 0x1cf00 + int(mark) - 1)
-    inputs['lomka'] = '\u00a0' + chr(0x1cf27)
+            inputs['red-' + mark] = '\u00a0' + chr(photo_red(mark))
+    inputs['lomka'] = '\u00a0' + chr(photo_red('lomka'))
     inputs['vertical-stroke'] = '\u00a0' + chr(0x1cf35)
     proc = subprocess.run(['swift', '-module-cache-path', '/tmp/singing-swift-cache',
                            str(ROOT / 'tools/font-paths.swift'),

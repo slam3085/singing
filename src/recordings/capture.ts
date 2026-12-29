@@ -1,4 +1,6 @@
+import { ALIGNMENT_VERSION } from '../domain/evaluation';
 import { PITCH_FILTER, type PitchResult, type TrackedPitchFrame } from '../domain/pitch';
+import type { NoteEvent } from '../types';
 import type { SavedRecording } from './store';
 
 export interface CaptureSettings {
@@ -8,33 +10,57 @@ export interface CaptureSettings {
   fftSize: number;
   tempo: number;
   transpose: number;
-  reference: unknown;
+  reference: NoteEvent[];
+  referenceVolume: number;
   trackSettings: MediaTrackSettings;
   microphoneMode?: string;
 }
 
-interface DiagnosticFrame {
+export interface DiagnosticFrame {
   t: number;
+  readT: number;
+  sessionTime: number;
   audioTime: number;
+  audioCenterTime: number;
   db: number;
   minDb: number;
   raw: PitchResult;
   filteredHz: number | null;
   filteredConfidence: number | null;
+  filterDelayMs: number | null;
   status: 'pending' | 'accepted' | 'corrected' | 'no-period' | 'below-level' | 'filtered';
+}
+
+export interface CapturePause {
+  t: number;
+  audioTime: number;
+  startMs: number;
+  endMs: number | null;
+  resumed: boolean;
+}
+
+export interface VolumeChange {
+  percent: number;
+  t: number;
+  sessionTime: number;
+  audioTime: number;
 }
 
 /** Records the microphone stream independently of pitch detection. Never owns/stops its tracks. */
 export class SingingCapture {
   readonly startedAt = performance.now();
   readonly createdAt = Date.now();
+  readonly halfWindow: number;
+  private pauses: CapturePause[] = [];
+  private volumeChanges: VolumeChange[] = [];
+  private pausedMs = 0;
   private recorder: MediaRecorder | null = null;
   private chunks: Blob[] = [];
   private didStart = false;
   private frames: DiagnosticFrame[] = [];
   private byTime = new Map<number, DiagnosticFrame>();
   private error: string | null = null;
-  private audioStoppedAt: number | null = null;
+  private audioDurationMs: number | null = null;
   private audioDone: Promise<Blob | null>;
   private resolveAudio!: (audio: Blob | null) => void;
   private finished: Promise<SavedRecording> | null = null;
@@ -43,6 +69,7 @@ export class SingingCapture {
     stream: MediaStream,
     private settings: CaptureSettings,
   ) {
+    this.halfWindow = settings.fftSize / (2 * settings.sampleRate);
     this.audioDone = new Promise((resolve) => {
       this.resolveAudio = resolve;
     });
@@ -75,14 +102,52 @@ export class SingingCapture {
     return this.error;
   }
 
-  pause(): void {
+  private activeMs(at: number): number {
+    const last = this.pauses.at(-1);
+    return (last?.endMs === null ? last.startMs : at - this.startedAt) - this.pausedMs;
+  }
+
+  changeVolume(percent: number, t: number): void {
+    const previous = this.volumeChanges.at(-1)?.percent ?? this.settings.referenceVolume;
+    if (this.finished || percent === previous) return;
+    const now = performance.now();
+    this.volumeChanges.push({
+      percent,
+      t,
+      sessionTime: (now - this.startedAt) / 1000,
+      audioTime: this.activeMs(now) / 1000,
+    });
+  }
+
+  pause(t: number): void {
+    if (this.finished || this.pauses.at(-1)?.endMs === null) return;
+    const now = performance.now();
     if (this.recorder?.state === 'recording') this.recorder.pause();
+    this.pauses.push({
+      t,
+      audioTime: this.activeMs(now) / 1000,
+      startMs: now - this.startedAt,
+      endMs: null,
+      resumed: false,
+    });
+  }
+
+  private endPause(now: number, resumed: boolean): void {
+    const pause = this.pauses.at(-1);
+    if (pause?.endMs !== null) return;
+    pause.endMs = now - this.startedAt;
+    pause.resumed = resumed;
+    this.pausedMs += pause.endMs - pause.startMs;
   }
 
   resume(): void {
+    if (this.finished || this.pauses.at(-1)?.endMs !== null) return;
+    const now = performance.now();
     if (this.recorder?.state === 'paused') this.recorder.resume();
+    this.endPause(now, true);
   }
 
+  /** t is the estimated centre of the analyser window on the exercise timeline. */
   raw(
     t: number,
     result: PitchResult,
@@ -90,14 +155,19 @@ export class SingingCapture {
     minDb: number,
     sampledAt = performance.now(),
   ): void {
+    const audioTime = this.activeMs(sampledAt) / 1000;
     const frame: DiagnosticFrame = {
       t,
-      audioTime: (sampledAt - this.startedAt) / 1000,
+      readT: t + this.halfWindow,
+      sessionTime: (sampledAt - this.startedAt) / 1000,
+      audioTime,
+      audioCenterTime: audioTime - this.halfWindow,
       db,
       minDb,
       raw: result,
       filteredHz: null,
       filteredConfidence: null,
+      filterDelayMs: null,
       status: 'pending',
     };
     this.frames.push(frame);
@@ -107,6 +177,7 @@ export class SingingCapture {
   filtered(frame: TrackedPitchFrame): void {
     const raw = this.byTime.get(frame.t);
     if (!raw) return;
+    raw.filterDelayMs = performance.now() - this.startedAt - raw.sessionTime * 1000;
     raw.filteredHz = frame.freq;
     raw.filteredConfidence = frame.confidence;
     raw.status =
@@ -121,30 +192,45 @@ export class SingingCapture {
             : 'filtered';
   }
 
-  finish(): Promise<SavedRecording> {
+  finish(exerciseEnd?: number): Promise<SavedRecording> {
     if (this.finished) return this.finished;
-    const durationMs = performance.now() - this.startedAt;
-    this.stopAudio();
+    const now = performance.now();
+    this.endPause(now, false);
+    const durationMs = this.activeMs(now);
+    this.stopAudio(now);
     this.finished = this.audioDone.then((audio) => {
       const { trackSettings, ...settings } = this.settings;
       const diagnostics = {
-        schemaVersion: 1,
+        schemaVersion: 2,
         detectorVersion: 'mcleod-fft-0.94+lookahead-v1',
+        alignmentVersion: ALIGNMENT_VERSION,
+        exerciseEnd,
+        volumeChanges: this.volumeChanges,
         createdAt: this.createdAt,
         durationMs,
-        audioDurationMs: this.audioStoppedAt,
+        sessionDurationMs: now - this.startedAt,
+        audioDurationMs: audio ? this.audioDurationMs : null,
+        pauses: this.pauses,
         audioError: this.error,
         ...settings,
         filter: PITCH_FILTER,
         trackSettings: {
           sampleRate: trackSettings.sampleRate,
+          sampleSize: trackSettings.sampleSize,
           channelCount: trackSettings.channelCount,
           echoCancellation: trackSettings.echoCancellation,
           noiseSuppression: trackSettings.noiseSuppression,
           autoGainControl: trackSettings.autoGainControl,
         },
-        timing:
-          'audioTime is seconds since MediaRecorder start, measured at analyser read; window centre is approximately fftSize/(2*sampleRate) earlier; t is exercise time',
+        timing: {
+          session:
+            'sessionTime at read (s), pause startMs/endMs and sessionDurationMs include repeat count-ins',
+          audio:
+            'audioTime at read and audioCenterTime (s) exclude pauses. durationMs is active time, audioDurationMs estimates recorder time before encoding',
+          exercise:
+            'readT at read, t at estimated window centre (s). Pause t is the frozen position',
+          window: 'centre precedes read by fftSize/(2*sampleRate) seconds. Device latency unknown',
+        },
         frames: this.frames,
       };
       return {
@@ -163,8 +249,9 @@ export class SingingCapture {
     return this.finished;
   }
 
-  private stopAudio(): void {
-    if (this.audioStoppedAt !== null) return;
+  private stopAudio(now = performance.now()): void {
+    if (this.audioDurationMs !== null) return;
+    this.audioDurationMs = this.activeMs(now);
     if (this.recorder && this.recorder.state !== 'inactive') {
       try {
         this.recorder.stop();
@@ -175,8 +262,7 @@ export class SingingCapture {
   }
 
   private completeAudio(): void {
-    if (this.audioStoppedAt !== null) return;
-    this.audioStoppedAt = performance.now() - this.startedAt;
+    this.audioDurationMs ??= this.activeMs(performance.now());
     const mimeType = this.recorder?.mimeType || this.chunks[0]?.type || '';
     const audio = this.chunks.length ? new Blob(this.chunks, { type: mimeType }) : null;
     if (!audio && !this.error) this.error = 'Браузер не вернул аудиоданные';

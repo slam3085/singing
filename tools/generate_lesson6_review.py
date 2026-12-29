@@ -14,7 +14,8 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.svgLib.path import parse_path
 import subprocess
 from lesson6_geometry import assemble
-from generate_photo_exercise import black_sequence, select_slots, position_podvertka
+from generate_photo_exercise import select_slots, position_podvertka
+from mezenets import LESSON_REDS, lesson_black, lesson_red_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / ".local/lesson6-render"
@@ -30,43 +31,11 @@ PLAN = json.loads((ROOT / "data/lesson6-review/render-plan.json").read_text())[
 specs = [r["spec"] for r in PLAN]
 marks = [r["mark"] for r in PLAN]
 assert len(PLAN) == 80 and [r["id"] for r in PLAN] == list(range(1, 81))
-REDS = {
-    "m": 0x1CF06,
-    "pi": 0x1CF07,
-    "closed": 0x1CF08,
-    "mdot": 0x1CF09,
-    "n": 0x1CF04,
-    "dot": 0x1CF05,
-    "r": 0x1CF22,
-    "lomka": 0x1CF24,
-    "tikhaya": 0x1CF23,
-    "podvertka": 0x1CF26,
-}
-CUSTOM = {
-    "tri": [0x1CF73],
-    "one3": [0x1CF71, 0x1CF43],
-    "horn": [0x1CF82],
-    "two": [0x1CF58],
-    "gol": [0x1CF5E],
-    "archstop": [0x1CF5D, 0x1CF56],
-    "arch": [0x1CF5D, 0x1CF43],
-    "st0": [0x1CF92],
-    "st3": [0x1CF92],
-    "st2.2!": [0x1CF92, 0x1CF42, 0x1CF32],
-    "cr2.2": [0x1CF94, 0x1CF42, 0x1CF32],
-    "cr2.2+": [0x1CF94, 0x1CF42, 0x1CF32, 0x1CF33],
-    "x0!": [0x1CF81],
-    "a0L": [0x1CF91],
-}
 inputs = {}
 slots = {}
 for s in set(specs):
-    if s in CUSTOM:
-        inputs[s] = "".join(map(chr, CUSTOM[s]))
-        slots[s] = "2" if ".2" in s else None
-    else:
-        inputs[s], slots[s] = black_sequence(s)
-inputs.update({"red-" + key: "\u00a0" + chr(c) for key, c in REDS.items()})
+    inputs[s], slots[s] = lesson_black(s)
+inputs.update({"red-" + key: "\u00a0" + chr(c) for key, c in LESSON_REDS.items()})
 inputs["arch-flag"] = chr(0x1CF50) + chr(0x1CF32)
 inputs["cup"] = "\u00a0" + chr(0x1CF36)
 inputs["plain-comma"] = chr(0x1CF5D)
@@ -224,16 +193,8 @@ for i, (spec, mark) in enumerate(zip(specs, marks), 1):
             f'<path d="{a["d"]}" transform="translate({right - x - w:.4f} {baseline}) scale(1 {-scale})" fill="#b3261e"/>'
         )
 
-    if mark != "-":
-        red(mark)
-    if (
-        spec.startswith("cr") or spec == "st2.2!" or spec == "arch"
-    ) and not adjustments.get("omitTikhaya"):
-        red("tikhaya")
-    if i in (9, 47):
-        red("podvertka")
-    if i in (46, 74):
-        red("lomka")
+    for key in lesson_red_keys(PLAN[i - 1]):
+        red(key)
     # Reuse the native thin-stroke contour and the project's explicit layout model.
     strokes = []
     if spec == "st2.2!":

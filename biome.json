@@ -10,7 +10,9 @@
       "*.json",
       "tools/opencode/**/*.js",
       "tools/opencode/package.json",
-      "tools/pitch-benchmark/**/*.ts"
+      "tools/pitch-benchmark/**/*.ts",
+      "tools/take-analysis/**/*.ts",
+      "!!.local"
     ]
   },
   "css": {

@@ -1,11 +1,13 @@
 import { type CardNote, exercise, lessons, marks } from '../domain/cards';
-import { cpToChar, markGlyph, signGlyphs } from '../domain/pitch';
+import { cpToChar, markGlyph, signGlyphs, utTranspose } from '../domain/pitch';
 import { queue, schedule } from '../domain/scheduler';
 import type { CardTask, Chant, Grade, Knowledge, Progress } from '../types';
 import { createCardAudio } from './card-audio';
 import { el } from './dom';
+import { loadMezenets } from './mezenets';
 
 const KEY = 'znamenny.cards.v1';
+const REGISTER_KEY = 'znamenny.cards.register';
 const LABELS: Record<Grade, string> = {
   again: 'Снова',
   hard: 'Трудно',
@@ -16,7 +18,8 @@ const LABELS: Record<Grade, string> = {
 const TASKS: Record<CardTask, string> = {
   name: 'Как называется это знамя?',
   tune: 'Сколько звуков нужно спеть?',
-  voice: 'Пропой «а» за два удара. Проверяется только высота, с допуском в полтона.',
+  voice:
+    'Пропой «а» за два удара. Для каждого звука проверяем медиану высоты с допуском ±50 центов.',
   ear: 'Послушай. Голос стоит на месте, идёт вверх или вниз?',
   mark: 'Что означает красная помета? Как найти высоту?',
   book: 'Свободный разбор · без изменения расписания',
@@ -34,7 +37,6 @@ export interface CardsScreen {
 }
 
 export function createCardsScreen(): CardsScreen {
-  const { play, stop } = createCardAudio();
   let data: Knowledge | undefined;
   let pieces: Record<string, Chant> | undefined;
   let notes: GraphNote[] = [];
@@ -49,6 +51,31 @@ export function createCardsScreen(): CardsScreen {
   const task = el<HTMLSelectElement>('task');
   task.value = 'name';
   const entry = el<HTMLSelectElement>('entry');
+  const octave = el<HTMLSelectElement>('octave');
+  const utRegister = el<HTMLSelectElement>('utRegister');
+  const { play, stop } = createCardAudio(() => register().cards);
+
+  function register() {
+    const high = utRegister.value === 'high';
+    const singing = utTranspose(data?.scale, high);
+    const cards = octave.value === 'sing' ? singing : Number(octave.value);
+    return { high, singing, cards };
+  }
+
+  function describeRegister(): void {
+    const { high, singing, cards } = register();
+    const difference = singing - cards;
+    const distance = Math.abs(difference);
+    const interval = distance === 2 ? 'тон' : `${distance} полутонов`;
+    const change = difference > 0 ? 'выше' : 'ниже';
+    const name = high ? 'высокий' : 'низкий';
+    text(
+      'cardRegisterHelp',
+      difference === 0
+        ? `В «Пении» выбран ${name} регистр. При переходе та же ступень сохранит высоту.`
+        : `В «Пении» (${name} регистр) та же ступень звучит на ${interval} ${change}. Для совпадения выбери «Как в пении».`,
+    );
+  }
 
   const text = (id: string, value: string): void => {
     const node = el(id);
@@ -75,7 +102,7 @@ export function createCardsScreen(): CardsScreen {
           if (!response.ok) throw new Error();
           return response.json();
         }),
-        document.fonts.load('84px Mezenets'),
+        loadMezenets().then(() => document.fonts.load('84px Mezenets')),
       ]);
       if (!fonts.length) throw new Error();
       data = knowledge as Knowledge;
@@ -88,6 +115,10 @@ export function createCardsScreen(): CardsScreen {
     }
     if (!data) return;
     try {
+      const savedRegister = localStorage.getItem(REGISTER_KEY);
+      if (savedRegister === 'sing' || savedRegister === '0' || savedRegister === '-12') {
+        octave.value = savedRegister;
+      }
       const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as unknown;
       if (saved && typeof saved === 'object') {
         for (const [id, item] of Object.entries(saved as Record<string, unknown>)) {
@@ -107,6 +138,7 @@ export function createCardsScreen(): CardsScreen {
     } catch {
       storageWarning();
     }
+    describeRegister();
     for (const [id, sign] of Object.entries(data.signs)) {
       entry.add(new Option(sign.name, id));
     }
@@ -388,9 +420,15 @@ export function createCardsScreen(): CardsScreen {
   el('cue').onclick = () =>
     void play((taskMode === 'voice' ? [{ ...notes[0], beats: 2 }] : notes) as CardNote[]);
   el('tryVoice').onclick = () => void play(notes as CardNote[], { voice: true });
-  el('octave').onchange = () => {
+  octave.onchange = () => {
     stop();
     text('feedback', '');
+    describeRegister();
+    try {
+      localStorage.setItem(REGISTER_KEY, octave.value);
+    } catch {
+      storageWarning();
+    }
   };
   task.onchange = () => {
     currentTask = task.value as CardTask;
@@ -415,8 +453,9 @@ export function createCardsScreen(): CardsScreen {
     enter() {
       if (!data) {
         void loadCards();
-      } else if (el('answer').hidden) {
-        nextCard();
+      } else {
+        describeRegister();
+        if (el('answer').hidden) nextCard();
       }
     },
     leave() {

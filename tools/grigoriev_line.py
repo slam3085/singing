@@ -123,7 +123,7 @@ b,strong,small{{display:block}}b{{font:30px Georgia}}small{{font-size:13px}}audi
 <p>С опеванием · «го» и «ше» заканчиваются на ре</p><audio controls src="line-296.wav"></audio>
 <p>Для сравнения без опевания · оба окончания на ми</p><audio controls src="without-turn.wav"></audio>
 <p>Карточки показывают основной вариант. Последний слог проверяется по началу следующей строки, «мо-я». Фа и темп выбраны для демонстрации. Это не эталонная запись.</p>
-<a href="sources/grigoriev.pdf#page=26">Григорьев, с. 26</a> · <a href="line-296.json">Разметка</a> · <a href="knowledge.json">База</a> · <a href="line-296.mid">MIDI</a>
+<a href="https://raw.githubusercontent.com/slam3085/singing/mobile-pwa/data/obikhod/sources/grigoriev.pdf#page=26">Григорьев, с. 26 (PDF, 12 МБ)</a> · <a href="line-296.json">Разметка</a> · <a href="knowledge.json">База</a> · <a href="line-296.mid">MIDI</a>
 <script>const cards=document.querySelectorAll('article'),players=document.querySelectorAll('audio');
 for (const a of players){{a.onplay=()=>players.forEach(b=>{{if(b!==a)b.pause()}});a.ontimeupdate=()=>{{if(!a.paused)cards.forEach((c,i)=>c.classList.toggle('active',i===Math.floor(a.currentTime/.8)))}};a.onpause=()=>cards.forEach(c=>c.classList.remove('active'))}}</script></html>"""
 (chant_dir/"index.html").write_text(html,encoding="utf-8")

@@ -13,6 +13,8 @@ import wave
 from pathlib import Path
 from xml.etree import ElementTree
 
+from mezenets import lesson_reading_mark
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/lesson6-review"
 SLUG = "lesson6-exercise"
@@ -225,7 +227,7 @@ def generate():
     assert len(observed) == len(plan) == 80
     # The old graphic label "lomka" denotes U+1CF24 (borzaya) in this plan.
     marks = {
-        int(s["id"]): ("borzaya" if s["mark"] == "lomka" else s["mark"])
+        int(s["id"]): lesson_reading_mark(s["mark"])
         for s in observed
     }
     sprite = ElementTree.parse(APP / f"{SLUG}.svg").getroot()

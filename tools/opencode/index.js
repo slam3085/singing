@@ -37,8 +37,7 @@ export default {
     }
     await context.tool.transform((editor) => {
       for (const [name, description] of Object.entries({
-        check:
-          'Check strict TypeScript and Biome. Returns compact errors with files and line numbers.',
+        check: 'Check strict TypeScript, Biome and both exercise reading keys via npm run check.',
         test: 'Run Vitest, or Playwright with suite=e2e. Optional file selects tests.',
         build: 'Typecheck and build production assets, including the offline cache.',
         format: 'Format project source with Biome.',
@@ -67,15 +66,7 @@ export default {
           },
           async execute(args, ctx) {
             let result;
-            if (name === 'check') {
-              const checks = await Promise.all(
-                ['typecheck', 'lint'].map((script) => run(script, [], ctx.signal)),
-              );
-              result = {
-                ok: checks.every((check) => check.ok),
-                output: checks.map((check) => check.output).join('\n'),
-              };
-            } else if (name === 'test') {
+            if (name === 'test') {
               if (
                 args.file &&
                 (args.file.startsWith('-') ||

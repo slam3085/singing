@@ -26,6 +26,11 @@ export interface Sign {
   turnApplied?: boolean;
   notes: Note[];
   verification?: string;
+  reading?: {
+    status: 'rules_checked' | 'context_review';
+    warnings: string[];
+    modifiers?: string[];
+  };
 }
 
 export interface Phrase {
@@ -40,7 +45,8 @@ export interface Chant {
   title: string;
   tradition?: string;
   verification?: string;
-  source: { page?: number; file?: string };
+  annotator?: string | null;
+  source: { page?: number; pages?: number[]; file?: string };
   playback: { secondsPerUnit: number };
   phrases: Phrase[];
 }
@@ -63,6 +69,7 @@ export interface KnowledgeSign {
 
 export interface Knowledge {
   scale: ScaleDegree[];
+  duration: { unitsPerBeat: number };
   marks: Record<string, MarkInfo>;
   signs: Record<string, KnowledgeSign>;
 }
@@ -86,6 +93,7 @@ export interface UserFrame {
   t: number;
   midi: number | null;
   isPause: boolean;
+  uncertain?: boolean;
 }
 
 export type PitchClass = 'good' | 'warn' | 'bad';

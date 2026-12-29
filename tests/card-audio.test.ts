@@ -26,7 +26,6 @@ describe('card audio playback', () => {
 
   it('plays notes, evaluates synthetic voice response and cancels pending recording', async () => {
     const elements: Record<string, { value?: string; textContent?: string }> = {
-      octave: { value: '-12' },
       feedback: { textContent: '' },
       tryVoice: { textContent: '' },
     };
@@ -121,7 +120,8 @@ describe('card audio playback', () => {
     vi.stubGlobal('cancelAnimationFrame', () => {});
 
     const { createCardAudio } = await import('../src/ui/card-audio');
-    const { play, stop } = createCardAudio();
+    let transpose = -12;
+    const { play, stop } = createCardAudio(() => transpose);
     try {
       const notes = [
         { midi: 65, name: 'фа', degree: 7, beats: 1 },
@@ -132,10 +132,12 @@ describe('card audio playback', () => {
       expect(starts[1]!.at - starts[0]!.at).toBeCloseTo(0.8, 10);
 
       starts.length = 0;
+      transpose = -14;
       await play(notes, { voice: true });
+      expect(starts[0]!.freq).toBe(midiToFreq(51));
       for (let i = 0; i <= 42; i++) {
         context.currentTime = 1.5 + i * 0.04;
-        vocalFreq = context.currentTime < 2.3 ? 53 : 52;
+        vocalFreq = context.currentTime < 2.3 ? 51 : 50;
         nextFrame?.();
       }
       expect(elements.feedback!.textContent).toBe('фа — точно · ми — точно');

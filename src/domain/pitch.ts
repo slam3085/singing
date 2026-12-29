@@ -21,6 +21,12 @@ export interface VoiceProfile {
   level: number;
 }
 
+/** Ут мрачного согласия по Григорьеву (с. 10) — си-бемоль большой или малой октавы. */
+export function utTranspose(scale: readonly ScaleDegree[] | undefined, high: boolean): number {
+  const sourceUt = scale?.find((step) => step.degree === 4)?.midiExample ?? 60;
+  return (high ? 58 : 46) - sourceUt;
+}
+
 export function freqToMidi(f: number): number {
   return 69 + 12 * Math.log2(f / A4_FREQ);
 }

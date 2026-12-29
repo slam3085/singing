@@ -86,6 +86,42 @@ describe('DTW alignment', () => {
     expect(matched / total).toBeGreaterThan(0.95);
   });
 
+  it('keeps runs of two at both edges of the 0.5 s window across a gap', () => {
+    const points = (notes: (number | null)[]) =>
+      notes.map((midi, i) => ({
+        t: i / 4 + (i >= 6 ? 0.75 : 0),
+        midi,
+        isPause: midi === null,
+      }));
+    const user = points([60, 62, 64, 64, 64, null, 65, 65, 65, 67, 69]);
+    const target = points([60, 60, 60, 62, 64, null, 65, 67, 67, 67, 69]);
+    expect(dtwAlign(user, target)).toEqual([
+      [1, 1],
+      [1, 2],
+      [1, 3],
+      [2, 4],
+      [3, 5],
+      [4, 5],
+      [5, 5],
+      [6, 6],
+      [7, 7],
+      [8, 7],
+      [9, 7],
+      [10, 8],
+      [10, 9],
+      [10, 10],
+      [11, 11],
+    ]);
+  });
+
+  it('cannot cross an empty row or column of the time window', () => {
+    const points = (times: number[]) => times.map((t) => ({ t, midi: 60, isPause: false }));
+    const sparse = points([0, 0.25, 1.75, 2]);
+    const dense = points([0, 0.25, 1, 1.25, 1.75, 2]);
+    expect(dtwAlign(sparse, dense)).toEqual([]);
+    expect(dtwAlign(dense, sparse)).toEqual([]);
+  });
+
   it('returns empty path for empty input', () => {
     expect(dtwAlign([], ref)).toEqual([]);
     expect(dtwAlign([{ t: 0, midi: 60, isPause: false }], [])).toEqual([]);

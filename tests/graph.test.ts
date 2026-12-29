@@ -6,6 +6,7 @@ import {
   drawGraph,
   GRAPH_HISTORY_SECONDS,
   GRAPH_SECONDS,
+  type GraphFrame,
   graphWindow,
   pitchLabel,
   pitchRange,
@@ -26,6 +27,7 @@ const frame = (t: number, midi: number): UserFrame => ({ t, midi, isPause: false
 function fakeCanvas() {
   const recorded = {
     fillText: [] as string[],
+    traceStarts: [] as number[],
     lines: [] as { x: number; y: number; strokeStyle: string }[],
     arcs: 0,
     clips: [] as number[][],
@@ -42,7 +44,9 @@ function fakeCanvas() {
     clearRect() {},
     beginPath() {},
     stroke() {},
-    moveTo() {},
+    moveTo(x: number) {
+      if (this.strokeStyle === '#1565c0') recorded.traceStarts.push(x);
+    },
     fill() {},
     save() {},
     restore() {},
@@ -70,7 +74,7 @@ function fakeCanvas() {
   return { canvas: canvas as unknown as HTMLCanvasElement, recorded };
 }
 
-const state = (events: NoteEvent[], userFrames: UserFrame[] = []) => ({
+const state = (events: NoteEvent[], userFrames: GraphFrame[] = []) => ({
   scale: read<Knowledge>('knowledge').scale,
   events,
   duration: 100,
@@ -114,6 +118,22 @@ describe('pitch graph', () => {
     expect(trace).toHaveLength(2);
     expect(Math.abs(trace[0]!.y - trace[1]!.y)).toBeGreaterThan(1);
     expect(recorded.arcs).toBe(1);
+  });
+
+  it('starts a new trace across missing slots and pauses, even when the graph scrolls', () => {
+    const { canvas, recorded } = fakeCanvas();
+    const frames = [
+      { ...frame(0.1, 66), slot: 4, segmentStart: 0 },
+      { ...frame(0.125, 67), slot: 5, segmentStart: 0 },
+      { ...frame(0.167, 68), slot: 7, segmentStart: 0 },
+      { ...frame(0.2, 67), slot: 8, segmentStart: 0.18 },
+      { ...frame(0.225, 66), slot: 9, segmentStart: 0.18 },
+    ];
+    const window = graphWindow(state([event(66)], frames), 0.234);
+    drawGraph(canvas, window.state, 0.234 - window.origin);
+    const trace = recorded.lines.filter((l) => l.strokeStyle === '#1565c0');
+    expect(trace).toHaveLength(5);
+    expect(recorded.traceStarts).toEqual([trace[0]!.x, trace[2]!.x, trace[3]!.x]);
   });
 
   it('fits visible notes from the first frame and ignores distant future notes', () => {

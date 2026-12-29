@@ -1,78 +1,158 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { chromium, webkit } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
 
-// Review copies the real app SVG nodes; it never implements a second renderer.
-export async function reviewPhotoNotation({ url, output, browser, all = false, numbers }) {
-  for (const engine of browser === 'both' ? ['chromium', 'webkit'] : [browser]) {
-    const instance = await ({ chromium, webkit }[engine]).launch();
-    try {
-      const page = await instance.newPage({ viewport: { width: all ? 1280 : 900, height: 900 }, deviceScaleFactor: 1.5 });
-      await page.goto(url);
-      await page.locator('#gearBtn').click();
-      await page.locator('#piece').selectOption('photo-exercise');
-      await page.locator('#sheetDone').click();
-      await page.locator('#scoreDisplay .vector-notation').last().waitFor({ state: 'attached' });
-      const chant = await (await page.request.get(new URL('znamenny/photo-exercise.json', url).href)).json();
-      const signs = chant.phrases.flatMap(p => p.signs);
-      assert.equal(signs.length, 110);
-      await page.screenshot({ path: resolve(output, `${engine}-photo-app.png`), fullPage: true });
-      const indexed = signs.map((s, i) => ({ ...s, index: i }));
-      const selected = numbers ? indexed.filter(s => numbers.includes(s.index + 1))
-        : all ? indexed : [...new Map(indexed.map(s => [s.vector.src, s])).values()];
-      const perPage = all ? 20 : 12;
-      for (let offset = 0; offset < selected.length; offset += perPage) {
-        await page.evaluate(async ({ selection, first, all, focus }) => {
-          if (first) {
-            window.reviewCells = [...document.querySelectorAll('#scoreDisplay .sign-cell')].map(e => e.cloneNode(true));
-          }
-          const sheet = document.createElement('main');
-          sheet.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px;width:100%;min-width:0';
-          for (const sign of selection) {
-            const cell = window.reviewCells[sign.index];
-            const item = document.createElement('section');
-            item.style.cssText = 'border:1px solid #d5ccbd;background:#fffdf7;padding:12px;min-width:0';
-            const label = document.createElement('div');
-            label.textContent = all ? `№ ${sign.index + 1} · ${sign.syllable} · фото ${sign.source.page === 19 ? 1 : 2}`
-              : `${sign.index + 1} · ${sign.syllable} · ${sign.visual.black} / ${sign.visual.red}`;
-            label.style.cssText = 'font-weight:600;font-size:16px;margin-bottom:8px';
-            const pair = document.createElement('div');
-            pair.style.cssText = `display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center;justify-items:center;height:${all ? 150 : 120}px`;
-            const [left, top, r, b] = sign.source.bbox;
-            // Include the complete original strokes/marks near old crop edges.
-            const x = Math.max(0, left - 8), y = Math.max(0, top - 4);
-            const right = Math.min(960, r + 10), bottom = Math.min(1280, b + 5);
-            const reference = document.createElement('div');
-            const zoom = all ? 1.5 : 1;
-            reference.style.cssText = `flex-shrink:0;width:${(right-x)*zoom}px;height:${(bottom-y)*zoom}px;background-image:url(data/photo-exercise/page-${sign.source.page}.jpg);background-size:${960*zoom}px ${1280*zoom}px;background-position:-${x*zoom}px -${y*zoom}px`;
-            const svg = cell.querySelector('svg').cloneNode(true);
-            svg.style.cssText = `flex-shrink:0;width:${all ? 180 : 150}px;height:${all ? 147 : 120}px;color:#231d18`;
-            pair.append(reference, svg);
-            item.append(label, pair);
-            sheet.append(item);
-          }
-          const title = document.createElement('header');
-          title.textContent = focus ? 'Исправления и контрольные примеры · слева оригинал, справа SVG'
-            : `№ ${selection[0].index + 1}–${selection.at(-1).index + 1} · слева оригинал, справа SVG`;
-          title.style.cssText = 'font:600 22px system-ui;padding:20px 20px 0';
-          document.body.replaceChildren(title, sheet);
-          document.body.style.cssText = 'margin:0;background:#faf7ee;font:13px system-ui';
-          await Promise.all([19, 20].map(async p => {
-            const image = new Image(); image.src = `data/photo-exercise/page-${p}.jpg`; await image.decode();
-          }));
-          for (const svg of sheet.querySelectorAll('svg')) {
-            const box = svg.getBoundingClientRect();
-            if (box.left < 0 || box.right > innerWidth) throw new Error('Review SVG clipped by viewport');
-          }
-        }, { selection: selected.slice(offset, offset + perPage), first: offset === 0, all, focus: Boolean(numbers) });
-        const suffix = numbers ? `focus-${offset / perPage + 1}`
-          : all ? `${String(offset + 1).padStart(3, '0')}-${String(Math.min(offset + perPage, selected.length)).padStart(3, '0')}`
-          : String(offset / perPage + 1);
-        await page.screenshot({ path: resolve(output, `${engine}-photo-review-${suffix}.png`), fullPage: true });
-      }
-      console.log(`${engine}: ${selected.length} ${all ? 'signs in source order' : 'vector variants'}; source/app review sheets saved`);
-    } finally {
-      await instance.close();
+const root = fileURLToPath(new URL('../', import.meta.url));
+export const pieces = ['lestvitsa', 'photo-exercise', 'lesson6-exercise'];
+export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+export const readJson = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
+
+// Pin the approved occurrence → crop → graphic mapping independently of the server.
+// Lesson 6 also has individual approved contour hashes in visual-review.json.
+const mappingHashes = {
+  lestvitsa: '76d19f97b583b133acd48fbb4d2e5dbe9324f7955f9edeed61d672f1bde5ac8a',
+  'photo-exercise': 'c01a39463cd5085be1af631d1418502db35eacddd8cc7a25a0ca05cfd16b83b8',
+  'lesson6-exercise': '080701fb51b543d968bde045baa769fc2e1663ec297aa2324b906a91333e0a90',
+};
+// The local review copies are rotated, scaled PNGs despite their .jpg extensions.
+// Never identify them as the original JPEGs from sources.json.
+const calibratedHashes = {
+  25: 'e0b8e444222169cfd4530836b6f37640997dd01865ae599001089be944d90e60',
+  26: '4147739352f159b5fa3a16915def9f406a268eb9a1862b021dd01ff731c86f1e',
+};
+
+export function validateMapping(piece, chant, ladder) {
+  assert.equal(chant.id, piece, `Ожидался трек ${piece}, получен ${chant.id}`);
+  const signs = chant.phrases.flatMap(p => p.signs);
+  const isLadder = piece === 'lestvitsa';
+  const size = isLadder ? [ladder.width, ladder.height]
+    : piece === 'photo-exercise' ? [960, 1280] : chant.source.bboxSize;
+  const pages = isLadder ? [6] : chant.source.pages;
+  const [width, height] = size;
+  assert.equal(signs.length, isLadder ? 24 : piece === 'photo-exercise' ? 110 : 80, 'Число знамён');
+  if (piece === 'lesson6-exercise') assert.deepEqual(size, [2752, 3669], 'Сетка урока 6');
+  const rows = signs.map((sign, index) => {
+    const number = index + 1;
+    const id = isLadder ? `${index < 12 ? 'up' : 'down'}-s${index % 12 + 1}` : `s${number}`;
+    assert.equal(sign.id, id, `${piece} №${number} · ожидался ID ${id}`);
+    let source = sign.source;
+    if (isLadder) {
+      const degree = index < 12 ? number : 25 - number;
+      const [x, y] = ladder.crops[degree - 1];
+      source = { page: 6, bbox: [x, y, x + 110, y + 73] };
+    } else {
+      const fragment = sign.vector.src.split('#')[1];
+      assert(fragment && sign.vector.src === `./znamenny/${piece}.svg#${fragment}`, `${id} · путь SVG`);
+      if (piece === 'lesson6-exercise')
+        assert.equal(fragment, `s${String(number).padStart(3, '0')}`, `${id} · ID символа`);
     }
+    const { page, bbox } = source;
+    assert(pages.includes(page), `${id} · неизвестная страница ${page}`);
+    const [l, t, r, b] = bbox;
+    assert(bbox.length === 4 && bbox.every(Number.isInteger) && l >= 0 && t >= 0 &&
+      r > l && b > t && r <= width && b <= height, `${id} · неверные координаты ${bbox} на с. ${page}`);
+    return { number, id, source, sign };
+  });
+  const mapping = isLadder
+    ? [width, height, ladder.crops, signs.map(s => [s.id, s.glyphs, s.notation])]
+    : [pages, chant.source.sha256, signs.map(s => [s.id, s.source, s.vector, s.visual])];
+  const mappingSha256 = sha256(JSON.stringify(mapping));
+  assert.equal(mappingSha256, mappingHashes[piece], `${piece} · изменены источники, координаты или привязка графики`);
+  return { rows, size, mappingSha256 };
+}
+
+function numbers(value, max) {
+  const list = value.split(',').map(s => s.trim());
+  assert(list.every(s => /^[1-9]\d*$/.test(s) && Number(s) <= max), `Укажите номера от 1 до ${max} через запятую`);
+  return [...new Set(list.map(Number))];
+}
+
+export function selectRows(rows, { piece, all, degrees, numbers: input, controls }) {
+  const max = piece === 'lestvitsa' ? 12 : rows.length;
+  assert(degrees === undefined || piece === 'lestvitsa', '--degrees применим только к лествице');
+  assert([all || undefined, degrees, input].filter(x => x !== undefined).length <= 1,
+    'Выберите один режим · --all, --degrees или --numbers');
+  const focus = degrees ?? input;
+  if (focus === undefined) {
+    assert(controls === undefined, 'Для --controls укажите --numbers или --degrees');
+    if (!all && piece === 'photo-exercise')
+      return [...new Map(rows.map(row => [row.sign.vector.src, row])).values()];
+    return rows.slice(0, max);
   }
+  const main = numbers(focus, max);
+  const extra = controls === undefined ? [] : numbers(controls, max);
+  return [...new Set([...main, ...extra])].map(n => ({ ...rows[n - 1], control: !main.includes(n) }));
+}
+
+async function optionalFile(path) {
+  try {
+    return await readFile(path);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+
+async function ladderPhoto() {
+  const saved = await optionalFile(resolve(root, '.local/lestvitsa-review/review.html'));
+  // Extract just the original bytes. Do not execute the old review page.
+  const data = saved?.toString().match(/background-image:url\(data:image\/jpeg;base64,([A-Za-z0-9+/=]+)\)/);
+  if (data) return Buffer.from(data[1], 'base64');
+}
+
+export async function loadSources(piece, selected, reference, hashes) {
+  const isLadder = piece === 'lestvitsa';
+  if (!isLadder && reference !== undefined)
+    assert((await stat(reference)).isDirectory(), '--reference для двух страниц должен быть каталогом');
+  const directory = reference ?? resolve(root, piece === 'photo-exercise'
+    ? 'data/photo-exercise' : `.local/notation-sources/${piece}`);
+  const sources = {};
+  for (const page of new Set(selected.map(row => row.source.page))) {
+    let bytes = isLadder && reference !== undefined ? await readFile(reference)
+      : await optionalFile(resolve(directory, `page-${page}.jpg`));
+    if (!bytes && isLadder) bytes = await ladderPhoto();
+    if (!bytes && piece === 'lesson6-exercise') {
+      const dir = reference ?? resolve(root, '.local/new-track-review');
+      bytes = await optionalFile(resolve(dir, `source-${page - 24}.jpg`));
+    }
+    const originalSha256 = hashes[page];
+    if (!bytes) {
+      sources[page] = { originalSha256, kind: 'missing' };
+      continue;
+    }
+    const hash = sha256(bytes);
+    const calibrated = piece === 'lesson6-exercise' && hash === calibratedHashes[page];
+    assert(calibrated || hash === originalSha256, `С. ${page} · SHA-256 фото не совпадает с калибровкой`);
+    sources[page] = {
+      kind: calibrated ? 'calibrated' : 'original', sha256: hash, originalSha256,
+      url: `data:image/${calibrated ? 'png' : 'jpeg'};base64,${bytes.toString('base64')}`,
+    };
+  }
+  return sources;
+}
+
+export async function checkContours(piece, bytes) {
+  const hash = sha256(bytes);
+  if (piece === 'lesson6-exercise') {
+    const { acceptedVisualSnapshot, status } = await readJson('data/lesson6-review/visual-review.json');
+    assert.equal(status, 'accepted_visual_by_user');
+    // Undo only the symbol wrapper from generate_lesson6_review.py, preserving path bytes.
+    const symbols = [...bytes.toString().matchAll(/<symbol id="s(\d{3})" (viewBox="[^"]+">.*?)<\/symbol>/gs)];
+    assert.equal(symbols.length, 80, 'Ожидалось 80 символов урока 6');
+    for (const [i, [, id, body]] of symbols.entries()) {
+      assert.equal(Number(id), i + 1, `ID символа №${i + 1}`);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" ${body}</svg>`;
+      assert.equal(sha256(svg), acceptedVisualSnapshot.svgSha256[i + 1], `№${i + 1} · изменён утверждённый контур`);
+    }
+  } else if (piece === 'photo-exercise') {
+    const review = await readJson('data/photo-exercise/visual-review-v3.json');
+    assert.equal(review.status, 'accepted_visual_by_user');
+    assert.equal(hash, '77e4adb9fb03f298b30e06ac39926bfaed5fd45ff067cf8d1dd02297aa6c3695',
+      'Изменён утверждённый спрайт фото');
+  } else {
+    assert.equal(hash, '1dc0c0889505e7b989d79a6a4e6105ede5aec1b7a25398469a25c338bebc6fb5',
+      'Шрифт не совпадает с согласованным Mezenets');
+  }
+  return hash;
 }

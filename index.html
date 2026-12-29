@@ -12,7 +12,7 @@
 
 </head>
 <body>
-<div class="app">
+<div class="app" id="app">
     <header class="app-bar" id="singHeader">
         <div class="brand" aria-label="Знаменный тренажёр">
             <span class="brand-mark" aria-hidden="true">З</span>
@@ -41,10 +41,43 @@
             <div style="min-width:0">
                 <h1 id="singTitle">Благослови, душе моя, Господа</h1>
                 <p class="song-sub" id="chantTitle"></p>
+                <details class="reading-info" id="chantReading" hidden></details>
             </div>
         </div>
 
+        <div class="part-controls" id="partControls" hidden>
+            <select id="chantPart" aria-label="Песнопение, фраза или знамя"></select>
+            <button type="button" class="btn ghost" id="wholeChant" hidden>Целиком</button>
+        </div>
         <section class="score-display" id="scoreDisplay" aria-label="Крюковая запись"></section>
+        <section class="sign-guide" id="signGuide" aria-label="Разбор знамени" hidden>
+            <h2 id="signName"></h2>
+            <p id="signContinuation"></p>
+            <p id="signMovement"></p>
+            <p id="signRhythm"></p>
+            <label><input id="withNeighbours" type="checkbox"> <span id="neighbourLabel"></span></label>
+        </section>
+        <div class="score-display score-error" id="scoreError" hidden>
+            <span id="scoreErrorText" role="alert"></span>
+            <button type="button" class="btn ghost" id="retryScore">Повторить загрузку</button>
+        </div>
+
+        <div class="transport">
+            <button class="btn ghost" id="btnListen" disabled>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>
+                Слушать
+            </button>
+            <button class="btn primary" id="btnStart" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+                Петь
+            </button>
+            <button class="btn primary" id="btnPause" hidden disabled>Пауза</button>
+            <button class="btn stop" id="btnStop" disabled hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                Стоп
+            </button>
+        </div>
+        <div class="status-bar" id="statusBar" role="status" aria-live="polite"></div>
 
         <section class="pitch-card" aria-label="Высота голоса">
             <div class="pitch-head">
@@ -59,19 +92,7 @@
             </div>
         </section>
 
-        <div class="transport">
-            <button class="btn primary" id="btnStart">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
-                Петь
-            </button>
-            <button class="btn primary" id="btnPause" hidden disabled>Пауза</button>
-            <button class="btn stop" id="btnStop" disabled hidden>
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-                Стоп
-            </button>
-        </div>
-        <div class="status-bar" id="statusBar" role="status" aria-live="polite"></div>
-        <p class="recording-status" id="recordingStatus" role="status">Во время пения записывается микрофон. Запись сохраняется после остановки.</p>
+        <p class="recording-status" id="recordingStatus" role="status">Слушайте без микрофона. Кнопка «Петь» включает запись, которая сохранится после остановки.</p>
         <details class="recordings-panel" id="recordingsPanel">
             <summary>Мои записи</summary>
             <p>Хранятся только в этом браузере на этом устройстве. Можно скачать или удалить. При очистке данных сайта записи удалятся.</p>
@@ -114,12 +135,14 @@
                 <select id="entry"></select>
             </label>
             <label>Регистр
-                <select id="octave">
+                <select id="octave" aria-describedby="cardRegisterHelp">
                     <option value="-12">Низкий</option>
                     <option value="0">Высокий</option>
+                    <option value="sing">Как в пении</option>
                 </select>
             </label>
         </div>
+        <p id="cardRegisterHelp" aria-live="polite"></p>
 
         <article>
             <div id="question">Как называется это знамя?</div>
@@ -154,6 +177,12 @@
 
         <div class="cards-foot">
             <div id="storageNote"></div>
+            <details id="cardAssessment">
+                <summary>Чем оценка карточки отличается от оценки пения?</summary>
+                <p>В «Крюках» ты сам оцениваешь ответ. От выбора зависит, когда карточка появится снова.</p>
+                <p>Голосовая проверка карточек сейчас отключена. Она берёт медиану для каждого звука — середину ряда замеров, упорядоченных по высоте. Короткий промах может не повлиять на неё.</p>
+                <p>В «Пении» тренажёр совмещает фразу с образцом по времени и сравнивает отдельные замеры. Для оценки знамени нужно распознать высоту хотя бы на 70% его длительности. Знамя спето верно, если совпало не менее 80% сравниваемых замеров. Допуск в обеих проверках — ±50 центов, половина полутона.</p>
+            </details>
         </div>
     </section>
 </div>
@@ -185,6 +214,7 @@
                     <option value="high">Высокий · женский и детский</option>
                 </select>
                 <span class="muted" id="utRegisterHelp">Ут мрачного согласия: си-бемоль большой октавы (116,5 Гц).</span>
+                <span class="muted">Чтобы сохранить высоту при переходе к карточкам, выбери там «Как в пении».</span>
                 <span class="muted" id="targetRange"></span>
             </label>
         </div>
@@ -222,14 +252,16 @@
 </div>
 
 <div class="sheet-scrim" id="resultsScrim" hidden></div>
-<div class="results" id="resultsBox" hidden>
+<div class="results" id="resultsBox" role="dialog" aria-modal="true" aria-labelledby="resultsTitle" aria-describedby="scoreCount" hidden>
     <button class="icon-btn" id="resultsClose" aria-label="Закрыть результат">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <h2>Результат</h2>
+    <h2 id="resultsTitle">Результат</h2>
+    <p class="score-count" id="scoreCount"></p>
     <div class="score-percent" id="scorePercent"></div>
-    <div class="score-label">совпадение высоты</div>
-    <div class="sign-results" id="signResults"></div>
+    <div class="score-omissions" id="scoreOmissions" hidden></div>
+    <details class="reading-info" id="resultReading"></details>
+    <div class="sign-results" id="signResults" role="group" aria-label="Результаты по знамёнам"></div>
     <div class="btn-row">
         <button class="btn primary" id="btnRepeat">ОК</button>
     </div>

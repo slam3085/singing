@@ -131,8 +131,11 @@ describe('PWA assets and service worker', () => {
     expect(sw).toContain('caches.open');
     expect(sw).toContain("addEventListener('install'");
     expect(sw).toContain("addEventListener('fetch'");
-    expect(sw).toContain('cache.match(request, { ignoreVary: true })');
-    expect(sw).toContain("cache.match('./index.html')");
+    expect(sw).toContain('cache.addAll(STATIC)');
+    expect(sw).toContain('if (!staticUrls.has(url.href)) return');
+    expect(sw).toContain("url.pathname += 'index.html'");
+    expect(sw).toContain('cache.match(navigate ? url : request, { ignoreVary: true })');
+    expect(sw).not.toContain('cache.put(');
     expect(sw).toContain('status: 503');
     expect(sw).not.toContain('app/cards.mjs');
     expect(sw).not.toContain('/src/main.ts');

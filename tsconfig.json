@@ -20,7 +20,8 @@
     "e2e",
     "vite.config.ts",
     "playwright.config.ts",
-    "tools/pitch-benchmark"
+    "tools/pitch-benchmark",
+    "tools/take-analysis"
   ],
   "exclude": ["src/sw.ts"]
 }

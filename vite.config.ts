@@ -1,36 +1,58 @@
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, readFileSync } from 'node:fs';
-import { readdir } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { type Plugin, transformWithOxc } from 'vite';
 import { defineConfig } from 'vitest/config';
+
+// Files read by URL, outside Vite's import graph. Keep review inputs local.
+const staticFiles = [
+  'public/manifest.webmanifest',
+  'public/piano-credits.txt',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/apple-touch-icon.png',
+  'znamenny/knowledge.json',
+  'znamenny/lestvitsa.json',
+  'znamenny/photo-exercise.json',
+  'znamenny/photo-exercise.svg',
+  'znamenny/lesson6-exercise.json',
+  'znamenny/lesson6-exercise.svg',
+  'znamenny/line-296.json',
+  'znamenny/priidite.json',
+  // Previously published examples and their local links.
+  'znamenny/index.html',
+  'znamenny/line-296.mid',
+  'znamenny/line-296.wav',
+  'znamenny/without-turn.mid',
+  'znamenny/without-turn.wav',
+  'znamenny/priidite.png',
+  'znamenny/otche.json',
+  'znamenny/otche.png',
+  'tools/analysis/index.html',
+  'tools/analysis/measurements.json',
+];
 
 function staticAssets(): Plugin {
   return {
     name: 'static-assets',
     apply: 'build',
+    enforce: 'post',
     async generateBundle(_, bundle) {
-      const files = [
-        './',
-        './index.html',
-        './manifest.webmanifest',
-        './icons/icon-192.png',
-        './icons/icon-512.png',
-        './icons/apple-touch-icon.png',
-        ...Object.keys(bundle)
-          .filter((file) => /\.(js|css|ttf|mp3)$/.test(file))
-          .map((file) => `./${file}`),
-        ...(await readdir('znamenny'))
-          .filter((file) => /\.(json|png|svg|wav)$/.test(file))
-          .map((file) => `./znamenny/${file}`),
-      ];
+      const files = ['./'];
       const version = createHash('sha256');
-      for (const asset of Object.values(bundle)) {
-        version.update(asset.type === 'chunk' ? asset.code : asset.source);
+      function include(name: string, content: string | Uint8Array) {
+        files.push(`./${name}`);
+        version.update(name).update('\0').update(content);
       }
-      for (const file of files.filter((file) => existsSync(file) && file !== './')) {
-        version.update(readFileSync(file));
+      for (const name of Object.keys(bundle).sort()) {
+        const asset = bundle[name]!;
+        include(name, asset.type === 'chunk' ? asset.code : asset.source);
       }
-      version.update(readFileSync('public/manifest.webmanifest'));
+      for (const path of staticFiles) {
+        const fileName = path.replace(/^public\//, '');
+        const source = readFileSync(path);
+        this.emitFile({ type: 'asset', fileName, source });
+        include(fileName, source);
+      }
       const source = readFileSync('src/sw.ts', 'utf8');
       version.update(source);
       const compiled = await transformWithOxc(source.replace('export {};', ''), 'src/sw.ts', {
@@ -42,16 +64,12 @@ function staticAssets(): Plugin {
         source: `const CACHE=${JSON.stringify(`znamenny-${version.digest('hex').slice(0, 12)}`)},STATIC=${JSON.stringify(files)};\n${compiled.code}`,
       });
     },
-    closeBundle() {
-      for (const dir of ['znamenny', 'icons', 'data', 'tools/analysis']) {
-        if (existsSync(dir)) cpSync(dir, `dist/${dir}`, { recursive: true });
-      }
-    },
   };
 }
 
 export default defineConfig(({ mode }) => ({
   base: './',
+  appType: 'mpa',
   plugins: [staticAssets()],
   server: {
     port: 8080,
@@ -62,6 +80,6 @@ export default defineConfig(({ mode }) => ({
       : {}),
   },
   preview: { port: 4173, host: '127.0.0.1', strictPort: true },
-  build: { target: 'es2022' },
+  build: { target: 'es2022', copyPublicDir: false },
   test: { include: ['tests/**/*.test.ts'], environment: 'node' },
 }));

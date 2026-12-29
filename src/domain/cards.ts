@@ -108,11 +108,15 @@ export function exercise(id: string, data: Knowledge): CardNote[] {
   });
 }
 
-export function timeline(notes: readonly CardNote[], slow: boolean, octave: number): TimedNote[] {
+export function timeline(
+  notes: readonly CardNote[],
+  slow: boolean,
+  transpose: number,
+): TimedNote[] {
   let start = 0;
   return notes.map((n) => {
     const duration = n.beats * (slow ? 0.8 : 0.4);
-    const event: TimedNote = { ...n, midi: n.midi + octave, start, duration };
+    const event: TimedNote = { ...n, midi: n.midi + transpose, start, duration };
     start += duration;
     return event;
   });

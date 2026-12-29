@@ -4,6 +4,7 @@ export {};
 declare const CACHE: string;
 declare const STATIC: string[];
 const worker = self as unknown as ServiceWorkerGlobalScope;
+const staticUrls = new Set(STATIC.map((path) => new URL(path, worker.location.href).href));
 
 worker.addEventListener('install', (event) => {
   // Install atomically: a missing bundle must not replace a working offline shell.
@@ -25,40 +26,36 @@ worker.addEventListener('activate', (event) => {
 });
 worker.addEventListener('fetch', (event) => {
   const request = event.request;
+  if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (
-    request.method !== 'GET' ||
-    url.origin !== worker.location.origin ||
-    /\.(pdf|jpg)$/.test(url.pathname)
-  )
-    return;
+  const navigate = request.mode === 'navigate';
+  if (navigate) {
+    url.search = '';
+    if (url.pathname.endsWith('/')) url.pathname += 'index.html';
+  }
+  if (!staticUrls.has(url.href)) return;
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
-      if (request.mode === 'navigate') {
+      if (navigate) {
         try {
           const response = await fetch(request, { cache: 'no-cache' });
           if (response.ok) return response;
         } catch {
           // Keep the installed version available offline.
         }
-        const shell = await cache.match('./index.html');
-        if (shell) return shell;
       }
       // All cached resources are public, same-origin files; Vite varies bundles by Origin.
-      const hit = await cache.match(request, { ignoreVary: true });
+      const hit = await cache.match(navigate ? url : request, { ignoreVary: true });
       if (hit) return hit;
-      try {
-        const response = await fetch(request);
-        if (response.ok) await cache.put(request, response.clone());
-        return response;
-      } catch {
-        if (request.mode === 'navigate') {
-          const shell = await cache.match('./index.html');
-          if (shell) return shell;
+      if (!navigate) {
+        try {
+          return await fetch(request);
+        } catch {
+          // A storage eviction can leave an incomplete cache.
         }
-        return new Response('Offline', { status: 503, statusText: 'Offline' });
       }
+      return new Response('Offline', { status: 503, statusText: 'Offline' });
     })(),
   );
 });

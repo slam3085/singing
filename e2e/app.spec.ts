@@ -1,4 +1,7 @@
+import { readdirSync } from 'node:fs';
+import { relative } from 'node:path';
 import { expect, test } from '@playwright/test';
+import { trackStates, watchMicrophone } from './microphone';
 
 test('settings, reference playback and card progress survive navigation and reload', async ({
   page,
@@ -7,6 +10,8 @@ test('settings, reference playback and card progress survive navigation and relo
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   await expect(page.locator('#scoreDisplay')).not.toBeEmpty();
+  await expect(page.locator('#btnListen')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#btnStart')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('#graphRange')).toContainText('Диапазон:');
   const graphGeometry = await page.locator('#pitchCanvas').evaluate((canvas) => {
     const view = canvas.parentElement!.getBoundingClientRect();
@@ -32,6 +37,7 @@ test('settings, reference playback and card progress survive navigation and relo
   await expect(page.locator('#targetRange')).toHaveText('Эталон 175–523 Гц');
   await page.locator('#sheetDone').click();
   await expect(page.locator('#btnPlayRef')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Слушать', exact: true })).toBeEnabled();
   await expect(page.locator('#textLine')).toHaveCount(0);
   await expect(page.locator('#scoreDisplay .sign-cell:visible')).toHaveCount(15);
   await page.locator('#gearBtn').click();
@@ -72,21 +78,60 @@ test('settings, reference playback and card progress survive navigation and relo
   expect(errors).toEqual([]);
 });
 
+test('production keeps the published examples and excludes review inputs', async ({ request }) => {
+  for (const path of [
+    'znamenny/',
+    'znamenny/line-296.wav',
+    'znamenny/without-turn.wav',
+    'znamenny/line-296.mid',
+    'tools/analysis/',
+    'tools/analysis/measurements.json',
+  ]) {
+    await expect(await request.get(path)).toBeOK();
+  }
+  for (const path of [
+    'data/photo-exercise/page-19.jpg',
+    'data/obikhod/sources/grigoriev.pdf',
+    'data/lesson6-review/visual-review.json',
+    'znamenny/photo-exercise.png',
+    'znamenny/decode.py',
+    'tools/analysis/measure.py',
+  ]) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+});
+
 test('production installs a complete offline shell before opening cards', async ({
   page,
   context,
+  isMobile,
+  baseURL,
 }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('#scoreDisplay')).not.toBeEmpty();
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
+  const installed = await page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller)
       await new Promise<void>((resolve) =>
         navigator.serviceWorker.addEventListener('controllerchange', () => resolve(), {
           once: true,
         }),
       );
+    const keys = await caches.keys();
+    const cache = await caches.open(keys[0]!);
+    return { scope: registration.scope, urls: (await cache.keys()).map((entry) => entry.url) };
   });
+  expect(installed.scope).toBe(baseURL);
+  const files = readdirSync('dist', { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative('dist', `${entry.parentPath}/${entry.name}`))
+    .filter((path) => path !== 'sw.js');
+  expect(
+    files.filter((path) => /^(data|\.local)\/|\.(py|jpg|pdf|md|DS_Store)$/.test(path)),
+  ).toEqual([]);
+  expect(installed.urls.sort()).toEqual(
+    ['./', ...files].map((path) => new URL(path, baseURL).href).sort(),
+  );
   const manifestUrl = await page.locator('link[rel="manifest"]').getAttribute('href');
   expect(manifestUrl).toBe('./manifest.webmanifest');
   const iconStatuses = await page.evaluate(async (url) => {
@@ -99,12 +144,26 @@ test('production installs a complete offline shell before opening cards', async 
   expect(iconStatuses.every((status) => status === 200)).toBe(true);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.locator('#scoreDisplay')).not.toBeEmpty();
+  await expect(page.locator('#scoreDisplay .score-notation')).toHaveCount(24);
   await page.locator('#cardsTab').click();
   await page.locator('#reveal').click();
   await expect(page.locator('#answer')).toBeVisible();
+  if (isMobile) await page.locator('[data-task="book"]').click();
+  else await page.locator('#task').selectOption('book');
+  for (const [entry, title] of [
+    ['paraklit', 'Благослови, душе'],
+    ['stick', 'Приидите, поклонимся'],
+  ] as const) {
+    await page.locator('#entry').selectOption(entry);
+    await page.locator('#example summary').click();
+    await expect(page.locator('#exampleName')).toContainText(title);
+    await expect(page.locator('#fragment .selected')).toBeVisible();
+  }
   await page.locator('#singTab').click();
   await page.locator('#gearBtn').click();
+  await page.locator('#piece').selectOption('photo-exercise');
+  await expect(page.locator('#singTitle')).toContainText('Господи Исусе Христе');
+  await expect(page.locator('#scoreDisplay .vector-notation')).toHaveCount(110);
   await page.locator('#piece').selectOption('lesson6-exercise');
   await expect(page.locator('#singTitle')).toContainText('Величаемъ Тя');
   await expect(page.locator('#scoreDisplay .vector-notation')).toHaveCount(80);
@@ -141,16 +200,7 @@ test('synthetic microphone starts without calibration, records, evaluates and re
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'The same audio engine is exercised once.');
   test.setTimeout(60_000);
-  await page.addInitScript(() => {
-    const streams: MediaStream[] = [];
-    Object.defineProperty(window, '__streams', { value: streams });
-    const original = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-    navigator.mediaDevices.getUserMedia = async (constraints) => {
-      const stream = await original(constraints);
-      streams.push(stream);
-      return stream;
-    };
-  });
+  await watchMicrophone(page);
   await page.goto('/');
   await page.locator('#gearBtn').click();
   await page.locator('#piece').selectOption('lestvitsa');
@@ -168,16 +218,11 @@ test('synthetic microphone starts without calibration, records, evaluates and re
   await expect(page.locator('#sign-5')).toBeVisible();
   await expect(page.locator('[data-transition-snapshot]')).toHaveCount(0);
   await expect(page.locator('#resultsBox')).toBeVisible({ timeout: 40000 });
+  expect(await trackStates(page)).toEqual(['ended']);
   await expect(page.locator('#scorePercent')).toContainText('%');
   await page.locator('#resultsClose').click();
   await page.locator('#cardsTab').click();
-  expect(
-    await page.evaluate(() =>
-      (window as unknown as { __streams: MediaStream[] }).__streams.every((stream) =>
-        stream.getTracks().every((track) => track.readyState === 'ended'),
-      ),
-    ),
-  ).toBe(true);
+  expect(await trackStates(page)).toEqual(['ended']);
   await page.locator('#singTab').click();
   await page.locator('#recordingsPanel > summary').click();
   await expect(page.locator('.recording-entry')).toHaveCount(1);
@@ -233,6 +278,7 @@ test('short takes survive rapid retry and storage failure remains downloadable',
   page,
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'Audio engine is exercised once.');
+  await watchMicrophone(page);
   await page.addInitScript(() => {
     const start = MediaRecorder.prototype.start;
     MediaRecorder.prototype.start = function (timeslice?: number) {
@@ -247,21 +293,57 @@ test('short takes survive rapid retry and storage failure remains downloadable',
     };
   });
   await page.goto('/');
+  // Hold the first recorder's completion until the second take is recording.
+  await page.evaluate(() => {
+    const stop = MediaRecorder.prototype.stop;
+    MediaRecorder.prototype.stop = function () {
+      MediaRecorder.prototype.stop = stop;
+      const notify = this.onstop;
+      this.onstop = (event) => {
+        window.addEventListener('finish-first-take', () => notify?.call(this, event), {
+          once: true,
+        });
+      };
+      stop.call(this);
+    };
+  });
   for (let i = 0; i < 2; i++) {
     await page.locator('#btnStart').click();
     await expect(page.locator('#recordingStatus')).toContainText('Идёт запись');
+    if (i === 1) {
+      await expect(page.locator('.recording-entry')).toHaveCount(0);
+      await page.evaluate(() => window.dispatchEvent(new Event('finish-first-take')));
+      await expect(page.locator('.recording-entry')).toHaveCount(1);
+      await expect(page.locator('#recordingStatus')).toContainText('Идёт запись');
+      expect(await trackStates(page)).toEqual(['ended', 'live']);
+    }
     await page.evaluate(
       () => (window as unknown as { __firstAudioChunk: Promise<void> }).__firstAudioChunk,
     );
     await page.locator('#btnStop').click();
+    expect(await trackStates(page)).toEqual(i === 0 ? ['ended'] : ['ended', 'ended']);
   }
   await page.locator('#recordingsPanel > summary').click();
   await expect(page.locator('.recording-entry')).toHaveCount(2);
   await page.reload();
   await page.locator('#recordingsPanel > summary').click();
   await expect(page.locator('.recording-entry')).toHaveCount(2);
-  await page.locator('.recording-entry').first().click();
-  await expect(page.locator('#recordingDownload')).toHaveAttribute('href', /^blob:/);
+  const download = page.locator('#recordingDownload');
+  let previous = '';
+  for (const entry of await page.locator('.recording-entry').all()) {
+    await entry.click();
+    await expect(download).toHaveAttribute('href', /^blob:/);
+    await expect(download).not.toHaveAttribute('href', previous);
+    previous = (await download.getAttribute('href'))!;
+    const seconds = await page.evaluate(async (url) => {
+      const bytes = await (await fetch(url)).arrayBuffer();
+      const ctx = new AudioContext();
+      const audio = await ctx.decodeAudioData(bytes);
+      await ctx.close();
+      return audio.duration;
+    }, previous);
+    expect(seconds).toBeGreaterThan(0);
+  }
 
   // Fail writes on the existing connection, preserving real IDB reads.
   await page.evaluate(() => {

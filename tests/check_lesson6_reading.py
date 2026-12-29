@@ -2,11 +2,16 @@
 Run from any directory with python3 -B tests/check_lesson6_reading.py.
 """
 
+import argparse
 import hashlib
 import json
 import re
 from pathlib import Path
 import wave
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--no-local-audio", action="store_true", help="Check repository files only")
+args = parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "znamenny"
@@ -69,7 +74,7 @@ notes = [n for s in signs for n in s["notes"]]
 units = sum(n["durationUnits"] for n in notes)
 assert len(notes) == 108 and units == 468
 audio = ROOT / ".local/lesson6-notes/lesson6-reviewed.wav"
-if audio.exists():
+if not args.no_local_audio and audio.exists():
     with wave.open(str(audio), "rb") as wav:
         assert wav.getnframes() == round(
             wav.getframerate() * chant["playback"]["secondsPerUnit"] * units

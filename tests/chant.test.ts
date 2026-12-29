@@ -2,7 +2,15 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { allSigns, buildReference, eventOrigin, positionAt } from '../src/domain/chant';
+import {
+  allSigns,
+  buildReference,
+  eventOrigin,
+  phraseRanges,
+  positionAt,
+  signRange,
+  syllableAt,
+} from '../src/domain/chant';
 import { DTW_HOP_MS } from '../src/domain/dtw';
 import { evaluateSigns } from '../src/domain/evaluation';
 import type { Chant, ScaleDegree, UserFrame } from '../src/types';
@@ -10,6 +18,34 @@ import type { Chant, ScaleDegree, UserFrame } from '../src/types';
 const dir = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'znamenny');
 const read = <T>(slug: string): T =>
   JSON.parse(readFileSync(join(dir, `${slug}.json`), 'utf8')) as T;
+
+describe('practice ranges', () => {
+  const lesson = read<Chant>('lesson6-exercise');
+  const signs = allSigns(lesson);
+
+  it('keeps global numbers and original readings but starts a phrase at zero', () => {
+    const part = phraseRanges(lesson)[1]!;
+    expect(part).toEqual({ start: 7, end: 16 });
+    const { events, refFrames } = buildReference(lesson, -14, 1.25, part);
+    expect(events[0]).toMatchObject({ start: 0, index: 7, signId: 's8' });
+    expect(events.at(-1)?.index).toBe(15);
+    const input = refFrames.map(({ t, midi }) => ({ t, midi, isPause: false }));
+    const result = evaluateSigns(signs, events, refFrames, input, part.start, part.end);
+    expect(result.results.map((r) => r.globalIdx + 1)).toEqual([8, 9, 10, 11, 12, 13, 14, 15, 16]);
+    expect(result.goodCount).toBe(9);
+  });
+
+  it('keeps neighbours across phrases and traces a held syllable outside the selection', () => {
+    expect(signRange(signs, 0, true)).toEqual({ start: 0, end: 2 });
+    expect(signRange(signs, 79, true)).toEqual({ start: 78, end: 80 });
+    expect(syllableAt(signs, 25).continues).toBe(true);
+    expect(syllableAt(signs, 26)).toEqual({ from: 25, syllable: 'а', continues: false });
+    expect(syllableAt(allSigns(read<Chant>('photo-exercise')), 87).syllable).toBe('Ѡ');
+    const { events } = buildReference(lesson, 0, 1, signRange(signs, 26, true));
+    expect(events.map((e) => e.signId)).toEqual(['s26', 's27', 's27', 's28']);
+    expect(events.slice(1).map((e) => e.start)).toEqual(events.slice(0, -1).map((e) => e.end));
+  });
+});
 
 describe('chant data invariants', () => {
   const files = readdirSync(dir).filter((f) => f.endsWith('.json'));

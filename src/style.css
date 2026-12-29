@@ -1,9 +1,3 @@
-@font-face {
-            font-family: 'Mezenets';
-            src: url('../assets/Mezenets-Regular.ttf') format('truetype');
-            font-display: swap;
-        }
-
         /* ===== Токены ===== */
         :root {
             --paper: #f3eee2;
@@ -172,6 +166,31 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
+        .reading-info {
+            color: var(--ink-2);
+            font-size: 13px;
+            line-height: 1.45;
+            margin-top: 4px;
+        }
+        .reading-info summary {
+            cursor: pointer;
+            padding: 6px 0;
+            color: var(--red-2);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .reading-info p + p { margin-top: 7px; }
+        .reading-info[open] { padding-bottom: 6px; }
+        .reading-mark {
+            display: inline-block;
+            margin-left: 3px;
+            width: 16px;
+            border-radius: 50%;
+            background: #fae3aa;
+            color: #72440e;
+            font: 700 12px/16px system-ui, sans-serif;
+            text-align: center;
+        }
         /* ===== Крюковая строка ===== */
         .score-display {
             flex: 0 0 auto;
@@ -229,21 +248,7 @@
             mix-blend-mode: multiply;
         }
         .sign-syllable { font: 16px/1.2 var(--serif); color: var(--ink-2); }
-        .sign-name {
-            max-width: 78px;
-            margin-top: 1px;
-            font-size: 9px;
-            line-height: 1.15;
-            color: var(--muted);
-            text-align: center;
-        }
-        .sign-notes {
-            margin-top: 2px;
-            font-size: 10.5px;
-            font-weight: 600;
-            letter-spacing: .02em;
-            color: var(--red);
-        }
+        .sign-number { font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
         .text-line {
             flex: 0 0 auto;
             display: -webkit-box;
@@ -339,7 +344,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 8px;
         }
-        .transport #btnStart { grid-column: 1 / -1; }
+        .transport #btnPause[hidden] + #btnStop { grid-column: 1 / -1; }
         .status-bar {
             flex: 0 0 auto;
             min-height: 16px;
@@ -415,7 +420,7 @@
             color: var(--muted);
         }
         .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-2); }
-        .field select {
+        .field select, .part-controls select {
             width: 100%;
             min-height: 44px;
             padding: 8px 11px;
@@ -497,6 +502,8 @@
         /* ===== Результаты ===== */
         .results {
             position: fixed;
+            display: flex;
+            flex-direction: column;
             left: 8px;
             right: 8px;
             bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);
@@ -517,40 +524,74 @@
             width: 36px; height: 36px;
             border-radius: 10px;
         }
-        .score-percent {
-            margin-top: 8px;
-            font: 600 46px/1 var(--serif);
-            color: var(--red);
+        .score-count {
+            margin-top: 12px;
+            font: 600 clamp(18px, 5.2vw, 22px)/1.2 var(--serif);
+            text-wrap: balance;
             font-variant-numeric: tabular-nums;
         }
-        .score-label {
-            margin-top: 4px;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .14em;
-            text-transform: uppercase;
-            color: var(--muted);
+        .score-percent, .score-omissions {
+            font-size: 13px;
+            color: var(--ink-2);
+            margin-top: 5px;
+        }
+        .score-percent:empty { display: none; }
+        .score-omissions {
+            margin-top: 10px;
+            border-top: 1px solid var(--line);
+            padding-top: 8px;
         }
         .sign-results {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 14px;
-            max-height: 45vh;
+            margin-top: 6px;
+            min-height: min(30dvh, 200px);
+            max-height: 44dvh;
             overflow-y: auto;
-            overscroll-behavior: contain;
-            padding-right: 2px;
+            padding: 3px;
         }
         .sign-result {
-            padding: 5px 10px;
             border: 1px solid var(--line);
             border-radius: 12px;
             background: #f7f2e6;
-            font-size: 11.5px;
+            font-size: 13px;
             color: var(--ink-2);
         }
+        .sign-result + .sign-result { margin-top: 6px; }
+        .sign-result summary {
+            display: grid;
+            grid-template-columns: 50px minmax(0, 1fr) auto 8px;
+            align-items: center;
+            gap: 8px;
+            min-height: 52px;
+            border-radius: inherit;
+            padding: 4px 13px 4px 6px;
+            list-style: none;
+            cursor: pointer;
+            font-variant-numeric: tabular-nums;
+        }
+        .sign-result summary::-webkit-details-marker { display: none; }
+        .sign-result summary::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border: solid currentColor;
+            border-width: 0 1.5px 1.5px 0;
+            transform: translateY(-2px) rotate(45deg);
+        }
+        .sign-result[open] summary::after { transform: translateY(2px) rotate(225deg); }
+        .sign-result summary strong { font-size: 12px; font-weight: 600; }
+        .sign-result .sign-glyphs {
+            justify-content: center;
+            font-size: 32px;
+            min-height: 40px;
+            margin: 0;
+        }
+        .sign-result p { margin: 0 12px 7px; color: var(--ink); }
+        .sign-result p:first-of-type { font-weight: 600; }
+        .sign-result p:last-child { margin-bottom: 12px; }
         .sign-result.good { border-color: #a9c4a5; background: #eaf2e7; color: #33583b; }
         .sign-result.bad { border-color: #d9a595; background: #fbe8e3; color: #94301c; }
+        .sign-result.review { border-color: #d8bc82; background: #fdf2d8; color: #72440e; }
+        .sign-result.unknown { background: #f3f1ed; color: var(--ink-2); border-color: #d9d5cd; }
         .results .btn-row { display: flex; gap: 8px; margin-top: 16px; }
         .results .btn-row .btn { flex: 1 1 0; }
 
@@ -650,6 +691,14 @@
 
 /* Три ряда по пять знамен. */
 #scoreDisplay { overflow: hidden; }
+.score-error {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 18px 12px;
+    text-align: center;
+    color: var(--red);
+}
 #scoreDisplay .score-line {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -657,12 +706,43 @@
     gap: 4px 2px;
     min-height: 234px;
 }
-#scoreDisplay .sign-cell { min-width: 0; padding: 5px 2px; overflow: hidden; }
+#scoreDisplay .sign-cell { min-width: 0; padding: 3px 1px; overflow: hidden; }
+#scoreDisplay button.sign-cell { appearance: none; }
+#scoreDisplay button.sign-cell:focus-visible { outline-offset: -2px; }
+.sign-cell { background: transparent; }
+.sign-cell:enabled:hover { border-color: var(--line-strong); }
 #scoreDisplay .sign-glyphs { font-size: 36px; min-height: 44px; justify-content: center; }
 #scoreDisplay .sign-syllable { font-size: 15px; }
-#scoreDisplay .sign-name, #scoreDisplay .sign-notes { display: none; }
 #scoreDisplay .upcoming { opacity: .65; }
-#sing .transport { grid-template-columns: 1fr; }
+.part-controls { flex: none; display: flex; gap: 8px; }
+.part-controls select { flex: 1; min-width: 0; text-overflow: ellipsis; }
+.part-controls .btn { padding: 6px 12px; min-height: 44px; }
+#scoreDisplay .sign-context {
+    grid-template-columns: 1fr 1.65fr 1fr;
+    min-height: 0;
+    align-items: center;
+}
+#scoreDisplay .sign-context .focus-sign .sign-glyphs { font-size: clamp(68px, 20vw, 82px); }
+#scoreDisplay .sign-context .focus-sign .sign-syllable { font-size: 21px; font-weight: 600; }
+#scoreDisplay .sign-context .outside-part { opacity: .65; }
+.sign-guide {
+    flex: none;
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink-2);
+}
+#signName { font: 600 18px/1.35 var(--serif); color: var(--ink); }
+#signMovement { font-size: 15px; }
+#signContinuation { color: var(--red-2); font-weight: 600; }
+.sign-guide label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.sign-guide input { width: 18px; height: 18px; accent-color: var(--red); }
 .status-bar:empty { display: none; }
 
 #scoreDisplay, .graph-viewport { position: relative; overflow: hidden; }
@@ -690,8 +770,6 @@
 /* Keep the entire canvas visible when the screen needs to scroll. */
 .graph-viewport { min-height: 120px; flex: 0 0 auto; }
 
-.sign-results[hidden] { display: none; }
-.sign-result.unknown { background: #eee; color: #666; border-color: #ccc; }
 
 /* Count-in stays visible even when the transport is below the fold. */
 .status-bar.countdown {

@@ -1,13 +1,16 @@
 import { resolve } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
+const basePath = process.env.PLAYWRIGHT_PAGES === '1' ? '/singing/' : '/';
+const baseURL = `http://127.0.0.1:4173${basePath}`;
+
 export default defineConfig({
   testDir: './e2e',
   timeout: 45_000,
   globalSetup: './e2e/setup.ts',
   workers: 1,
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     permissions: ['microphone'],
@@ -34,8 +37,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run preview',
-    url: 'http://127.0.0.1:4173',
+    command: `npm run preview -- --base ${basePath}`,
+    url: baseURL,
     reuseExistingServer: false,
     timeout: 30_000,
   },

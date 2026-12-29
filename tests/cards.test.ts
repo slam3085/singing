@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { checkPitch } from '../src/domain/card-pitch';
 import { exercise, lessons, marks, timeline } from '../src/domain/cards';
 import { layout } from '../src/domain/layout';
+import { utTranspose } from '../src/domain/pitch';
 import { queue, schedule } from '../src/domain/scheduler';
 import type { Chant, Grade, Knowledge, Progress } from '../src/types';
 
@@ -274,6 +275,17 @@ const read = <T>(slug: string): T =>
 const knowledge = read<Knowledge>('knowledge');
 
 describe('card lessons and exercises', () => {
+  it('uses the singing ut for the same degrees in both registers', () => {
+    const notes = ['paraklit', 'dove', 'light'].flatMap((id) => exercise(id, knowledge));
+    expect(notes.map((n) => n.degree)).toEqual([7, 6, 7, 8]);
+    for (const high of [false, true]) {
+      const shift = utTranspose(knowledge.scale, high);
+      expect(timeline(notes, false, shift).map((n) => n.midi)).toEqual(
+        high ? [63, 62, 63, 65] : [51, 50, 51, 53],
+      );
+    }
+  });
+
   for (const [id, sign] of Object.entries(knowledge.signs)) {
     it(`${sign.name} (${id})`, () => {
       const notes = exercise(id, knowledge);

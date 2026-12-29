@@ -1,5 +1,4 @@
-import { allSigns, buildReference, eventOrigin, positionAt } from '../domain/chant';
-import { DTW_HOP_MS } from '../domain/dtw';
+import { allSigns, buildReference, frameSlot, positionAt } from '../domain/chant';
 import { evaluateSigns } from '../domain/evaluation';
 import {
   autoCorrelate,
@@ -8,24 +7,34 @@ import {
   getLevelDbFS,
   midiToFreq,
   PitchTracker,
-  signGlyphs,
   type TrackedPitchFrame,
+  utTranspose,
 } from '../domain/pitch';
 import { SingingCapture } from '../recordings/capture';
-import type { Chant, Knowledge, NoteEvent, RefFrame, ScaleDegree, UserFrame } from '../types';
+import type { Chant, Knowledge, NoteEvent, RefFrame } from '../types';
 import { el, setStatus } from './dom';
 import {
   drawGraph as drawPitchGraph,
+  type GraphFrame,
   graphWindow,
   type PitchBounds,
   pitchRangeLabel,
 } from './graph';
-import { createScoreNotation } from './notation';
+import { prepareNotation } from './notation';
 import { loadPiano, pianoTone } from './piano';
 import { createRecordingArchive } from './recordings';
 import { outputTime } from './reference-audio';
-
+import {
+  type PracticePart,
+  populateParts,
+  rangeLabel,
+  renderPractice,
+  selectedPart,
+} from './singing-practice';
+import { renderReading, renderResults } from './singing-results';
 import { prepareTransition } from './transition';
+
+const MIN_DB = -50;
 
 function createAudioContext(): AudioContext {
   const Ctor =
@@ -42,25 +51,36 @@ export interface SingScreen {
   busy(): boolean;
 }
 
+interface Microphone {
+  stream: MediaStream;
+  track: MediaStreamTrack;
+  source: MediaStreamAudioSourceNode;
+  analyser: AnalyserNode;
+}
+
+function stopTracks(stream: MediaStream): void {
+  for (const track of stream.getTracks()) track.stop();
+}
+
 export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   let savingRecordings = 0;
-  let fullChant: Chant | null = null;
+  let part: PracticePart = { start: 0, end: 0 };
   let chant: Chant | null = null;
-  let scale: ScaleDegree[] | null = null;
+  let chantLoad = 0;
+  let knowledge: Knowledge | null = null;
   let audioContext: AudioContext | null = null;
-  let analyser: AnalyserNode | null = null;
-  let micStream: MediaStream | null = null;
+  let mic: Microphone | null = null;
   let referenceGain: GainNode | null = null;
   let activeOscillators: AudioBufferSourceNode[] = [];
   let transpose = 0;
-  let currentMode = 'learn';
   let isPlaying = false;
   let isRecording = false;
   let recordingTracker: PitchTracker | null = null;
   let capture: SingingCapture | null = null;
   let captureGeneration = 0;
   const recordings = createRecordingArchive();
-  let userFrames: UserFrame[] = [];
+  let userFrames: GraphFrame[] = [];
+  let lastSampleSlot = -1;
   let refFrames: RefFrame[] = [];
   let events: NoteEvent[] = [];
   let duration = 0;
@@ -68,7 +88,6 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   let visibleFirst = 0;
   let graphTime = 0;
   let graphBounds: PitchBounds | undefined;
-  let recordingSignOffset = 0;
   let lifecycle = 0;
   let pending = false;
   let paused = false;
@@ -78,6 +97,8 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   let playbackRaf: number | null = null;
   let pianoBuffer: AudioBuffer | undefined;
 
+  const partSelect = el<HTMLSelectElement>('chantPart');
+  const neighbours = el<HTMLInputElement>('withNeighbours');
   const tempoSlider = el<HTMLInputElement>('tempo');
   const pieceSelect = el<HTMLSelectElement>('piece');
   const refVolume = el<HTMLInputElement>('refVolume');
@@ -97,6 +118,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   const sheetScrim = el('sheetScrim');
   const resultsBox = el('resultsBox');
   const resultsScrim = el('resultsScrim');
+  const chantReading = el<HTMLDetailsElement>('chantReading');
 
   function ensureAudioContext(): AudioContext {
     if (!audioContext || audioContext.state === 'closed') audioContext = createAudioContext();
@@ -107,52 +129,27 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     const box = el('scoreDisplay');
     visibleFirst = 0;
     box.replaceChildren();
+    chantReading.hidden = true;
+    chantReading.replaceChildren();
+    el('partControls').hidden = !chant;
+    el('signGuide').hidden = !chant || part.focus === undefined;
     if (!chant) return;
-    const line = document.createElement('div');
-    line.className = 'score-line';
-    allSigns(chant).forEach((sign, i) => {
-      const cell = document.createElement('div');
-      cell.className = 'sign-cell';
-      cell.id = `sign-${i}`;
-      const glyph = document.createElement('div');
-      glyph.className = 'sign-glyphs';
-      if (sign.notation || sign.vector) {
-        glyph.append(createScoreNotation(sign, cell.id));
-      } else if (sign.glyphs?.some((g) => g.role === 'pitch-mark')) {
-        for (const group of sign.glyphs) {
-          const span = document.createElement('span');
-          if (group.role === 'pitch-mark') span.className = 'pitch-mark';
-          span.textContent = signGlyphs({ glyphs: [group] });
-          glyph.append(span);
-        }
-      } else {
-        glyph.textContent = signGlyphs(sign);
-      }
-      cell.append(glyph);
-      const syllable = document.createElement('div');
-      syllable.className = 'sign-syllable';
-      syllable.textContent = sign.syllable;
-      const name = document.createElement('div');
-      name.className = 'sign-name';
-      name.textContent = sign.name;
-      const notes = document.createElement('div');
-      notes.className = 'sign-notes';
-      notes.id = `notes-${i}`;
-      notes.textContent = sign.notes
-        .map(
-          (note) => scale?.find((step) => step.degree === note.degree)?.name ?? String(note.degree),
-        )
-        .join(' · ');
-      cell.append(syllable, name, notes);
-      cell.title = `Степени: ${sign.notes.map((n) => n.degree).join(' → ')}`;
-      line.append(cell);
-    });
-    box.append(line);
-    updateScoreRows(0);
+    el('wholeChant').hidden = partSelect.value === 'all';
+    const signs = allSigns(chant);
+    renderReading(chantReading, chant, signs.slice(part.start, part.end), part.start);
+    box.append(
+      renderPractice(signs, part, knowledge, (index) => {
+        partSelect.value = `sign-${index + 1}`;
+        partSelect.focus({ preventScroll: true });
+        selectPart();
+      }),
+    );
+    updateScoreRows(-1);
   }
 
   function drawGraph(nowT?: number): void {
     if (nowT !== undefined) graphTime = Math.max(0, nowT);
+    const scale = knowledge?.scale ?? null;
     const window = graphWindow(
       { scale, events, duration, userFrames, transpose, pitchBounds: graphBounds },
       graphTime,
@@ -167,14 +164,15 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     refFrames = [];
     events = [];
     if (!chant) return;
-    const timeline = buildReference(chant, transpose, Number(tempoSlider.value) / 100);
+    const timeline = buildReference(chant, transpose, Number(tempoSlider.value) / 100, part);
     events = timeline.events;
     refFrames = timeline.refFrames;
     duration = timeline.duration;
   }
 
   function updateScoreRows(index: number): void {
-    const first = Math.floor(Math.max(0, index) / 5) * 5;
+    if (part.focus !== undefined) return;
+    const first = Math.floor(Math.max(0, index - part.start) / 5) * 5;
     const line = el('scoreDisplay').querySelector<HTMLElement>('.score-line');
     const animate = first === visibleFirst + 5 && index >= 0 && line;
     const finishRows = animate ? prepareTransition(line, 0, line.offsetHeight / 3) : undefined;
@@ -195,44 +193,46 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       .querySelectorAll<HTMLElement>(
         '#scoreDisplay > .score-line:not([data-transition-snapshot]) .sign-cell',
       )
-      .forEach((c, k) => {
-        c.classList.toggle('current', k === i);
-        c.classList.toggle('done', k < i);
+      .forEach((cell) => {
+        const index = Number(cell.dataset.index);
+        cell.classList.toggle('current', index === i);
+        cell.classList.toggle('done', index >= part.start && index < i);
       });
     currentSignIndex = i;
     updateScoreRows(i);
   }
 
-  function showPosition(t: number): NoteEvent | null {
-    const cur = positionAt(events, t);
+  function showPosition(t: number, cur = positionAt(events, t)): void {
     const idx = cur?.index ?? -1;
     if (idx !== currentSignIndex) highlightSign(idx);
     drawGraph(t);
-    return cur;
   }
 
-  function lockControls(busy: boolean): void {
+  function lockControls(busy: boolean, listening = false): void {
     document
       .querySelectorAll<HTMLInputElement | HTMLButtonElement | HTMLSelectElement>(
-        '#piece,#micMode,#utRegister,#articulation,#tempo,#btnStart,#btnRepeat',
+        '#piece,#micMode,#utRegister,#articulation,#tempo,#btnRepeat,#chantPart,#wholeChant,#withNeighbours,#scoreDisplay button',
       )
       .forEach((b) => {
         b.disabled = busy;
       });
     const btnStop = el<HTMLButtonElement>('btnStop');
     const btnStart = el<HTMLButtonElement>('btnStart');
+    const btnListen = el<HTMLButtonElement>('btnListen');
+    btnListen.disabled = btnStart.disabled = busy || !chant;
+    btnListen.hidden = busy;
     const cardsTab = el<HTMLButtonElement>('cardsTab');
     btnStop.disabled = !busy;
     btnStart.hidden = busy;
     btnStop.hidden = !busy;
     const pauseButton = el<HTMLButtonElement>('btnPause');
-    pauseButton.hidden = !busy;
+    pauseButton.hidden = !busy || listening;
     pauseButton.disabled = !busy || pending;
     pauseButton.textContent = paused ? 'Продолжить' : 'Пауза';
-    cardsTab.disabled = busy;
+    cardsTab.disabled = busy && !listening;
   }
 
-  function playReference(signStart = 0, recording = false, resumeAt?: number): number {
+  function playReference(recording: boolean, origin = 0): number {
     const ctx = ensureAudioContext();
     stopReference();
     if (!referenceGain || referenceGain.context !== ctx) {
@@ -240,10 +240,8 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       referenceGain.gain.value = Number(refVolume.value) / 100;
       referenceGain.connect(ctx.destination);
     }
-    void ctx.resume?.();
-    const origin = resumeAt ?? eventOrigin(events, signStart);
     const t0 = ctx.currentTime + 0.1;
-    const segment = events.filter((e) => e.index >= signStart && e.end > origin);
+    const segment = events.filter((e) => e.end > origin);
     if (!pianoBuffer) throw new Error('Пианино ещё загружается');
     for (const [i, note] of segment.entries()) {
       const next = segment[i + 1];
@@ -263,16 +261,16 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       );
     }
     isPlaying = true;
-    lockControls(true);
+    lockControls(true, !recording);
     if (!recording) {
-      el<HTMLButtonElement>('cardsTab').disabled = false;
       const tick = () => {
         const t = outputTime(ensureAudioContext()) - t0 + origin;
         if (t >= duration) {
           stopReference();
           highlightSign(-1);
-          drawGraph();
+          drawGraph(0);
           setStatus('Эталон завершён.', 'info');
+          onIdle();
           return;
         }
         if (t >= origin) showPosition(t);
@@ -281,6 +279,30 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       playbackRaf = requestAnimationFrame(tick);
     }
     return t0;
+  }
+
+  async function listen(): Promise<void> {
+    if (!chant || pending || isRecording || isPlaying || paused) return;
+    const generation = lifecycle;
+    pending = true;
+    lockControls(true, true);
+    recordings.pause();
+    chantReading.open = false;
+    try {
+      await ensureAudioContext().resume();
+      if (generation !== lifecycle) return;
+      pending = false;
+      userFrames = [];
+      graphBounds = undefined;
+      resetScore();
+      drawGraph(0);
+      playReference(false);
+      setStatus('Слушаем эталон', 'info');
+    } catch (error) {
+      if (generation !== lifecycle) return;
+      stopRecording();
+      setStatus(error instanceof Error ? error.message : String(error), 'bad');
+    }
   }
 
   function stopReference(): void {
@@ -298,11 +320,23 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     activeOscillators = [];
   }
 
-  async function setupMic(): Promise<void> {
+  function onMicEnded(): void {
+    stopRecording();
+    setStatus('Микрофон отключён. Проверьте подключение и начните заново.', 'bad');
+  }
+
+  function releaseMic(): void {
+    if (!mic) return;
+    mic.track.removeEventListener('ended', onMicEnded);
+    mic.source.disconnect();
+    mic.analyser.disconnect();
+    stopTracks(mic.stream);
+    mic = null;
+  }
+
+  async function setupMic(generation: number): Promise<void> {
     const ctx = ensureAudioContext();
-    if (analyser) return;
     if (!navigator.mediaDevices?.getUserMedia) throw new Error('Микрофон недоступен');
-    const generation = lifecycle;
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: {
         echoCancellation: micMode.value !== 'headphones',
@@ -311,16 +345,22 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       },
     });
     if (generation !== lifecycle) {
-      stream.getTracks().forEach((track) => {
-        track.stop();
-      });
-      throw new Error('Доступ к микрофону отменён');
+      stopTracks(stream);
+      return;
     }
-    micStream = stream;
-    const source = ctx.createMediaStreamSource(stream);
-    analyser = ctx.createAnalyser();
-    analyser.fftSize = ctx.sampleRate > 64000 ? 4096 : 2048;
-    source.connect(analyser);
+    try {
+      const track = stream.getAudioTracks()[0];
+      if (track?.readyState !== 'live') throw new Error('Микрофон недоступен');
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = ctx.sampleRate > 64000 ? 4096 : 2048;
+      source.connect(analyser);
+      mic = { stream, track, source, analyser };
+      track.addEventListener('ended', onMicEnded);
+    } catch (error) {
+      stopTracks(stream);
+      throw error;
+    }
   }
 
   function appendPitchFrame(frame: TrackedPitchFrame | null): void {
@@ -328,13 +368,31 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     capture?.filtered(frame);
     userFrames.push({
       t: frame.t,
+      slot: lastSampleSlot,
+      segmentStart: recordingOrigin,
       midi: frame.freq === null ? null : freqToMidi(frame.freq),
       isPause: frame.freq === null,
+      uncertain: frame.freq === null && frame.db > MIN_DB,
     });
+  }
+
+  function neutralIndicator(text: string): void {
+    const indicator = el('liveIndicator');
+    indicator.textContent = text;
+    indicator.className = 'live-indicator none';
+  }
+
+  function recordingPosition(): number {
+    if (!isRecording || !audioContext) return graphTime;
+    return Math.min(
+      duration,
+      Math.max(recordingOrigin, recordingOrigin + outputTime(audioContext) - recordingStart),
+    );
   }
 
   function stopRecording(): void {
     el('statusBar').classList.remove('countdown');
+    neutralIndicator('Нет сигнала');
     lifecycle++;
     pending = false;
     paused = false;
@@ -347,7 +405,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       savingRecordings++;
       el('recordingStatus').textContent = 'Сохраняю запись…';
       void completedCapture
-        .finish()
+        .finish(recordingPosition())
         .then(async (take) => {
           await recordings.add(take);
           if (generation === captureGeneration) {
@@ -365,6 +423,8 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
           onIdle();
         });
     }
+    // finish() уже вызвал MediaRecorder.stop(). Последние данные придут асинхронно.
+    releaseMic();
     stopReference();
     lockControls(false);
     isRecording = false;
@@ -373,36 +433,24 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     queueMicrotask(onIdle);
   }
 
-  function evaluate(signOffset: number): void {
+  function evaluate(): void {
     if (!chant) return;
-    const signs = allSigns(chant);
-    const { results, scored, goodCount, pct } = evaluateSigns(
-      signs,
+    const evaluation = evaluateSigns(
+      allSigns(chant),
       events,
       refFrames,
       userFrames,
-      signOffset,
+      part.start,
+      part.end,
     );
-
-    el('scorePercent').textContent = scored ? `${pct}%` : '—';
-    const signResults = el('signResults');
-    signResults.replaceChildren();
-    for (const [i, sign] of signs.entries()) {
-      const result = results.find((r) => r.globalIdx === i);
-      const row = document.createElement('div');
-      row.className = `sign-result ${result?.cls ?? 'unknown'}`;
-      const glyph = document.createElement('div');
-      glyph.className = 'sign-glyphs';
-      if (sign.notation || sign.vector) glyph.append(createScoreNotation(sign, `result-${i}`));
-      else glyph.textContent = signGlyphs(sign);
-      const label = document.createElement('div');
-      label.textContent = sign.syllable;
-      row.title = `${sign.name}: ${result?.status ?? 'Без оценки'}`;
-      row.append(glyph, label);
-      signResults.append(row);
-    }
+    const { alignment, results } = evaluation;
+    const counts = renderResults(chant, evaluation);
+    closeSettingsSheet();
+    el('app').inert = true;
     resultsBox.hidden = false;
     resultsScrim.hidden = false;
+    resultsBox.scrollTop = 0;
+    el('resultsClose').focus({ preventScroll: true });
 
     results.forEach((r) => {
       const cell = document.getElementById(`sign-${r.globalIdx}`);
@@ -412,74 +460,86 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       }
     });
 
-    setStatus(
-      scored
-        ? `Совпало ${goodCount} из ${scored} оценённых знамён. Без оценки — ${results.length - scored}.`
-        : 'Недостаточно данных для оценки. Проверьте микрофон.',
-      (pct ?? 0) >= 80 ? 'good' : (pct ?? 0) >= 50 ? 'info' : 'bad',
-    );
+    if (alignment === 'no-path') {
+      setStatus('Не удалось сопоставить запись с эталоном. Повторите упражнение.', 'info');
+      return;
+    }
+    setStatus(counts, 'info');
   }
 
-  function collectFrames(startTime: number, origin: number, continuing = false): void {
-    if (!continuing) userFrames = [];
+  function collectFrames(
+    input: Microphone,
+    startTime: number,
+    origin: number,
+    continuing: boolean,
+  ): void {
+    const take = capture;
+    if (!take) throw new Error('Не удалось начать запись');
+    if (!continuing) {
+      userFrames = [];
+      lastSampleSlot = -1;
+    }
     recordingTracker = new PitchTracker();
     graphBounds = undefined;
     const ctx = ensureAudioContext();
-    const input = analyser;
-    if (!input) return;
-    const buf = new Float32Array(input.fftSize);
-    const offset = recordingSignOffset;
+    const buf = new Float32Array(input.analyser.fftSize);
+    const signs = chant ? allSigns(chant) : [];
     recordingOrigin = origin;
     recordingStart = startTime;
-    let nextSample = origin;
-    let lastInput: { db: number; minDb: number } | null = null;
+    neutralIndicator('Слушаю…');
     const tick = () => {
-      if (!isRecording) return;
-      const t = origin + outputTime(ctx) - startTime;
-      if (t < origin) {
+      if (!isRecording || mic !== input) return;
+      if (input.track.readyState !== 'live') return onMicEnded();
+      const readT = origin + outputTime(ctx) - startTime;
+      if (readT < origin) {
         rafId = requestAnimationFrame(tick);
         return;
       }
-      if (t >= nextSample) {
-        nextSample +=
-          ((1 + Math.floor(((t - nextSample) * 1000) / DTW_HOP_MS)) * DTW_HOP_MS) / 1000;
-        input.getFloatTimeDomainData(buf);
+      const t = readT - take.halfWindow;
+      const measured = t >= origin ? positionAt(events, t) : null;
+      const slot = measured ? frameSlot(t, measured) : -1;
+      if (slot > lastSampleSlot) {
+        input.analyser.getFloatTimeDomainData(buf);
         const sampledAt = performance.now();
         const db = getLevelDbFS(buf);
         const res = autoCorrelate(buf, ctx.sampleRate);
-        lastInput = {
-          db,
-          minDb: -50,
-        };
-        capture?.raw(t, res, db, lastInput.minDb, sampledAt);
-        appendPitchFrame(recordingTracker?.update(res, db, t, -50) ?? null);
+        take.raw(t, res, db, MIN_DB, sampledAt);
+        // The tracker emits the previous slot. Its last slot is flushed on pause/stop.
+        appendPitchFrame(recordingTracker?.update(res, db, t, MIN_DB) ?? null);
+        lastSampleSlot = slot;
       }
-      const cur = showPosition(t);
-      let lastVoiced: UserFrame | undefined;
-      for (let i = userFrames.length - 1; i >= 0; i--) {
-        const frame = userFrames[i]!;
-        if (!frame.isPause) {
-          lastVoiced = frame;
-          break;
-        }
-      }
-      const ind = document.getElementById('liveIndicator');
-      if (ind && lastVoiced?.midi != null && lastVoiced.t > t - 0.2 && cur) {
-        const errCents = 100 * (lastVoiced.midi - cur.midi);
+      const cur = positionAt(events, readT);
+      showPosition(readT, cur);
+      const frame = userFrames.at(-1);
+      const target = frame && positionAt(events, frame.t);
+      if (
+        !frame ||
+        frame.segmentStart !== origin ||
+        readT - frame.t >= 0.2 ||
+        !target ||
+        target !== cur
+      ) {
+        neutralIndicator('Слушаю…');
+        setStatus('Поём!', 'info');
+      } else if (frame.midi !== null) {
+        const ind = el('liveIndicator');
+        const errCents = 100 * (frame.midi - target.midi);
         const d = describePitch(errCents);
         ind.textContent = d.word;
         ind.className = `live-indicator ${d.cls}`;
-        if (d.cls === 'good') {
+        if (signs[target.index]?.reading?.status === 'context_review') {
+          ind.className = 'live-indicator none';
+          setStatus('Спорное чтение · сравнение с учебным вариантом без оценки', 'info');
+        } else if (d.cls === 'good') {
           setStatus('✓ Ровно', 'good');
         } else if (errCents > 0) {
           setStatus('↑ Выше', 'bad');
         } else {
           setStatus('↓ Ниже', 'bad');
         }
-      } else if (ind && cur) {
-        const quiet = lastInput !== null && lastInput.db <= lastInput.minDb;
-        ind.textContent = quiet ? 'Слишком тихо' : 'Неясная высота';
-        ind.className = 'live-indicator none';
+      } else {
+        const quiet = !frame.uncertain;
+        neutralIndicator(quiet ? 'Слишком тихо' : 'Неясная высота');
         setStatus(
           quiet
             ? 'Микрофон даёт слишком тихий сигнал. Если продолжаете петь, попробуйте наушники.'
@@ -489,7 +549,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
       }
       if (t >= duration) {
         stopRecording();
-        evaluate(offset);
+        evaluate();
       } else {
         rafId = requestAnimationFrame(tick);
       }
@@ -499,30 +559,69 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   }
 
   async function loadChant(): Promise<void> {
-    pianoBuffer = await loadPiano(ensureAudioContext());
-    if (!scale) {
-      const kr = await fetch('./znamenny/knowledge.json');
-      if (kr.ok) scale = ((await kr.json()) as Knowledge).scale;
-    }
-    applyUtRegister();
+    const request = ++chantLoad;
     const slug = pieceSelect.value;
-    const res = await fetch(`./znamenny/${slug}.json`);
-    if (!res.ok) throw new Error('Не удалось открыть песнопение');
-    const data = (await res.json()) as Chant;
-    if (pieceSelect.value !== slug) return;
-    fullChant = data;
-    selectPart();
+    stopReference();
+    partSelect.replaceChildren();
+    neighbours.checked = false;
+    chant = null;
+    userFrames = [];
+    graphTime = 0;
+    buildRefFrames();
+    duration = 0;
+    el('scoreError').hidden = true;
+    el('scoreDisplay').hidden = false;
+    setStatus('', '');
+    renderScore();
+    drawGraph();
+    closeResults();
+    el('targetRange').textContent = '';
+    el('graphRange').textContent = '';
+    el('chantTitle').textContent = '';
+    el('singTitle').textContent = 'Загрузка песнопения…';
+    lockControls(false);
+    try {
+      pianoBuffer = await loadPiano(ensureAudioContext());
+      if (!knowledge) {
+        const kr = await fetch('./znamenny/knowledge.json');
+        if (kr.ok) knowledge = (await kr.json()) as Knowledge;
+      }
+      if (request !== chantLoad) return;
+      applyUtRegister();
+      const res = await fetch(`./znamenny/${slug}.json`);
+      if (!res.ok) throw new Error('Не удалось открыть песнопение');
+      const data = (await res.json()) as Chant;
+      if (request !== chantLoad) return;
+      if (data.id !== slug) throw new Error('Загружены данные другого песнопения');
+      try {
+        await prepareNotation(allSigns(data));
+      } catch (error) {
+        if (request !== chantLoad) return;
+        el('singTitle').textContent = data.title;
+        el('scoreDisplay').hidden = true;
+        el('scoreErrorText').textContent =
+          error instanceof Error ? error.message : 'Не удалось показать крюки.';
+        el('scoreError').hidden = false;
+        return;
+      }
+      if (request !== chantLoad) return;
+      chant = data;
+      populateParts(partSelect, chant);
+      selectPart();
+    } catch (error) {
+      if (request !== chantLoad) return;
+      el('singTitle').textContent = 'Песнопение не загружено';
+      throw error;
+    }
   }
 
   function selectPart(): void {
-    if (!fullChant) return;
-    chant = fullChant;
+    if (!chant) return;
+    part = selectedPart(chant, partSelect.value, neighbours.checked);
     userFrames = [];
-    recordingSignOffset = 0;
     currentSignIndex = -1;
     graphTime = 0;
-    resultsBox.hidden = true;
-    resultsScrim.hidden = true;
+    closeResults();
     renderScore();
     el('scoreDisplay').scrollLeft = 0;
     buildRefFrames();
@@ -530,16 +629,11 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     el('targetRange').textContent = events.length
       ? `Эталон ${Math.min(...hz)}–${Math.max(...hz)} Гц`
       : 'Нет звуков';
-    el('chantTitle').textContent =
-      `${chant.title} · ${chant.tradition ?? ''} · ${Math.round(duration)} с`;
+    const seconds = duration.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+    el('chantTitle').textContent = [chant.tradition, `${seconds} с`].filter(Boolean).join(' · ');
     el('singTitle').textContent = chant.title;
     drawGraph();
-    setMode(currentMode);
-  }
-
-  function setMode(mode: string): void {
-    currentMode = mode;
-    el<HTMLButtonElement>('btnStart').disabled = false;
+    lockControls(false);
     setStatus('', '');
   }
 
@@ -553,55 +647,63 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     return generation === lifecycle;
   }
 
-  async function begin(offset: number): Promise<void> {
-    if (pending || isRecording || isPlaying) return;
+  function resetScore(): void {
+    document.querySelectorAll<HTMLElement>('.sign-cell').forEach((c) => {
+      c.classList.remove('done', 'good', 'bad', 'unknown');
+    });
+    highlightSign(-1);
+  }
+
+  function startCapture(input: Microphone): void {
+    closeResults();
+    resetScore();
+    recordings.pause();
+    captureGeneration++;
+    capture = new SingingCapture(input.stream, {
+      title: [chant?.title ?? pieceSelect.value, partSelect.value === 'all' ? '' : rangeLabel(part)]
+        .filter(Boolean)
+        .join(' · '),
+      piece: pieceSelect.value,
+      sampleRate: ensureAudioContext().sampleRate,
+      fftSize: input.analyser.fftSize,
+      tempo: Number(tempoSlider.value),
+      transpose,
+      reference: events,
+      referenceVolume: Number(refVolume.value),
+      trackSettings: input.track.getSettings(),
+      microphoneMode: micMode.value,
+    });
+  }
+
+  async function begin(continuing = false): Promise<void> {
+    if (!chant || pending || isRecording || isPlaying || paused !== continuing) return;
+    chantReading.open = false;
     const generation = lifecycle;
     pending = true;
     lockControls(true);
     try {
-      await setupMic();
+      if (!continuing) {
+        await setupMic(generation);
+        if (generation !== lifecycle) return;
+      }
       await ensureAudioContext().resume();
       if (!(await countIn(generation))) return;
-    } catch (e) {
-      if (generation !== lifecycle) return;
+      if (mic?.track.readyState !== 'live') return onMicEnded();
       pending = false;
-      lockControls(false);
-      alert(e instanceof Error ? e.message : String(e));
-      onIdle();
-      return;
-    }
-    pending = false;
-    resultsBox.hidden = true;
-    resultsScrim.hidden = true;
-    document.querySelectorAll<HTMLElement>('.sign-cell').forEach((c) => {
-      c.classList.remove('done', 'good', 'bad');
-    });
-    recordingSignOffset = offset;
-    highlightSign(-1);
-    recordings.pause();
-    captureGeneration++;
-    capture = new SingingCapture(micStream!, {
-      title: chant?.title ?? pieceSelect.value,
-      piece: pieceSelect.value,
-      sampleRate: ensureAudioContext().sampleRate,
-      fftSize: analyser!.fftSize,
-      tempo: Number(tempoSlider.value),
-      transpose,
-      reference: events,
-      trackSettings: micStream!.getAudioTracks()[0]?.getSettings() ?? {},
-      microphoneMode: micMode.value,
-    });
-    el('recordingStatus').textContent = capture.audioError
-      ? `${capture.audioError}. Сохраню диагностику без аудио.`
-      : '● Идёт запись микрофона — даже если линия пропадает.';
-    try {
-      const start = playReference(offset, true);
-      lockControls(true);
+      paused = false;
+      if (continuing) capture?.resume();
+      else startCapture(mic);
+      const origin = continuing ? graphTime : 0;
+      const start = playReference(true, origin);
+      el('recordingStatus').textContent = capture?.audioError
+        ? `${capture.audioError}. Сохраню диагностику без аудио.`
+        : '● Идёт запись микрофона — даже если линия пропадает.';
       setStatus('Поём!', 'info');
-      collectFrames(start, eventOrigin(events, offset));
+      el('pitchCanvas').scrollIntoView({ block: 'nearest' });
+      collectFrames(mic, start, origin, continuing);
     } catch (error) {
+      if (generation !== lifecycle) return;
       stopRecording();
-      lockControls(false);
       setStatus(error instanceof Error ? error.message : String(error), 'bad');
     }
   }
@@ -617,29 +719,28 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   }
 
   function closeResults(): void {
+    if (resultsBox.hidden) return;
     resultsBox.hidden = true;
     resultsScrim.hidden = true;
+    el('app').inert = false;
+    el('btnStart').focus({ preventScroll: true });
   }
 
   function leave(): void {
     recordings.pause();
-    lifecycle++;
-    pending = false;
-    lockControls(false);
+    const listening = isPlaying && !isRecording;
     stopRecording();
+    if (listening) {
+      highlightSign(-1);
+      graphTime = 0;
+      setStatus('', '');
+    }
     closeResults();
     closeSettingsSheet();
-    if (micStream) {
-      micStream.getTracks().forEach((t) => {
-        t.stop();
-      });
-      micStream = null;
-      analyser = null;
-    }
   }
 
   function enter(): void {
-    if (fullChant) el('singTitle').textContent = fullChant.title;
+    if (chant) el('singTitle').textContent = chant.title;
     if (chant) drawGraph();
   }
 
@@ -651,9 +752,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   // ===== События =====
   function applyUtRegister(): void {
     const high = utRegister.value === 'high';
-    // Grigoriev, p. 10: the ut of the dark concord is B-flat2 / B-flat3.
-    const sourceUt = scale?.find((step) => step.degree === 4)?.midiExample ?? 60;
-    transpose = (high ? 58 : 46) - sourceUt;
+    transpose = utTranspose(knowledge?.scale, high);
     el('utRegisterHelp').textContent = high
       ? 'Ут мрачного согласия: си-бемоль малой октавы (233,1 Гц).'
       : 'Ут мрачного согласия: си-бемоль большой октавы (116,5 Гц).';
@@ -677,17 +776,14 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   refVolume.addEventListener('input', (e) => {
     const value = (e.target as HTMLInputElement).value;
     el('refVolumeValue').textContent = `${value}%`;
+    capture?.changeVolume(Number(value), recordingPosition());
     if (referenceGain && audioContext) {
       referenceGain.gain.setTargetAtTime(Number(value) / 100, audioContext.currentTime, 0.01);
     }
   });
 
   micMode.addEventListener('change', () => {
-    micStream?.getTracks().forEach((track) => {
-      track.stop();
-    });
-    micStream = null;
-    analyser = null;
+    if (pending || mic) stopRecording();
     try {
       localStorage.setItem('znamenny.micMode', micMode.value);
     } catch {
@@ -696,41 +792,33 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     setStatus('Режим микрофона изменён.', 'info');
   });
 
-  const start = () => void begin(0);
-  el('btnStart').addEventListener('click', start);
+  partSelect.addEventListener('change', () => {
+    neighbours.checked = false;
+    selectPart();
+  });
+  neighbours.addEventListener('change', selectPart);
+  el('wholeChant').addEventListener('click', () => {
+    partSelect.value = 'all';
+    neighbours.checked = false;
+    selectPart();
+    partSelect.focus({ preventScroll: true });
+  });
+  el('btnListen').addEventListener('click', () => void listen());
+  el('btnStart').addEventListener('click', () => void begin());
   el('btnRepeat').addEventListener('click', closeResults);
-  el('btnPause').addEventListener('click', async () => {
+  el('btnPause').addEventListener('click', () => {
     if (pending) return;
-    if (paused) {
-      const generation = lifecycle;
-      pending = true;
-      lockControls(true);
-      if (!(await countIn(generation))) return;
-      pending = false;
-      paused = false;
-      capture?.resume();
-      const start = playReference(recordingSignOffset, true, graphTime);
-      collectFrames(start, graphTime, true);
-      lockControls(true);
-      el('recordingStatus').textContent = '● Идёт запись микрофона — даже если линия пропадает.';
-      setStatus('Поём!', 'info');
-      return;
-    }
+    if (paused) return void begin(true);
     if (!isRecording) return;
-    const position = Math.min(
-      duration,
-      Math.max(
-        recordingOrigin,
-        recordingOrigin + outputTime(ensureAudioContext()) - recordingStart,
-      ),
-    );
+    const position = recordingPosition();
     appendPitchFrame(recordingTracker?.flush() ?? null);
     recordingTracker = null;
     isRecording = false;
     if (rafId != null) cancelAnimationFrame(rafId);
     rafId = null;
     stopReference();
-    capture?.pause();
+    capture?.pause(position);
+    neutralIndicator('Пауза');
     paused = true;
     showPosition(position);
     lockControls(true);
@@ -743,15 +831,19 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
     drawGraph();
     setStatus('Остановлено.', 'info');
   });
+  function reloadChant(): void {
+    void loadChant().catch((e: unknown) =>
+      setStatus(e instanceof Error ? e.message : String(e), 'bad'),
+    );
+  }
+  el('retryScore').addEventListener('click', reloadChant);
   pieceSelect.addEventListener('change', () => {
     try {
       localStorage.setItem('znamenny.piece', pieceSelect.value);
     } catch {
       /* Selection remains available without persistent storage. */
     }
-    void loadChant().catch((e: unknown) =>
-      setStatus(e instanceof Error ? e.message : String(e), 'bad'),
-    );
+    reloadChant();
   });
 
   el('gearBtn').addEventListener('click', openSettingsSheet);
@@ -770,7 +862,7 @@ export function createSingScreen(onIdle: () => void = () => {}): SingScreen {
   });
 
   return {
-    busy: () => pending || paused || isRecording || savingRecordings > 0,
+    busy: () => pending || paused || isPlaying || isRecording || savingRecordings > 0,
     loadChant,
     leave,
     enter,

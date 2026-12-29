@@ -1,10 +1,16 @@
+import { DTW_HOP_MS } from '../domain/dtw';
 import type { NoteEvent, ScaleDegree, UserFrame } from '../types';
+
+export interface GraphFrame extends UserFrame {
+  slot?: number;
+  segmentStart?: number;
+}
 
 export interface GraphState {
   scale: ScaleDegree[] | null;
   events: NoteEvent[];
   duration: number;
-  userFrames: UserFrame[];
+  userFrames: GraphFrame[];
   transpose: number;
   pitchBounds?: PitchBounds;
 }
@@ -156,23 +162,27 @@ export function drawGraph(canvas: HTMLCanvasElement, state: GraphState, nowT?: n
   ctx.lineWidth = Math.max(2.5, H * 0.036);
   ctx.lineJoin = 'round';
   ctx.beginPath();
-  let started = false;
+  let previousSlot: number | undefined;
+  let previousSegment: number | undefined;
   for (const u of state.userFrames) {
-    if (u.midi === null) {
-      started = false;
+    if (u.midi === null || !Number.isFinite(u.midi)) {
+      previousSlot = undefined;
       continue;
     }
-    if (!Number.isFinite(u.midi)) {
-      started = false;
-      continue;
-    }
+    // Live slots are absolute and respect note boundaries even as the viewport scrolls.
+    const slot = u.slot ?? Math.round((u.t * 1000) / DTW_HOP_MS);
     const px = x(u.t);
     const py = y(u.midi);
-    if (!started) {
+    if (
+      previousSlot === undefined ||
+      slot !== previousSlot + 1 ||
+      previousSegment !== u.segmentStart
+    ) {
       ctx.moveTo(px, py);
-      started = true;
     }
     ctx.lineTo(px, py);
+    previousSlot = slot;
+    previousSegment = u.segmentStart;
   }
   ctx.stroke();
 
