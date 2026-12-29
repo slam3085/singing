@@ -132,6 +132,20 @@ describe('chant data invariants', () => {
     expect(timeline.refFrames.length).toBeGreaterThan(0);
   });
 
+  it('lesson 7 retains six exercises and carries ти through the last page', () => {
+    const chant = read<Chant>('lesson7-exercise');
+    const signs = allSigns(chant);
+    expect(chant.phrases.map((p) => p.signs.length)).toEqual([6, 26, 20, 13, 10, 31]);
+    expect(syllableAt(signs, 105)).toEqual({ syllable: 'ти', from: 82, continues: false });
+    const { duration, events } = buildReference(chant, 0);
+    expect(events).toHaveLength(140);
+    expect(duration).toBeCloseTo(97.2);
+    expect(signs.filter((s) => s.reading?.status === 'context_review').map((s) => s.id)).toEqual([
+      's1',
+      's78',
+    ]);
+  });
+
   it('lesson 6 keeps the reviewed rhythm, syllables and one SVG for each sign', () => {
     const chant = read<Chant>('lesson6-exercise');
     const signs = allSigns(chant);

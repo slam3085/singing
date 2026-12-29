@@ -120,6 +120,21 @@ const reds = {
   '-': 'без высотной пометы', lomka: 'борзо', r: 'равно',
 };
 
+// Earlier data kept secondary red signs in the render plan, before visual.extra.
+function lesson6Extras(visual, number) {
+  if ([46, 74].includes(number)) return ['lomka'];
+  if ([9, 47].includes(number)) return ['podvertka'];
+  return ['st2.2!', 'arch', 'cr2.2', 'cr2.2+'].includes(visual.black) ? ['tikhaya'] : [];
+}
+
+export function redLabel(visual, piece, number) {
+  const labels = { ...reds, tikhaya: 'черта', lomka: 'скорописная помета' };
+  labels.podvertka = 'подвёртка';
+  const extra = piece === 'lesson6-exercise' ? lesson6Extras(visual, number)
+    : visual.extra ?? (visual.lomka ? ['lomka'] : []);
+  return [visual.red, ...extra].map(key => labels[key] ?? key).join(' + ');
+}
+
 export function describe(row, piece) {
   const { sign, number } = row;
   const { visual } = sign;
@@ -132,8 +147,9 @@ export function describe(row, piece) {
       indices && `слоты · ${slots(indices)}`, sign.glyphs.at(-1).codepoints[0]].filter(Boolean).join(' · ');
   }
   const lesson = piece === 'lesson6-exercise';
+  if (piece === 'lesson7-exercise') return redLabel(visual);
   const hook = visual.black.match(/^k([023])\.(\d+)/);
-  const quiet = lesson && ['st2.2!', 'arch', 'cr2.2', 'cr2.2+'].includes(visual.black) && ![46, 74].includes(number);
+  const quiet = lesson && lesson6Extras(visual, number).includes('tikhaya');
   return [visual.black, shapes[visual.black], strokes[visual.stroke],
     hook && ({ 2: 'нижний флажок', 3: 'верхний флажок' })[hook[1]],
     hook && `слоты · ${slots([...hook[2]])}`,
@@ -144,7 +160,7 @@ export function describe(row, piece) {
 
 // The sheet runs on a separate blank page. No local reference bytes go to the preview.
 export async function saveSheet(page, model, path) {
-  await page.evaluate(async ({ title, subtitle, sources, size, items, piece }) => {
+  await page.evaluate(async ({ title, subtitle, sources, size, items, piece, draft }) => {
     const [width, height] = size;
     const images = {};
     for (const [page, source] of Object.entries(sources)) {
@@ -178,6 +194,13 @@ export async function saveSheet(page, model, path) {
       p{font-size:15px}strong{color:#8f3528}footer{margin-top:3px;color:#695a49;font-size:14px}
     `);
     const header = add(document.body, 'header');
+    const compact = piece === 'lesson7-exercise' || draft;
+    if (compact) add(document.head, 'style', `
+      main{grid-template-columns:repeat(auto-fit,minmax(372px,1fr));gap:10px}
+      article{padding:9px 12px}section{gap:8px;margin:6px 0 0}
+      h2{font-size:17px}small,figure{font-size:13px}
+      div{height:121px}img,canvas{max-height:121px}
+    `);
     add(header, 'h1', title);
     add(header, 'p', subtitle);
     const sheet = add(document.body, 'main');
@@ -206,10 +229,11 @@ export async function saveSheet(page, model, path) {
       } else {
         add(left, 'strong', 'Фото нет · без сравнения');
       }
-      const right = add(add(pair, 'figure', 'Приложение · после перезагрузки'), 'div');
+      const right = add(add(pair, 'figure', compact ? 'Тренажёр' : 'Приложение · после перезагрузки'), 'div');
       const app = add(right, 'img');
       app.src = png;
       if (item.checkEdge) add(card, 'strong', 'Проверить обрезку у края SVG');
+      if (compact && !status) continue;
       add(card, 'p', name);
       add(card, 'footer', elements);
       add(card, status === 'context_review' ? 'strong' : 'footer',

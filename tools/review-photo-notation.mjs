@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-export const pieces = ['lestvitsa', 'photo-exercise', 'lesson6-exercise'];
+export const pieces = ['lestvitsa', 'photo-exercise', 'lesson6-exercise', 'lesson7-exercise'];
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 export const readJson = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
 
@@ -15,6 +15,7 @@ const mappingHashes = {
   lestvitsa: '76d19f97b583b133acd48fbb4d2e5dbe9324f7955f9edeed61d672f1bde5ac8a',
   'photo-exercise': 'c01a39463cd5085be1af631d1418502db35eacddd8cc7a25a0ca05cfd16b83b8',
   'lesson6-exercise': '080701fb51b543d968bde045baa769fc2e1663ec297aa2324b906a91333e0a90',
+  'lesson7-exercise': '04d47587c08d6f93b6f47fd52df8ee5670e3360b15f3aa34ed8a18c089108aca',
 };
 // The local review copies are rotated, scaled PNGs despite their .jpg extensions.
 // Never identify them as the original JPEGs from sources.json.
@@ -23,7 +24,7 @@ const calibratedHashes = {
   26: '4147739352f159b5fa3a16915def9f406a268eb9a1862b021dd01ff731c86f1e',
 };
 
-export function validateMapping(piece, chant, ladder) {
+export function validateMapping(piece, chant, ladder, { draft = false } = {}) {
   assert.equal(chant.id, piece, `Ожидался трек ${piece}, получен ${chant.id}`);
   const signs = chant.phrases.flatMap(p => p.signs);
   const isLadder = piece === 'lestvitsa';
@@ -31,8 +32,13 @@ export function validateMapping(piece, chant, ladder) {
     : piece === 'photo-exercise' ? [960, 1280] : chant.source.bboxSize;
   const pages = isLadder ? [6] : chant.source.pages;
   const [width, height] = size;
-  assert.equal(signs.length, isLadder ? 24 : piece === 'photo-exercise' ? 110 : 80, 'Число знамён');
+  const counts = { lestvitsa: 24, 'photo-exercise': 110, 'lesson6-exercise': 80, 'lesson7-exercise': 106 };
+  if (draft) {
+    assert(!isLadder && signs.length && size.length === 2 && size.every(n => Number.isInteger(n) && n > 0),
+      'Для черновика нужны знамёна и размер фото');
+  } else assert.equal(signs.length, counts[piece], 'Число знамён');
   if (piece === 'lesson6-exercise') assert.deepEqual(size, [2752, 3669], 'Сетка урока 6');
+  if (piece === 'lesson7-exercise') assert.deepEqual(size, [4284, 5712], 'Сетка урока 7');
   const rows = signs.map((sign, index) => {
     const number = index + 1;
     const id = isLadder ? `${index < 12 ? 'up' : 'down'}-s${index % 12 + 1}` : `s${number}`;
@@ -45,7 +51,7 @@ export function validateMapping(piece, chant, ladder) {
     } else {
       const fragment = sign.vector.src.split('#')[1];
       assert(fragment && sign.vector.src === `./znamenny/${piece}.svg#${fragment}`, `${id} · путь SVG`);
-      if (piece === 'lesson6-exercise')
+      if (piece.startsWith('lesson'))
         assert.equal(fragment, `s${String(number).padStart(3, '0')}`, `${id} · ID символа`);
     }
     const { page, bbox } = source;
@@ -59,7 +65,7 @@ export function validateMapping(piece, chant, ladder) {
     ? [width, height, ladder.crops, signs.map(s => [s.id, s.glyphs, s.notation])]
     : [pages, chant.source.sha256, signs.map(s => [s.id, s.source, s.vector, s.visual])];
   const mappingSha256 = sha256(JSON.stringify(mapping));
-  assert.equal(mappingSha256, mappingHashes[piece], `${piece} · изменены источники, координаты или привязка графики`);
+  if (!draft) assert.equal(mappingSha256, mappingHashes[piece], `${piece} · изменены источники, координаты или привязка графики`);
   return { rows, size, mappingSha256 };
 }
 
@@ -104,7 +110,7 @@ async function ladderPhoto() {
 export async function loadSources(piece, selected, reference, hashes) {
   const isLadder = piece === 'lestvitsa';
   if (!isLadder && reference !== undefined)
-    assert((await stat(reference)).isDirectory(), '--reference для двух страниц должен быть каталогом');
+    assert((await stat(reference)).isDirectory(), '--reference для нескольких страниц должен быть каталогом');
   const directory = reference ?? resolve(root, piece === 'photo-exercise'
     ? 'data/photo-exercise' : `.local/notation-sources/${piece}`);
   const sources = {};
@@ -145,6 +151,10 @@ export async function checkContours(piece, bytes) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" ${body}</svg>`;
       assert.equal(sha256(svg), acceptedVisualSnapshot.svgSha256[i + 1], `№${i + 1} · изменён утверждённый контур`);
     }
+  } else if (piece === 'lesson7-exercise') {
+    const review = await readJson('data/lesson7-review/visual-review.json');
+    assert.equal(review.status, 'accepted_visual_by_user');
+    assert.equal(hash, review.svgSha256, 'Изменён утверждённый спрайт урока 7');
   } else if (piece === 'photo-exercise') {
     const review = await readJson('data/photo-exercise/visual-review-v3.json');
     assert.equal(review.status, 'accepted_visual_by_user');

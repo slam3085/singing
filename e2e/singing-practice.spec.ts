@@ -92,12 +92,12 @@ test.describe('listen without a microphone', () => {
     await expect(page.locator('#btnListen')).toBeEnabled();
   });
 
-  test('all three tracks schedule JSON pitches, onsets and lengths after changes', async ({
+  test('all tracks schedule JSON pitches, onsets and lengths after changes', async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, 'One check of the piano scheduler.');
-    for (const slug of ['lestvitsa', 'photo-exercise', 'lesson6-exercise']) {
+    for (const slug of ['lestvitsa', 'photo-exercise', 'lesson6-exercise', 'lesson7-exercise']) {
       const chant = readChant(slug);
       await chooseTrack(page, chant);
       const signs = chant.phrases.flatMap((phrase) => phrase.signs);
@@ -224,6 +224,22 @@ test.describe('listen without a microphone', () => {
     await expect(page.locator('#signGuide')).toBeHidden();
     await expect(page.locator('.recording-entry')).toHaveCount(0);
   });
+});
+
+test('lesson 7 keeps sign 80 when singing part of the final phrase', async ({ page }) => {
+  await watchMicrophone(page);
+  await page.goto('/');
+  await chooseTrack(page, readChant('lesson7-exercise'));
+  const part = page.locator('#chantPart');
+  await part.selectOption('phrase-6');
+  await expect(page.locator('#scoreDisplay .sign-cell')).toHaveCount(31);
+  await page.locator('#sign-79').click();
+  await expect(part).toHaveValue('sign-80');
+  await page.locator('#btnStart').click();
+  await expect(page.locator('#resultsBox')).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('.sign-result')).toHaveCount(1);
+  await expect(page.locator('.sign-result')).toContainText('№80 · ва');
+  expect(await trackStates(page)).toEqual(['ended']);
 });
 
 test('singing after listening scores only the selected sign, with its original number', async ({

@@ -1,0 +1,26 @@
+{
+  "status": "accepted_visual_by_user",
+  "text": "accepted_by_user",
+  "count": 106,
+  "firstReview": {
+    "accepted": [
+      [
+        1,
+        79
+      ],
+      [
+        81,
+        106
+      ]
+    ],
+    "svgSha256": "e5aec325d5b09aeb7efc757716bf1ecc7f53156f52f325f8124489e5ba1579ea"
+  },
+  "correction": {
+    "number": 80,
+    "accepted": true,
+    "change": "Убран штрих у левого верхнего квадратика. Сохранены штрих на конце стрелы и нижний штрих.",
+    "before": "1a7c5ea0c9940039bb1bdde4bcc839375fc240b9e215fea8c8bc78399967194f",
+    "after": "217e446a8c1b3334a8c95e817739cb34848b2a0018c3d4c6cf632c6565330309"
+  },
+  "svgSha256": "2977786f69512142650aaf30f6ac9481a40fa6385e51d74f293f9c7bc5b5ef19"
+}

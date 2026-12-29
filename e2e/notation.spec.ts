@@ -44,6 +44,23 @@ async function checkSprite(page: Page, url: string) {
   expect(mismatches).toEqual([]);
 }
 
+test('lesson 7 displays all approved signs and the held syllable after reload', async ({
+  page,
+}, info) => {
+  await page.goto('/');
+  for (let pass = 0; pass < 2; pass++) {
+    if (pass) await page.reload();
+    await selectExercise(page, 'lesson7-exercise');
+    await expect(page.locator('#scoreDisplay .vector-notation')).toHaveCount(106);
+    await checkSprite(page, './znamenny/lesson7-exercise.svg');
+    await expect(page.locator('#sign-79')).toHaveAttribute('title', 'Степени: 7 → 8');
+    await page.locator('#chantPart').selectOption('sign-106');
+    await expect(page.locator('#signContinuation')).toContainText('слог «ти» с №83');
+  }
+  await page.locator('#chantPart').selectOption('sign-80');
+  await page.locator('#scoreDisplay').screenshot({ path: info.outputPath('lesson7.png') });
+});
+
 test('lesson 6 displays the approved sprite and the corrected notes after reload', async ({
   page,
 }, info) => {

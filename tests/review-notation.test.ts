@@ -10,6 +10,15 @@ const piece = 'lesson6-exercise';
 const lesson = () => JSON.parse(readFileSync(`znamenny/${piece}.json`, 'utf8'));
 
 describe('Лист сверки по вхождениям', () => {
+  it('сохраняет согласованный №80 урока 7 и нумерацию на стыках трёх страниц', async () => {
+    const slug = 'lesson7-exercise';
+    const chant = JSON.parse(readFileSync(`znamenny/${slug}.json`, 'utf8'));
+    const { rows } = validateMapping(slug, chant);
+    expect([22, 23, 80, 83, 84].map((n) => rows[n - 1].source.page)).toEqual([27, 28, 28, 28, 29]);
+    expect(rows[79].sign.syllable).toBe('ва');
+    await checkContours(slug, readFileSync(`znamenny/${slug}.svg`));
+  });
+
   it('отклоняет чужой slug до открытия браузера', () => {
     const result = spawnSync(
       process.execPath,

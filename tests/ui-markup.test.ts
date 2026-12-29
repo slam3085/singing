@@ -75,10 +75,11 @@ describe('app shell and mobile styles', () => {
       expect(html).not.toContain(`id="${id}"`);
     }
     const piece = html.match(/<select id="piece">([\s\S]*?)<\/select>/)![1]!;
-    expect(piece.match(/<option /g)).toHaveLength(3);
+    expect(piece.match(/<option /g)).toHaveLength(4);
     expect(piece).toContain('value="lestvitsa"');
     expect(piece).toContain('value="photo-exercise"');
     expect(piece).toContain('value="lesson6-exercise"');
+    expect(piece).toContain('value="lesson7-exercise"');
     expect(sheet).toContain('id="utRegister"');
     expect(sheet).toContain('value="low"');
     expect(sheet).toContain('value="high"');

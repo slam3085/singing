@@ -1,8 +1,8 @@
 import { movement, rhythm } from '../src/domain/reading.mjs';
 
-// Проверка согласованности локальной разметки. Правила относятся к этим трём
+// Проверка согласованности локальной разметки. Правила относятся к этим
 // источникам. Поля reading используются для сверки и пояснений, не как ключ нот.
-export const tracks = ['lestvitsa', 'photo-exercise', 'lesson6-exercise'];
+export const tracks = ['lestvitsa', 'photo-exercise', 'lesson6-exercise', 'lesson7-exercise'];
 
 const lessonMarks = { n: 5, dot: 6, m: 7, pi: 8, closed: 9, mdot: 10 };
 const photoBase = { p: 4, k: 4, s: 4, c: 4, b: 4, a: 8, v: 8, x: 12 };
@@ -36,17 +36,28 @@ function lessonPattern(sign, next) {
     case 'palka':
     case 'kryuk':
     case 'stopitsa':
+    case 'comma':
       return { units: [4] };
+    case 'stopitsa-cut':
+    case 'paraklit-cut':
+      return { units: [2] };
     case 'statia':
       return { units: [next?.rule === 'perevodka' ? 4 : 8] };
     case 'strela-single':
+    case 'kryuk-delay':
     case 'horn':
       return { units: [8] };
     case 'kryzh':
       return { units: [12] };
     case 'stopitsa-ochko':
+    case 'podchashie':
+    case 'slozhitie':
     case 'palka-turn':
       return { units: [2, 2], down: true };
+    case 'slozhitie-quiet':
+      return { units: [2, 4], down: true };
+    case 'statia-turn':
+      return { units: [4, 8], down: true };
     case 'kryuk-cup':
       return { units: [4, 4], down: true };
     case 'golubchik-quiet':
@@ -60,7 +71,8 @@ function lessonPattern(sign, next) {
     case 'arrow-quick':
     case 'arrow-quiet': {
       const first = sign.rule === 'arrow-quick' ? 2 : 4;
-      const last = sign.visual?.black?.endsWith('+') ? 8 : 4;
+      const shape = sign.visual?.black;
+      const last = shape?.endsWith('+') || shape === 'cross' || shape === 'cross-tip' ? 8 : 4;
       return { units: [first, last], avoidSemitone: true };
     }
   }
@@ -226,6 +238,7 @@ export function auditChant(chant, knowledge) {
         row.contradictions.push('Основа знамени расходится с наблюдением на фото');
       }
       const needsReview = photo ? ['s36', 's42', 's87', 's88', 's91'].includes(id)
+        : chant.id === 'lesson7-exercise' ? ['s1', 's78'].includes(id)
         : ['s33', 's52', 's72'].includes(id);
       if (needsReview && !row.questions.length) row.contradictions.push('Пропущен известный вопрос к певцу');
       if ((reading?.status === 'context_review') !== (row.questions.length > 0)) {
