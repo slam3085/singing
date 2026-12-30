@@ -18,6 +18,10 @@ const staticFiles = [
   'znamenny/lesson6-exercise.svg',
   'znamenny/lesson7-exercise.json',
   'znamenny/lesson7-exercise.svg',
+  'znamenny/page34-exercise.json',
+  'znamenny/page34-exercise.svg',
+  'znamenny/lomka-exercise.json',
+  'znamenny/lomka-exercise.svg',
   'znamenny/line-296.json',
   'znamenny/priidite.json',
   // Previously published examples and their local links.

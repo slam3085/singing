@@ -97,7 +97,14 @@ test.describe('listen without a microphone', () => {
     isMobile,
   }) => {
     test.skip(isMobile, 'One check of the piano scheduler.');
-    for (const slug of ['lestvitsa', 'photo-exercise', 'lesson6-exercise', 'lesson7-exercise']) {
+    for (const slug of [
+      'lestvitsa',
+      'photo-exercise',
+      'lesson6-exercise',
+      'lesson7-exercise',
+      'page34-exercise',
+      'lomka-exercise',
+    ]) {
       const chant = readChant(slug);
       await chooseTrack(page, chant);
       const signs = chant.phrases.flatMap((phrase) => phrase.signs);

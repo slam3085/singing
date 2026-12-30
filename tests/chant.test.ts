@@ -132,6 +132,39 @@ describe('chant data invariants', () => {
     expect(timeline.refFrames.length).toBeGreaterThan(0);
   });
 
+  it('keeps the page break inside праведнїи and the last распев on е', () => {
+    const chant = read<Chant>('lomka-exercise');
+    const signs = allSigns(chant);
+    expect(chant.phrases.map((p) => p.signs.length)).toEqual([7, 19, 14, 13, 17]);
+    expect(
+      signs
+        .slice(22, 26)
+        .map((s) => s.syllable)
+        .join(''),
+    ).toBe('праведнїи.');
+    expect(syllableAt(signs, 69)).toEqual({ syllable: 'е', from: 56, continues: false });
+    const { events, duration } = buildReference(chant, 0);
+    expect(events).toHaveLength(102);
+    expect(duration).toBeCloseTo(76.8);
+    expect(signs.slice(56, 59).flatMap((s) => s.notes.map((n) => n.durationUnits))).toEqual([
+      7, 1, 2, 2,
+    ]);
+  });
+
+  it('page 34 keeps the two Amens separate and excludes only unresolved signs', () => {
+    const chant = read<Chant>('page34-exercise');
+    const signs = allSigns(chant);
+    expect(chant.phrases.map((p) => p.signs.length)).toEqual([6, 7, 9, 8, 8, 10, 14]);
+    expect(chant.phrases.slice(0, 2).map((p) => p.text)).toEqual(['Аминь.', 'Аминь.']);
+    expect(syllableAt(signs, 47)).toEqual({ syllable: 'ю', from: 44, continues: false });
+    const { events, duration, refFrames } = buildReference(chant, 0);
+    expect(events).toHaveLength(108);
+    expect(duration).toBeCloseTo(76.8);
+    const input = refFrames.map(({ t, midi }) => ({ t, midi, isPause: false }));
+    const score = evaluateSigns(signs, events, refFrames, input, 0, signs.length);
+    expect(score.goodCount).toBe(56);
+  });
+
   it('lesson 7 retains six exercises and carries ти through the last page', () => {
     const chant = read<Chant>('lesson7-exercise');
     const signs = allSigns(chant);

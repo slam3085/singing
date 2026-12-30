@@ -2,9 +2,9 @@ import { movement, rhythm } from '../src/domain/reading.mjs';
 
 // Проверка согласованности локальной разметки. Правила относятся к этим
 // источникам. Поля reading используются для сверки и пояснений, не как ключ нот.
-export const tracks = ['lestvitsa', 'photo-exercise', 'lesson6-exercise', 'lesson7-exercise'];
+export const tracks = ['lestvitsa', 'photo-exercise', 'lesson6-exercise', 'lesson7-exercise', 'lomka-exercise', 'page34-exercise'];
 
-const lessonMarks = { n: 5, dot: 6, m: 7, pi: 8, closed: 9, mdot: 10 };
+const lessonMarks = { g: 4, n: 5, dot: 6, m: 7, pi: 8, closed: 9, mdot: 10, pidot: 11 };
 const photoBase = { p: 4, k: 4, s: 4, c: 4, b: 4, a: 8, v: 8, x: 12 };
 
 // Григорьев, с. 17, 20–22, 25–27, 29, 34–36. Шаг от верхнего звука
@@ -39,12 +39,15 @@ function lessonPattern(sign, next) {
     case 'comma':
       return { units: [4] };
     case 'stopitsa-cut':
+    case 'kryuk-cut':
     case 'paraklit-cut':
       return { units: [2] };
     case 'statia':
       return { units: [next?.rule === 'perevodka' ? 4 : 8] };
-    case 'strela-single':
     case 'kryuk-delay':
+      // С. 18 и 37. Единственная восьмая заимствует единицу у предыдущего звука.
+      return { units: [next?.rule === 'slozhitie-kupnaya' ? 7 : 8] };
+    case 'strela-single':
     case 'horn':
       return { units: [8] };
     case 'kryzh':
@@ -56,6 +59,8 @@ function lessonPattern(sign, next) {
       return { units: [2, 2], down: true };
     case 'slozhitie-quiet':
       return { units: [2, 4], down: true };
+    case 'slozhitie-kupnaya':
+      return { units: [1, 2], down: true };
     case 'statia-turn':
       return { units: [4, 8], down: true };
     case 'kryuk-cup':
@@ -67,12 +72,24 @@ function lessonPattern(sign, next) {
       return { units: [2, 2], rise: 1 };
     case 'skameytsa':
       return { units: [2, 2], avoidSemitone: true };
+    case 'arrow-svetlaya-quiet':
+      return { units: [4, 4, 4], ascendingThree: true };
+    case 'arrow-kryzhevaya-delay':
+      return { units: [5, 1, 8], ascendingThree: true };
+    case 'arrow-kryzhevaya-foot':
+      return { units: [5, 1, 2, 2], offsets: [-3, -2, -1, 0] };
+    case 'arrow-povodnaya-turn':
+      return { units: [2, 2, 2, 2], offsets: [-2, -1, 0, -1], finalDown: true };
+    case 'arrow-povodnaya':
+    case 'arrow-vozvodnaya':
+    case 'arrow-gromosvetlaya':
+      return { units: [2, 2, sign.visual?.black?.endsWith('+') ? 8 : 4], ascendingThree: true };
     case 'arrow-dark':
     case 'arrow-quick':
     case 'arrow-quiet': {
       const first = sign.rule === 'arrow-quick' ? 2 : 4;
       const shape = sign.visual?.black;
-      const last = shape?.endsWith('+') || shape === 'cross' || shape === 'cross-tip' ? 8 : 4;
+      const last = shape?.endsWith('+') || ['cross', 'cross-tip', 'cross-plain'].includes(shape) ? 8 : 4;
       return { units: [first, last], avoidSemitone: true };
     }
   }
@@ -89,7 +106,7 @@ function checkPitch(row, sign, previous, next, photo) {
     anchor = previous?.notes.at(-1)?.degree;
     row.basis = previous ? `«Равно» повторяет последний звук ${previous.id}` : '«Равно»';
     if (anchor == null) row.contradictions.push('«Равно» без предыдущего звука в этой фразе');
-    else if (sign.notes[0]?.degree !== anchor) {
+    else if (sign.notes[sign.rule === 'arrow-quiet' ? 1 : 0]?.degree !== anchor) {
       row.contradictions.push(`«Равно» должно повторить конец ${previous.id} (ступень ${anchor})`);
     }
   } else if (!photo && (mark === '-' || mark === 'borzaya')) {
@@ -137,7 +154,7 @@ function checkPattern(row, sign, pattern, anchor, next, scale, photo) {
   if (anchor == null) return;
   // Сопоставляем с началом соседа исходный конец пары, до опевания.
   const equal = next?.mark === 'r';
-  const turn = !!down && !equal && next?.notes[0]?.degree === anchor - 1;
+  const turn = !!(down || pattern.finalDown) && !equal && next?.notes[0]?.degree === anchor - 1;
   if (sign.turnApplied !== turn || (photo && sign.reading?.turnApplied !== turn) ||
       (!photo && sign.reading?.modifiers?.includes('opevanie') !== turn)) {
     row.contradictions.push(`Помета опевания расходится с контекстом${next ? ' перед ' + next.id : ''}`);
@@ -153,6 +170,15 @@ function checkPattern(row, sign, pattern, anchor, next, scale, photo) {
       row.basis += `. «Равно» у ${next.id} зависит от конца пары`;
       if (photo) row.basis += '. Пока поём без дополнительного понижения. Нужно ли оно, вопрос к певцу';
       else row.basis += '. Без понижения по примеру на с. 27';
+    }
+  } else if (pattern.offsets) {
+    if (sign.notes.some((note, i) =>
+      note.degree !== anchor + pattern.offsets[i] - (turn && i === units.length - 1 ? 1 : 0))) {
+      row.contradictions.push('Не совпадает ход четырёх звуков стрелы относительно пометы');
+    }
+  } else if (pattern.ascendingThree) {
+    if (sign.notes.some((note, i) => note.degree !== anchor - 2 + i)) {
+      row.contradictions.push('Три звука должны подниматься по ступеням до пометы');
     }
   } else if (rise || avoidSemitone) {
     const gap = scale.get(anchor)?.midiExample - scale.get(anchor - 1)?.midiExample;
@@ -224,7 +250,12 @@ export function auditChant(chant, knowledge) {
       else if (note.midi !== step.midiExample) {
         row.contradictions.push(`Звук №${j + 1}, MIDI ${note.midi} вместо ${step.midiExample} для ступени ${note.degree}`);
       }
-      if (!allowed.includes(note.durationUnits) && !(approximateEnding && note.durationUnits === 12)) {
+      const beforeKupnaya = sign.rule === 'kryuk-delay' && next?.rule === 'slozhitie-kupnaya';
+      // Григорьев, с. 253, №252 и 255. Начальная пара занимает 2½ + ½ удара.
+      const kryzhevayaStart = j === 0 && ['arrow-kryzhevaya-delay', 'arrow-kryzhevaya-foot'].includes(sign.rule);
+      if (!allowed.includes(note.durationUnits) && !(approximateEnding && note.durationUnits === 12) &&
+          !(kryzhevayaStart && note.durationUnits === 5) &&
+          !(beforeKupnaya && note.durationUnits === 7)) {
         row.contradictions.push(`Недопустимая длительность звука №${j + 1}`);
       }
     }
@@ -239,6 +270,8 @@ export function auditChant(chant, knowledge) {
       }
       const needsReview = photo ? ['s36', 's42', 's87', 's88', 's91'].includes(id)
         : chant.id === 'lesson7-exercise' ? ['s1', 's78'].includes(id)
+        : chant.id === 'lomka-exercise' ? ['s4', 's15'].includes(id)
+        : chant.id === 'page34-exercise' ? ['s1', 's5', 's12', 's15', 's17', 's22'].includes(id)
         : ['s33', 's52', 's72'].includes(id);
       if (needsReview && !row.questions.length) row.contradictions.push('Пропущен известный вопрос к певцу');
       if ((reading?.status === 'context_review') !== (row.questions.length > 0)) {

@@ -101,7 +101,7 @@ Vanilla TypeScript, strict, Vite; без UI-фреймворков.
 - DTW: кадры 25 мс, ограничение последовательных шагов 2, порог 50 центов.
 - Покрытие <70%: недостаточно данных; точность ≥80%: верно.
 - Ключи хранения начинаются с `znamenny.`; сохраняй совместимость прогресса.
-- Ключи фото и урока 6 входят в `npm run check`, отдельно — `npm run check:reading`.
+- Ключи треков по фото входят в `npm run check`, отдельно — `npm run check:reading`.
   Старый декодер проверяется отдельно командой `python3 -B tests/check_reading.py`.
 - Генераторы: `python3 znamenny/decode.py` (PyMuPDF/Pillow), `python3 tools/grigoriev_line.py`.
 - Не коммить `.certs/`, секреты и `dist/`. Push, deploy и разрушительные

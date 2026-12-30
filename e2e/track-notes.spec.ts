@@ -25,7 +25,13 @@ test('switching tracks schedules each complete melody from its own notes', async
   await expect(page.locator('#scoreDisplay .sign-cell')).toHaveCount(24);
   const knowledge = JSON.parse(readFileSync('znamenny/knowledge.json', 'utf8')) as Knowledge;
   const transpose = 46 - knowledge.scale.find((step) => step.degree === 4)!.midiExample;
-  for (const slug of ['photo-exercise', 'lestvitsa', 'photo-exercise']) {
+  for (const slug of [
+    'photo-exercise',
+    'lestvitsa',
+    'page34-exercise',
+    'lomka-exercise',
+    'photo-exercise',
+  ]) {
     const chant = readChant(slug);
     const notes = chant.phrases.flatMap((phrase) => phrase.signs.flatMap((sign) => sign.notes));
     await page.locator('#gearBtn').click();

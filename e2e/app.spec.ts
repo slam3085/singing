@@ -26,7 +26,7 @@ test('settings, reference playback and card progress survive navigation and relo
   await expect(page.locator('#tempo')).toHaveValue('100');
   await page.locator('#tempo').fill('80');
   await expect(page.locator('#tempoValue')).toHaveText('80%');
-  await expect(page.locator('#piece option')).toHaveCount(4);
+  await expect(page.locator('#piece option')).toHaveCount(6);
   await expect(page.locator('#piece')).toHaveValue('lestvitsa');
   await expect(page.locator('#transpose, #autoPitch, #btnCalibrate')).toHaveCount(0);
   await expect(page.locator('#utRegister')).toHaveValue('low');
@@ -176,6 +176,20 @@ test('production installs a complete offline shell before opening cards', async 
   await expect(page.locator('#sign-105 svg')).toHaveAttribute(
     'data-src',
     './znamenny/lesson7-exercise.svg#s106',
+  );
+  await page.locator('#piece').selectOption('page34-exercise');
+  await expect(page.locator('#singTitle')).toContainText('Аминь. Блаженъ мꙋжъ');
+  await expect(page.locator('#scoreDisplay .vector-notation')).toHaveCount(62);
+  await expect(page.locator('#sign-61 svg')).toHaveAttribute(
+    'data-src',
+    './znamenny/page34-exercise.svg#s062',
+  );
+  await page.locator('#piece').selectOption('lomka-exercise');
+  await expect(page.locator('#singTitle')).toContainText('Господи помилꙋй · ломка');
+  await expect(page.locator('#scoreDisplay .vector-notation')).toHaveCount(70);
+  await expect(page.locator('#sign-69 svg')).toHaveAttribute(
+    'data-src',
+    './znamenny/lomka-exercise.svg#s070',
   );
   await page.locator('#piece').selectOption('lestvitsa');
   await expect(page.locator('#singTitle')).toContainText('Лествица');

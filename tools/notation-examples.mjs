@@ -68,6 +68,11 @@ export function nearest(sample, library, ink) {
   return [...best.values()].sort((a, b) => b.similarity - a.similarity).slice(0, 3).map(m => m.example);
 }
 
+// The same shorthand can denote different details in different generators.
+export function detailFor(contrasts, piece, black) {
+  return contrasts.find(group => group.piece === piece && Object.hasOwn(group.details ?? {}, black))?.details[black];
+}
+
 async function crops(page, piece, { rows, size, hashes }, reference, query = false) {
   const sources = await loadSources(piece, rows, reference, hashes);
   const result = [];
@@ -177,6 +182,7 @@ async function main() {
     await mkdir(out, { recursive: true });
     const item = (e, label) => ({ url: e.url, caption: `${e.piece} №${e.number}\n${label}` });
     const contrasts = await readJson('data/notation-contrasts.json');
+    for (const entry of library) entry.detail = detailFor(contrasts, entry.piece, entry.black);
     const groups = contrasts.flatMap(({ piece, numbers, check }) => {
       const entries = numbers.map(n => library.find(e => e.piece === piece && e.number === n));
       return entries.every(Boolean) ? [{ title: check, entries: entries.map(e => item(e, e.black + ' · ' + e.red)) }] : [];
@@ -188,13 +194,13 @@ async function main() {
     const matches = samples.map(sample => ({
       number: sample.number, sample, black: nearest(sample, library, 'black'), red: nearest(sample, library, 'red'),
     }));
-    const describe = ({ piece, number, black, red }) => ({ piece, number, black, red });
+    const describe = ({ piece, number, black, red, detail }) => ({ piece, number, black, red, detail });
     const report = matches.map(({ number, black, red }) => ({ number, black: black.map(describe), red: red.map(describe) }));
     await writeFile(resolve(out, 'matches.json'), JSON.stringify(report, null, 2) + '\n');
     for (let i = 0; i < matches.length; i += 6) {
       await sheet(page, resolve(out, `matches-${i / 6 + 1}.png`), matches.slice(i, i + 6).map(({ number, sample, black, red }) => ({
         title: `№${number} · Слева источник. Далее похожие начертания и пометы для ручной сверки`,
-        entries: [item(sample, 'Исходное фото'), ...black.map(e => item(e, 'Основа · ' + e.black)),
+        entries: [item(sample, 'Исходное фото'), ...black.map(e => item(e, e.detail ? e.black + '\n' + e.detail : 'Основа · ' + e.black)),
           ...red.slice(0, 2).map(e => item(e, 'Помета · ' + e.red))],
       })));
     }

@@ -128,7 +128,9 @@ function lesson6Extras(visual, number) {
 }
 
 export function redLabel(visual, piece, number) {
-  const labels = { ...reds, tikhaya: 'черта', lomka: 'скорописная помета' };
+  const labels = { ...reds, tikhaya: 'черта', lomka: 'скорописная помета',
+    g: 'Г', borzaya: 'борзо', quotes: 'две запятые', double: 'две запятые',
+    pidot: 'П открытая с точкой', zakidka: 'закидка' };
   labels.podvertka = 'подвёртка';
   const extra = piece === 'lesson6-exercise' ? lesson6Extras(visual, number)
     : visual.extra ?? (visual.lomka ? ['lomka'] : []);
@@ -147,7 +149,7 @@ export function describe(row, piece) {
       indices && `слоты · ${slots(indices)}`, sign.glyphs.at(-1).codepoints[0]].filter(Boolean).join(' · ');
   }
   const lesson = piece === 'lesson6-exercise';
-  if (piece === 'lesson7-exercise') return redLabel(visual);
+  if (['lesson7-exercise', 'lomka-exercise', 'page34-exercise'].includes(piece)) return redLabel(visual);
   const hook = visual.black.match(/^k([023])\.(\d+)/);
   const quiet = lesson && lesson6Extras(visual, number).includes('tikhaya');
   return [visual.black, shapes[visual.black], strokes[visual.stroke],
@@ -194,7 +196,7 @@ export async function saveSheet(page, model, path) {
       p{font-size:15px}strong{color:#8f3528}footer{margin-top:3px;color:#695a49;font-size:14px}
     `);
     const header = add(document.body, 'header');
-    const compact = piece === 'lesson7-exercise' || draft;
+    const compact = ['lesson7-exercise', 'lomka-exercise', 'page34-exercise'].includes(piece) || draft;
     if (compact) add(document.head, 'style', `
       main{grid-template-columns:repeat(auto-fit,minmax(372px,1fr));gap:10px}
       article{padding:9px 12px}section{gap:8px;margin:6px 0 0}

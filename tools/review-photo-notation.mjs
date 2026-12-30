@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-export const pieces = ['lestvitsa', 'photo-exercise', 'lesson6-exercise', 'lesson7-exercise'];
+export const pieces = ['lestvitsa', 'photo-exercise', 'lesson6-exercise', 'lesson7-exercise', 'lomka-exercise', 'page34-exercise'];
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 export const readJson = async path => JSON.parse(await readFile(resolve(root, path), 'utf8'));
 
@@ -16,6 +16,8 @@ const mappingHashes = {
   'photo-exercise': 'c01a39463cd5085be1af631d1418502db35eacddd8cc7a25a0ca05cfd16b83b8',
   'lesson6-exercise': '080701fb51b543d968bde045baa769fc2e1663ec297aa2324b906a91333e0a90',
   'lesson7-exercise': '04d47587c08d6f93b6f47fd52df8ee5670e3360b15f3aa34ed8a18c089108aca',
+  'lomka-exercise': '05ab7bf46a2f6a2ce542a852bcd68d57026fcd0155d67dab703768f174b2819a',
+  'page34-exercise': '6e2d6a7cf6201a9988acdc252c46a28576c569141fbb51f70d60f8236f146811',
 };
 // The local review copies are rotated, scaled PNGs despite their .jpg extensions.
 // Never identify them as the original JPEGs from sources.json.
@@ -32,13 +34,16 @@ export function validateMapping(piece, chant, ladder, { draft = false } = {}) {
     : piece === 'photo-exercise' ? [960, 1280] : chant.source.bboxSize;
   const pages = isLadder ? [6] : chant.source.pages;
   const [width, height] = size;
-  const counts = { lestvitsa: 24, 'photo-exercise': 110, 'lesson6-exercise': 80, 'lesson7-exercise': 106 };
+  const counts = { lestvitsa: 24, 'photo-exercise': 110, 'lesson6-exercise': 80, 'lesson7-exercise': 106,
+    'lomka-exercise': 70, 'page34-exercise': 62 };
   if (draft) {
     assert(!isLadder && signs.length && size.length === 2 && size.every(n => Number.isInteger(n) && n > 0),
       'Для черновика нужны знамёна и размер фото');
   } else assert.equal(signs.length, counts[piece], 'Число знамён');
   if (piece === 'lesson6-exercise') assert.deepEqual(size, [2752, 3669], 'Сетка урока 6');
   if (piece === 'lesson7-exercise') assert.deepEqual(size, [4284, 5712], 'Сетка урока 7');
+  if (piece === 'lomka-exercise') assert.deepEqual(size, [4284, 5712], 'Сетка с. 37–38');
+  if (piece === 'page34-exercise') assert.deepEqual(size, [4283, 5711], 'Сетка с. 34');
   const rows = signs.map((sign, index) => {
     const number = index + 1;
     const id = isLadder ? `${index < 12 ? 'up' : 'down'}-s${index % 12 + 1}` : `s${number}`;
@@ -51,7 +56,7 @@ export function validateMapping(piece, chant, ladder, { draft = false } = {}) {
     } else {
       const fragment = sign.vector.src.split('#')[1];
       assert(fragment && sign.vector.src === `./znamenny/${piece}.svg#${fragment}`, `${id} · путь SVG`);
-      if (piece.startsWith('lesson'))
+      if (piece.startsWith('lesson') || piece === 'lomka-exercise' || piece === 'page34-exercise')
         assert.equal(fragment, `s${String(number).padStart(3, '0')}`, `${id} · ID символа`);
     }
     const { page, bbox } = source;
@@ -151,6 +156,31 @@ export async function checkContours(piece, bytes) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" ${body}</svg>`;
       assert.equal(sha256(svg), acceptedVisualSnapshot.svgSha256[i + 1], `№${i + 1} · изменён утверждённый контур`);
     }
+  } else if (piece === 'page34-exercise') {
+    const review = await readJson('data/page34-review/visual-review.json');
+    assert.equal(review.status, 'accepted_visual_by_user');
+    assert.equal(review.mappingSha256, mappingHashes[piece]);
+    assert.equal(review.correction.accepted, true);
+    const symbols = [...bytes.toString().matchAll(/<symbol id="s(\d{3})" (viewBox="[^"]+">.*?)<\/symbol>/gs)];
+    assert.equal(symbols.length, review.count);
+    for (const [i, [, id, body]] of symbols.entries()) {
+      assert.equal(Number(id), i + 1);
+      const expected = i + 1 === review.correction.number ? review.correction.after : review.firstReview.contours[i + 1];
+      assert.equal(sha256(body), expected, `С. 34, №${i + 1} · изменён согласованный контур`);
+    }
+    assert.equal(hash, review.svgSha256, 'Изменён согласованный SVG с. 34');
+  } else if (piece === 'lomka-exercise') {
+    const review = await readJson('data/lomka-review/visual-review.json');
+    assert.equal(review.status, 'accepted_visual_by_user');
+    assert.equal(review.mappingSha256, mappingHashes[piece]);
+    assert.equal(review.correction.status, 'accepted_visual_by_user');
+    const symbols = [...bytes.toString().matchAll(/<symbol id="s(\d{3})" .*?<\/symbol>/gs)];
+    assert.equal(symbols.length, review.count);
+    for (const [i, [symbol, id]] of symbols.entries()) {
+      assert.equal(Number(id), i + 1);
+      assert.equal(sha256(symbol), review.symbolSha256[i + 1], `№${i + 1} · изменён согласованный контур`);
+    }
+    assert.equal(hash, review.svgSha256, 'Изменён согласованный SVG с. 37–38');
   } else if (piece === 'lesson7-exercise') {
     const review = await readJson('data/lesson7-review/visual-review.json');
     assert.equal(review.status, 'accepted_visual_by_user');

@@ -18,14 +18,16 @@ describe('Предварительное чтение знамен', () => {
     expect(result.status, result.stderr).toBe(0);
     const { totals, chants } = JSON.parse(result.stdout);
     expect(totals).toEqual({
-      signs: 320,
-      notes: 390,
-      questions: 10,
-      approximateEndings: 12,
+      signs: 452,
+      notes: 600,
+      questions: 18,
+      approximateEndings: 17,
       contradictions: 0,
       missingRules: 0,
     });
-    const [, photo, lesson, seventh] = chants;
+    const [, photo, lesson, seventh, lomka, page34] = chants;
+    expect(page34.summary).toMatchObject({ signs: 62, notes: 108, questions: 6 });
+    expect(lomka.summary).toMatchObject({ signs: 70, notes: 102, questions: 2 });
     expect(seventh.summary).toMatchObject({ signs: 106, notes: 140, questions: 2 });
     expect(photo.summary).toMatchObject({ questions: 5, approximateEndings: 8 });
     expect(lesson.summary).toMatchObject({ questions: 3, approximateEndings: 3 });

@@ -3,18 +3,34 @@ import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 
 const load = createRequire(import.meta.url);
-const { approvedRows, fingerprint, nearest, queryRows } = load('../tools/notation-examples.mjs');
+const { approvedRows, detailFor, fingerprint, nearest, queryRows } = load(
+  '../tools/notation-examples.mjs',
+);
 const { validateMapping } = load('../tools/review-photo-notation.mjs');
 
 describe('Согласованные примеры для нового фото', () => {
-  it('проверяет привязку каждого примера и различает штрихи №80, 90 и 100', async () => {
+  it('привязывает подсказки к принятым начертаниям своего трека', async () => {
     const groups = JSON.parse(readFileSync('data/notation-contrasts.json', 'utf8'));
-    for (const { piece, numbers } of groups) {
-      const { rows } = await approvedRows(piece);
-      for (const n of numbers) expect(rows[n - 1].sign.id).toBe(`s${n}`);
+    const bank = new Map<string, { sign: { id: string; visual: { black: string } } }[]>();
+    for (const { piece, numbers, details } of groups) {
+      if (!bank.has(piece)) bank.set(piece, (await approvedRows(piece)).rows);
+      const rows = bank.get(piece)!;
+      const shapes = new Set<string>();
+      for (const n of numbers) {
+        expect(rows[n - 1]!.sign.id).toBe(`s${n}`);
+        shapes.add(rows[n - 1]!.sign.visual.black);
+      }
+      if (details) expect(new Set(Object.keys(details))).toEqual(shapes);
     }
-    const { rows } = await approvedRows('lesson7-exercise');
-    expect([80, 90, 100].map((n) => rows[n - 1].sign.visual.black)).toEqual([
+    const shape = (piece: string, n: number) => bank.get(piece)![n - 1]!.sign.visual.black;
+    const hint = (piece: string, n: number) => detailFor(groups, piece, shape(piece, n));
+    expect(hint('lomka-exercise', 2)).toContain('по левому краю');
+    expect(hint('lomka-exercise', 16)).toContain('по правому краю');
+    expect(hint('page34-exercise', 38)).toContain('левую половину');
+    expect(hint('page34-exercise', 2)).toContain('на конце');
+    expect(hint('page34-exercise', 10)).toBe('Без палочки');
+    expect(detailFor(groups, 'lomka-exercise', 'st-inner')).toBeUndefined();
+    expect([80, 90, 100].map((n) => shape('lesson7-exercise', n))).toEqual([
       'cross-tip',
       'cross',
       'cross',

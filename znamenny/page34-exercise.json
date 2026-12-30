@@ -1,0 +1,3752 @@
+{
+  "id": "page34-exercise",
+  "title": "Аминь. Блаженъ мꙋжъ · с. 34",
+  "source": {
+    "pages": [
+      34
+    ],
+    "sha256": {
+      "34": "a2d39f84e696831bec163d28a10e8fbb5e36cae264c481c3d131ea1ca16bc512"
+    },
+    "bboxSize": [
+      4283,
+      5711
+    ],
+    "fontSha256": "1dc0c0889505e7b989d79a6a4e6105ede5aec1b7a25398469a25c338bebc6fb5",
+    "file": "data/page34-review/",
+    "primaryBook": "data/obikhod/sources/grigoriev.pdf",
+    "annotator": null,
+    "bookSha256": "3434c6c449b2e4a7759bdb72ea2fffc71dbc4246d9231c2e282a7dd096385e72"
+  },
+  "phrases": [
+    {
+      "id": "p1",
+      "text": "Аминь.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s1",
+          "syllable": "А",
+          "source": {
+            "page": 34,
+            "row": 1,
+            "bbox": [
+              624,
+              447,
+              1131,
+              722
+            ]
+          },
+          "name": "Стрела крыжевая с сокольцем",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n1-1",
+              "degree": 3,
+              "midi": 59,
+              "durationUnits": 5
+            },
+            {
+              "id": "n1-2",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 1
+            },
+            {
+              "id": "n1-3",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n1-4",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "thunder-foot",
+            "red": "dot",
+            "extra": [
+              "borzaya",
+              "tikhaya"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s001",
+            "viewBox": "0 0 324 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-kryzhevaya-foot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              35,
+              37,
+              253
+            ],
+            "modifiers": [
+              "borzaya",
+              "tikhaya",
+              "sorochya-nozhka"
+            ],
+            "decision": "По образцу №255 четыре звука восходят до точки. Первый длится два с половиной удара, второй половину.",
+            "warnings": [
+              "Взяты четыре звука до пометы, как в образце №255. Без красной закидки возможен подъём из трёх звуков, начатый на ступень выше."
+            ],
+            "status": "context_review"
+          }
+        },
+        {
+          "id": "s2",
+          "syllable": "—",
+          "source": {
+            "page": 34,
+            "row": 1,
+            "bbox": [
+              1133,
+              414,
+              1424,
+              739
+            ]
+          },
+          "name": "Стрела простая",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n2-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "st-tip",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s002",
+            "viewBox": "0 0 242 240"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "strela-single",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              249,
+              250
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. У №2 и 38 штрих входит в рисунок стрелы, отдельной отсечки справа нет.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s3",
+          "syllable": "—",
+          "source": {
+            "page": 34,
+            "row": 1,
+            "bbox": [
+              1426,
+              436,
+              1738,
+              707
+            ]
+          },
+          "name": "Стопица с очком",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n3-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n3-2",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s2.2",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s003",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-ochko",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Квадратик справа от стопицы даёт второй короткий звук ниже первого.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s4",
+          "syllable": "ми",
+          "source": {
+            "page": 34,
+            "row": 1,
+            "bbox": [
+              1740,
+              434,
+              2006,
+              724
+            ]
+          },
+          "name": "Статия с запятой",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n4-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "a2-arch",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s004",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "statia",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246,
+              247
+            ],
+            "modifiers": [],
+            "decision": "В №111 на с. 247 запятая входит в статию. Поётся один долгий звук.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s5",
+          "syllable": "—",
+          "source": {
+            "page": 34,
+            "row": 1,
+            "bbox": [
+              2008,
+              453,
+              2523,
+              711
+            ]
+          },
+          "name": "Стрела крыжевая с задержкой",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n5-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 5
+            },
+            {
+              "id": "n5-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 1
+            },
+            {
+              "id": "n5-3",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "thunder-square",
+            "red": "dot",
+            "extra": [
+              "borzaya",
+              "tikhaya"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s005",
+            "viewBox": "0 0 319 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-kryzhevaya-delay",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              34,
+              252,
+              253
+            ],
+            "modifiers": [
+              "borzaya",
+              "tikhaya",
+              "zaderzhka"
+            ],
+            "decision": "По образцу №252 три звука вверх. Правый квадратик продлевает верхний звук до четырёх ударов.",
+            "warnings": [
+              "Справа знак удлинения. Взяты четыре удара на последнем звуке. Уточнить ритм первых двух при сочетании быстрой пометы с красной чертой."
+            ],
+            "status": "context_review"
+          }
+        },
+        {
+          "id": "s6",
+          "syllable": "нь.",
+          "source": {
+            "page": 34,
+            "row": 1,
+            "bbox": [
+              2524,
+              476,
+              2742,
+              753
+            ]
+          },
+          "name": "Крыж",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n6-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 12
+            }
+          ],
+          "visual": {
+            "black": "cross-left",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s006",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "kryzh",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246
+            ],
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "decision": "Условное продление звука в конце фразы до шести ударов.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "text": "Аминь.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s7",
+          "syllable": "А",
+          "source": {
+            "page": 34,
+            "row": 2,
+            "bbox": [
+              738,
+              920,
+              900,
+              1181
+            ]
+          },
+          "name": "Голубчик борзый",
+          "mark": "-",
+          "notes": [
+            {
+              "id": "n7-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n7-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "gol",
+            "red": "-",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s007",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "golubchik-quick",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "following-initial-minus-one",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "modifiers": [],
+            "decision": "Без красной пометы. Два коротких звука подводят снизу к следующему.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s8",
+          "syllable": "ми",
+          "source": {
+            "page": 34,
+            "row": 2,
+            "bbox": [
+              960,
+              875,
+              1256,
+              1174
+            ]
+          },
+          "name": "Статия",
+          "mark": "m",
+          "notes": [
+            {
+              "id": "n8-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "a0.2",
+            "red": "m",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s008",
+            "viewBox": "0 0 247 222"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "statia",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246,
+              247
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. Варианты начертания указывают на высотную область.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s9",
+          "syllable": "—",
+          "source": {
+            "page": 34,
+            "row": 2,
+            "bbox": [
+              1382,
+              889,
+              1572,
+              1153
+            ]
+          },
+          "name": "Запятая",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n9-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "arch-right",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s009",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "comma",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Арка даёт один тихий звук на указанной ступени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s10",
+          "syllable": "—",
+          "source": {
+            "page": 34,
+            "row": 2,
+            "bbox": [
+              1623,
+              875,
+              2023,
+              1152
+            ]
+          },
+          "name": "Стрела простая",
+          "mark": "m",
+          "notes": [
+            {
+              "id": "n10-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "st0",
+            "red": "m",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s010",
+            "viewBox": "0 0 276 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "strela-single",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              249,
+              250
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. У №2 и 38 штрих входит в рисунок стрелы, отдельной отсечки справа нет.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s11",
+          "syllable": "—",
+          "source": {
+            "page": 34,
+            "row": 2,
+            "bbox": [
+              2067,
+              895,
+              2310,
+              1079
+            ]
+          },
+          "name": "Сложитие",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n11-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n11-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "pair",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s011",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "slozhitie",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              248
+            ],
+            "modifiers": [],
+            "decision": "Два ромба дают два коротких звука вниз.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s12",
+          "syllable": "—",
+          "source": {
+            "page": 34,
+            "row": 2,
+            "bbox": [
+              2414,
+              906,
+              2913,
+              1161
+            ]
+          },
+          "name": "Стрела крыжевая с задержкой",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n12-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 5
+            },
+            {
+              "id": "n12-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 1
+            },
+            {
+              "id": "n12-3",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "thunder-square",
+            "red": "dot",
+            "extra": [
+              "borzaya",
+              "tikhaya"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s012",
+            "viewBox": "0 0 319 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-kryzhevaya-delay",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              34,
+              252,
+              253
+            ],
+            "modifiers": [
+              "borzaya",
+              "tikhaya",
+              "zaderzhka"
+            ],
+            "decision": "По образцу №252 три звука вверх. Правый квадратик продлевает верхний звук до четырёх ударов.",
+            "warnings": [
+              "Справа знак удлинения. Взяты четыре удара на последнем звуке. Уточнить ритм первых двух при сочетании быстрой пометы с красной чертой."
+            ],
+            "status": "context_review"
+          }
+        },
+        {
+          "id": "s13",
+          "syllable": "нь.",
+          "source": {
+            "page": 34,
+            "row": 2,
+            "bbox": [
+              2915,
+              900,
+              3124,
+              1171
+            ]
+          },
+          "name": "Крыж",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n13-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 12
+            }
+          ],
+          "visual": {
+            "black": "cross-left",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s013",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "kryzh",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246
+            ],
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "decision": "Условное продление звука в конце фразы до шести ударов.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "text": "Блаженъ мꙋжъ аллилꙋїѧ.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s14",
+          "syllable": "Бла",
+          "source": {
+            "page": 34,
+            "row": 3,
+            "bbox": [
+              640,
+              1378,
+              842,
+              1585
+            ]
+          },
+          "name": "Запятая",
+          "mark": "g",
+          "notes": [
+            {
+              "id": "n14-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "arch",
+            "red": "g",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s014",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "comma",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Арка даёт один тихий звук на указанной ступени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s15",
+          "syllable": "женъ",
+          "source": {
+            "page": 34,
+            "row": 3,
+            "bbox": [
+              977,
+              1309,
+              1541,
+              1586
+            ]
+          },
+          "name": "Стрела крыжевая с сокольцем",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n15-1",
+              "degree": 3,
+              "midi": 59,
+              "durationUnits": 5
+            },
+            {
+              "id": "n15-2",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 1
+            },
+            {
+              "id": "n15-3",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n15-4",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "thunder-foot",
+            "red": "dot",
+            "extra": [
+              "borzaya",
+              "tikhaya",
+              "zakidka"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s015",
+            "viewBox": "0 0 341 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-kryzhevaya-foot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              35,
+              37,
+              253
+            ],
+            "modifiers": [
+              "borzaya",
+              "tikhaya",
+              "zakidka",
+              "sorochya-nozhka"
+            ],
+            "decision": "По образцу №255 четыре звука восходят до точки. Первый длится два с половиной удара, второй половину.",
+            "warnings": [
+              "Красный завиток учтён в четвёртом звуке. Уточнить, завершать ли подъём на высоте точки или на ступень выше."
+            ],
+            "status": "context_review"
+          }
+        },
+        {
+          "id": "s16",
+          "syllable": "мꙋжъ",
+          "source": {
+            "page": 34,
+            "row": 3,
+            "bbox": [
+              1611,
+              1295,
+              1961,
+              1581
+            ]
+          },
+          "name": "Крюк с подчашием",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n16-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            },
+            {
+              "id": "n16-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "k3.2~",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s016",
+            "viewBox": "0 0 249 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "kryuk-cup",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              26,
+              35,
+              244
+            ],
+            "modifiers": [
+              "podchashie"
+            ],
+            "decision": "Чашечка под серединой крюка добавляет тихий звук на ступень ниже.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s17",
+          "syllable": "а",
+          "source": {
+            "page": 34,
+            "row": 3,
+            "bbox": [
+              2104,
+              1303,
+              2635,
+              1566
+            ]
+          },
+          "name": "Стрела крыжевая с сокольцем",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n17-1",
+              "degree": 3,
+              "midi": 59,
+              "durationUnits": 5
+            },
+            {
+              "id": "n17-2",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 1
+            },
+            {
+              "id": "n17-3",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n17-4",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "thunder-foot",
+            "red": "dot",
+            "extra": [
+              "borzaya",
+              "tikhaya",
+              "zakidka"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s017",
+            "viewBox": "0 0 341 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-kryzhevaya-foot",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              35,
+              37,
+              253
+            ],
+            "modifiers": [
+              "borzaya",
+              "tikhaya",
+              "zakidka",
+              "sorochya-nozhka"
+            ],
+            "decision": "По образцу №255 четыре звука восходят до точки. Первый длится два с половиной удара, второй половину.",
+            "warnings": [
+              "Красный завиток учтён в четвёртом звуке. Уточнить, завершать ли подъём на высоте точки или на ступень выше."
+            ],
+            "status": "context_review"
+          }
+        },
+        {
+          "id": "s18",
+          "syllable": "лли",
+          "source": {
+            "page": 34,
+            "row": 3,
+            "bbox": [
+              2636,
+              1318,
+              2976,
+              1595
+            ]
+          },
+          "name": "Крюк с подчашием",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n18-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            },
+            {
+              "id": "n18-2",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "k3.2~",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s018",
+            "viewBox": "0 0 249 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "kryuk-cup",
+          "turnApplied": true,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              26,
+              35,
+              244
+            ],
+            "modifiers": [
+              "podchashie",
+              "opevanie"
+            ],
+            "decision": "Чашечка под серединой крюка добавляет тихий звук на ступень ниже. Перед №19 конец понижен ещё на ступень по правилу опевания.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s19",
+          "syllable": "лꙋ",
+          "source": {
+            "page": 34,
+            "row": 3,
+            "bbox": [
+              2977,
+              1326,
+              3429,
+              1578
+            ]
+          },
+          "name": "Стрела поводная с подвёрткой",
+          "mark": "m",
+          "notes": [
+            {
+              "id": "n19-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n19-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n19-3",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n19-4",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "st-lower",
+            "red": "m",
+            "extra": [
+              "borzaya",
+              "podvertka"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s019",
+            "viewBox": "0 0 315 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-povodnaya-turn",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              30,
+              35,
+              252
+            ],
+            "modifiers": [
+              "borzaya",
+              "podvertka"
+            ],
+            "decision": "По образцу №226 три звука вверх до М. Красная подвёртка делит последний пополам и возвращает вниз.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s20",
+          "syllable": "ї",
+          "source": {
+            "page": 34,
+            "row": 4,
+            "bbox": [
+              640,
+              1768,
+              876,
+              2041
+            ]
+          },
+          "name": "Стопица",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n20-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "s2",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s020",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без сокращения.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s21",
+          "syllable": "ѧ",
+          "source": {
+            "page": 34,
+            "row": 4,
+            "bbox": [
+              954,
+              1750,
+              1173,
+              1988
+            ]
+          },
+          "name": "Запятая",
+          "mark": "g",
+          "notes": [
+            {
+              "id": "n21-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "arch",
+            "red": "g",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s021",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "comma",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Арка даёт один тихий звук на указанной ступени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s22",
+          "syllable": "—.",
+          "source": {
+            "page": 34,
+            "row": 4,
+            "bbox": [
+              1318,
+              1757,
+              1575,
+              2052
+            ]
+          },
+          "name": "Рог",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n22-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "horn",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s022",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "horn",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              254
+            ],
+            "modifiers": [],
+            "decision": "Принят вариант урока 6, №33. Одна целая на ступени «низко».",
+            "warnings": [
+              "У образца №273 нет нотной расшифровки. Звук держим четыре удара, как в уроке 6. Длительность требует сверки."
+            ],
+            "status": "context_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "text": "Страстїю твоею христе.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s23",
+          "syllable": "Стра",
+          "source": {
+            "page": 34,
+            "row": 5,
+            "bbox": [
+              590,
+              2189,
+              957,
+              2478
+            ]
+          },
+          "name": "Стрела светлая тихая",
+          "mark": "pi",
+          "notes": [
+            {
+              "id": "n23-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            },
+            {
+              "id": "n23-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n23-3",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "st-left.12|",
+            "red": "pi",
+            "extra": [
+              "tikhaya"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s023",
+            "viewBox": "0 0 269 192"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-svetlaya-quiet",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              36,
+              252
+            ],
+            "modifiers": [
+              "tikhaya"
+            ],
+            "decision": "Квадратики над стрелой и красная черта слева. По образцу №233 три тихих звука вверх.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s24",
+          "syllable": "стї",
+          "source": {
+            "page": 34,
+            "row": 5,
+            "bbox": [
+              980,
+              2187,
+              1219,
+              2484
+            ]
+          },
+          "name": "Стопица",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n24-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "s3",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s024",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без сокращения.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s25",
+          "syllable": "ю",
+          "source": {
+            "page": 34,
+            "row": 5,
+            "bbox": [
+              1332,
+              2184,
+              1603,
+              2481
+            ]
+          },
+          "name": "Стопица",
+          "mark": "r",
+          "notes": [
+            {
+              "id": "n25-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "s3",
+            "red": "r",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s025",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без сокращения. «Равно» повторяет последний звук предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s26",
+          "syllable": "тво",
+          "source": {
+            "page": 34,
+            "row": 5,
+            "bbox": [
+              1726,
+              2176,
+              1973,
+              2480
+            ]
+          },
+          "name": "Стопица",
+          "mark": "r",
+          "notes": [
+            {
+              "id": "n26-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "s3",
+            "red": "r",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s026",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              36,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без сокращения. «Равно» повторяет последний звук предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s27",
+          "syllable": "е",
+          "source": {
+            "page": 34,
+            "row": 5,
+            "bbox": [
+              2098,
+              2173,
+              2481,
+              2476
+            ]
+          },
+          "name": "Подчашие светлое",
+          "mark": "m",
+          "notes": [
+            {
+              "id": "n27-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n27-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "cup-plain",
+            "red": "m",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s027",
+            "viewBox": "0 0 323 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "podchashie",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              246
+            ],
+            "modifiers": [],
+            "decision": "Нет левой ножки крюка. Самостоятельное подчашие даёт два борзых звука вниз.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s28",
+          "syllable": "ю",
+          "source": {
+            "page": 34,
+            "row": 5,
+            "bbox": [
+              2529,
+              2189,
+              2781,
+              2456
+            ]
+          },
+          "name": "Запятая",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n28-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "arch-left",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s028",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "comma",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Арка даёт один тихий звук на указанной ступени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s29",
+          "syllable": "хри",
+          "source": {
+            "page": 34,
+            "row": 5,
+            "bbox": [
+              2847,
+              2178,
+              3058,
+              2458
+            ]
+          },
+          "name": "Палка",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n29-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "b3",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s029",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "palka",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук по помете.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s30",
+          "syllable": "сте.",
+          "source": {
+            "page": 34,
+            "row": 5,
+            "bbox": [
+              3198,
+              2176,
+              3411,
+              2455
+            ]
+          },
+          "name": "Статия",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n30-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "a2",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s030",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "statia",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246,
+              247
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. Варианты начертания указывают на высотную область.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "text": "И ноевъ славныи ковчегъ.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s31",
+          "syllable": "И",
+          "source": {
+            "page": 34,
+            "row": 6,
+            "bbox": [
+              582,
+              2665,
+              921,
+              2928
+            ]
+          },
+          "name": "Стопица с очком",
+          "mark": "closed",
+          "notes": [
+            {
+              "id": "n31-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 2
+            },
+            {
+              "id": "n31-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s3.2",
+            "red": "closed",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s031",
+            "viewBox": "0 0 249 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-ochko",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Квадратик справа от стопицы даёт второй короткий звук ниже первого.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s32",
+          "syllable": "но",
+          "source": {
+            "page": 34,
+            "row": 6,
+            "bbox": [
+              923,
+              2629,
+              1315,
+              2961
+            ]
+          },
+          "name": "Стрела светлая тихая",
+          "mark": "pidot",
+          "notes": [
+            {
+              "id": "n32-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            },
+            {
+              "id": "n32-2",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 4
+            },
+            {
+              "id": "n32-3",
+              "degree": 11,
+              "midi": 72,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "st-left.123|",
+            "red": "pidot",
+            "extra": [
+              "tikhaya"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s032",
+            "viewBox": "0 0 269 206"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-svetlaya-quiet",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 11,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              36,
+              252
+            ],
+            "modifiers": [
+              "tikhaya"
+            ],
+            "decision": "Квадратики над стрелой и красная черта слева. По образцу №233 три тихих звука вверх.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s33",
+          "syllable": "евъ",
+          "source": {
+            "page": 34,
+            "row": 6,
+            "bbox": [
+              1334,
+              2648,
+              1703,
+              2931
+            ]
+          },
+          "name": "Стопица с очком",
+          "mark": "closed",
+          "notes": [
+            {
+              "id": "n33-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 2
+            },
+            {
+              "id": "n33-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s3.2",
+            "red": "closed",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s033",
+            "viewBox": "0 0 249 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-ochko",
+          "turnApplied": true,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [
+              "opevanie"
+            ],
+            "decision": "Квадратик справа от стопицы даёт второй короткий звук ниже первого. Перед №34 конец понижен ещё на ступень по правилу опевания.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s34",
+          "syllable": "сла",
+          "source": {
+            "page": 34,
+            "row": 6,
+            "bbox": [
+              1720,
+              2626,
+              2124,
+              2940
+            ]
+          },
+          "name": "Скамейца",
+          "mark": "mdot",
+          "notes": [
+            {
+              "id": "n34-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n34-2",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "tri",
+            "red": "mdot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s034",
+            "viewBox": "0 0 257 192"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "skameytsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 10,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              27,
+              246
+            ],
+            "modifiers": [
+              "lower-first-to-avoid-semitone"
+            ],
+            "decision": "Квадратики под наклонной чертой. Два борзых звука вверх к помете. Начало понижено ещё на ступень, чтобы избежать полутона.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s35",
+          "syllable": "вны",
+          "source": {
+            "page": 34,
+            "row": 6,
+            "bbox": [
+              2140,
+              2637,
+              2495,
+              2920
+            ]
+          },
+          "name": "Стопица с очком",
+          "mark": "closed",
+          "notes": [
+            {
+              "id": "n35-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 2
+            },
+            {
+              "id": "n35-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s3.2",
+            "red": "closed",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s035",
+            "viewBox": "0 0 249 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-ochko",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Квадратик справа от стопицы даёт второй короткий звук ниже первого.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s36",
+          "syllable": "и",
+          "source": {
+            "page": 34,
+            "row": 6,
+            "bbox": [
+              2627,
+              2626,
+              2806,
+              2892
+            ]
+          },
+          "name": "Голубчик борзый",
+          "mark": "-",
+          "notes": [
+            {
+              "id": "n36-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n36-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "gol",
+            "red": "-",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s036",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "golubchik-quick",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "following-initial-minus-one",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "modifiers": [],
+            "decision": "Без красной пометы. Два коротких звука подводят снизу к следующему.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s37",
+          "syllable": "ко",
+          "source": {
+            "page": 34,
+            "row": 6,
+            "bbox": [
+              2808,
+              2623,
+              3080,
+              2906
+            ]
+          },
+          "name": "Палка",
+          "mark": "closed",
+          "notes": [
+            {
+              "id": "n37-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "b3",
+            "red": "closed",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s037",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "palka",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук по помете.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s38",
+          "syllable": "вчегъ.",
+          "source": {
+            "page": 34,
+            "row": 6,
+            "bbox": [
+              3122,
+              2612,
+              3492,
+              2909
+            ]
+          },
+          "name": "Стрела простая",
+          "mark": "pi",
+          "notes": [
+            {
+              "id": "n38-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "st-inner",
+            "red": "pi",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s038",
+            "viewBox": "0 0 270 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "strela-single",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              249,
+              250
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. У №2 и 38 штрих входит в рисунок стрелы, отдельной отсечки справа нет.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "text": "Избави дꙋшꙋ мою.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s39",
+          "syllable": "И",
+          "source": {
+            "page": 34,
+            "row": 7,
+            "bbox": [
+              604,
+              3127,
+              952,
+              3382
+            ]
+          },
+          "name": "Стопица с очком",
+          "mark": "pi",
+          "notes": [
+            {
+              "id": "n39-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n39-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s2.2",
+            "red": "pi",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s039",
+            "viewBox": "0 0 248 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-ochko",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Квадратик справа от стопицы даёт второй короткий звук ниже первого.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s40",
+          "syllable": "зба",
+          "source": {
+            "page": 34,
+            "row": 7,
+            "bbox": [
+              954,
+              3088,
+              1359,
+              3423
+            ]
+          },
+          "name": "Стрела светлая тихая",
+          "mark": "mdot",
+          "notes": [
+            {
+              "id": "n40-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            },
+            {
+              "id": "n40-2",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            },
+            {
+              "id": "n40-3",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "st0.123|",
+            "red": "mdot",
+            "extra": [
+              "tikhaya"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s040",
+            "viewBox": "0 0 269 206"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-svetlaya-quiet",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 10,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              36,
+              252
+            ],
+            "modifiers": [
+              "tikhaya"
+            ],
+            "decision": "Квадратики над стрелой и красная черта слева. По образцу №233 три тихих звука вверх.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s41",
+          "syllable": "ви",
+          "source": {
+            "page": 34,
+            "row": 7,
+            "bbox": [
+              1360,
+              3084,
+              1748,
+              3414
+            ]
+          },
+          "name": "Подчашие светлое",
+          "mark": "closed",
+          "notes": [
+            {
+              "id": "n41-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 2
+            },
+            {
+              "id": "n41-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "cup-tip",
+            "red": "closed",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s041",
+            "viewBox": "0 0 254.2 215"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "podchashie",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              246
+            ],
+            "modifiers": [],
+            "decision": "Нет левой ножки крюка. Самостоятельное подчашие даёт два борзых звука вниз.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s42",
+          "syllable": "дꙋ",
+          "source": {
+            "page": 34,
+            "row": 7,
+            "bbox": [
+              1749,
+              3087,
+              2127,
+              3404
+            ]
+          },
+          "name": "Скамейца",
+          "mark": "pi",
+          "notes": [
+            {
+              "id": "n42-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n42-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "lower-mid",
+            "red": "pi",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s042",
+            "viewBox": "0 0 317 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "skameytsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              27,
+              246
+            ],
+            "modifiers": [],
+            "decision": "Квадратики под наклонной чертой. Два борзых звука вверх к помете.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s43",
+          "syllable": "шꙋ",
+          "source": {
+            "page": 34,
+            "row": 7,
+            "bbox": [
+              2171,
+              3088,
+              2509,
+              3371
+            ]
+          },
+          "name": "Стопица с очком",
+          "mark": "m",
+          "notes": [
+            {
+              "id": "n43-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n43-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s0.2",
+            "red": "m",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s043",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-ochko",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Квадратик справа от стопицы даёт второй короткий звук ниже первого.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s44",
+          "syllable": "мо",
+          "source": {
+            "page": 34,
+            "row": 7,
+            "bbox": [
+              2610,
+              3079,
+              2795,
+              3365
+            ]
+          },
+          "name": "Голубчик борзый",
+          "mark": "-",
+          "notes": [
+            {
+              "id": "n44-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n44-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "gol",
+            "red": "-",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s044",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "golubchik-quick",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "following-initial-minus-one",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "modifiers": [],
+            "decision": "Без красной пометы. Два коротких звука подводят снизу к следующему.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s45",
+          "syllable": "ю",
+          "source": {
+            "page": 34,
+            "row": 7,
+            "bbox": [
+              2797,
+              3059,
+              3220,
+              3371
+            ]
+          },
+          "name": "Крюк с задержкой",
+          "mark": "m",
+          "notes": [
+            {
+              "id": "n45-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 7
+            }
+          ],
+          "visual": {
+            "black": "k0.12+",
+            "red": "m",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s045",
+            "viewBox": "0 0 314 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "kryuk-delay",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              18,
+              19,
+              21,
+              34,
+              37,
+              244
+            ],
+            "modifiers": [
+              "zaderzhka",
+              "shortened-before-kupnaya"
+            ],
+            "decision": "Квадратик справа удваивает длительность. Половина удара отдана первому звуку №46.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s46",
+          "syllable": "—",
+          "source": {
+            "page": 34,
+            "row": 7,
+            "bbox": [
+              3218,
+              3094,
+              3477,
+              3281
+            ]
+          },
+          "name": "Сложитие с купной",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n46-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 1
+            },
+            {
+              "id": "n46-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "pair",
+            "red": "dot",
+            "extra": [
+              "double"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s046",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "slozhitie-kupnaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              18,
+              19,
+              25,
+              26,
+              37,
+              248
+            ],
+            "modifiers": [
+              "kupnaya"
+            ],
+            "decision": "Две красные запятые под точкой. Первый звук длится пол-удара за счёт предыдущего.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s47",
+          "syllable": "—",
+          "source": {
+            "page": 34,
+            "row": 8,
+            "bbox": [
+              604,
+              3588,
+              1015,
+              3885
+            ]
+          },
+          "name": "Крюк с отсечкой",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n47-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "k3.2|",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s047",
+            "viewBox": "0 0 262.2 202"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "kryuk-cut",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              34,
+              244
+            ],
+            "modifiers": [
+              "otsechka"
+            ],
+            "decision": "Отдельный штрих справа сокращает звук вдвое.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s48",
+          "syllable": "—.",
+          "source": {
+            "page": 34,
+            "row": 8,
+            "bbox": [
+              1102,
+              3589,
+              1324,
+              3888
+            ]
+          },
+          "name": "Статия",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n48-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "a2",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s048",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "statia",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246,
+              247
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. Варианты начертания указывают на высотную область.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "text": "Господь ѹслышитъ мѧ егда взовꙋ к немꙋ.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s49",
+          "syllable": "Го",
+          "source": {
+            "page": 34,
+            "row": 9,
+            "bbox": [
+              654,
+              4049,
+              1013,
+              4355
+            ]
+          },
+          "name": "Параклит",
+          "mark": "g",
+          "notes": [
+            {
+              "id": "n49-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "k2-top",
+            "red": "g",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s049",
+            "viewBox": "0 0 256 200"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "paraklit",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Начало фразы, один тихий звук.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s50",
+          "syllable": "сподь",
+          "source": {
+            "page": 34,
+            "row": 9,
+            "bbox": [
+              1074,
+              4066,
+              1475,
+              4375
+            ]
+          },
+          "name": "Крюк",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n50-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "k3.2",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s050",
+            "viewBox": "0 0 249 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук на указанной высоте.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s51",
+          "syllable": "ѹ",
+          "source": {
+            "page": 34,
+            "row": 9,
+            "bbox": [
+              1566,
+              4050,
+              1878,
+              4360
+            ]
+          },
+          "name": "Стопица с отсечкой",
+          "mark": "r",
+          "notes": [
+            {
+              "id": "n51-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s3|",
+            "red": "r",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s051",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-cut",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36,
+              242
+            ],
+            "modifiers": [
+              "otsechka"
+            ],
+            "decision": "Отдельная черта справа сокращает длительность до одного удара. «Равно» повторяет последний звук предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s52",
+          "syllable": "слы",
+          "source": {
+            "page": 34,
+            "row": 9,
+            "bbox": [
+              2001,
+              4024,
+              2305,
+              4332
+            ]
+          },
+          "name": "Стопица с отсечкой",
+          "mark": "r",
+          "notes": [
+            {
+              "id": "n52-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s3|",
+            "red": "r",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s052",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-cut",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36,
+              242
+            ],
+            "modifiers": [
+              "otsechka"
+            ],
+            "decision": "Отдельная черта справа сокращает длительность до одного удара. «Равно» повторяет последний звук предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s53",
+          "syllable": "шитъ",
+          "source": {
+            "page": 34,
+            "row": 9,
+            "bbox": [
+              2423,
+              4005,
+              2722,
+              4307
+            ]
+          },
+          "name": "Стопица с отсечкой",
+          "mark": "r",
+          "notes": [
+            {
+              "id": "n53-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s3|",
+            "red": "r",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s053",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-cut",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36,
+              242
+            ],
+            "modifiers": [
+              "otsechka"
+            ],
+            "decision": "Отдельная черта справа сокращает длительность до одного удара. «Равно» повторяет последний звук предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s54",
+          "syllable": "мѧ",
+          "source": {
+            "page": 34,
+            "row": 9,
+            "bbox": [
+              2840,
+              3986,
+              3141,
+              4287
+            ]
+          },
+          "name": "Стопица с отсечкой",
+          "mark": "r",
+          "notes": [
+            {
+              "id": "n54-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s3|",
+            "red": "r",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s054",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-cut",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              36,
+              242
+            ],
+            "modifiers": [
+              "otsechka"
+            ],
+            "decision": "Отдельная черта справа сокращает длительность до одного удара. «Равно» повторяет последний звук предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s55",
+          "syllable": "е",
+          "source": {
+            "page": 34,
+            "row": 9,
+            "bbox": [
+              3218,
+              3989,
+              3499,
+              4270
+            ]
+          },
+          "name": "Стопица с отсечкой",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n55-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s2|",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s055",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-cut",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              34,
+              242
+            ],
+            "modifiers": [
+              "otsechka"
+            ],
+            "decision": "Отдельная черта справа сокращает длительность до одного удара.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s56",
+          "syllable": "гда",
+          "source": {
+            "page": 34,
+            "row": 10,
+            "bbox": [
+              599,
+              4533,
+              988,
+              4850
+            ]
+          },
+          "name": "Стрела светлая тихая",
+          "mark": "pi",
+          "notes": [
+            {
+              "id": "n56-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            },
+            {
+              "id": "n56-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            },
+            {
+              "id": "n56-3",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "st-left.12|",
+            "red": "pi",
+            "extra": [
+              "tikhaya"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s056",
+            "viewBox": "0 0 269 192"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-svetlaya-quiet",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              36,
+              252
+            ],
+            "modifiers": [
+              "tikhaya"
+            ],
+            "decision": "Квадратики над стрелой и красная черта слева. По образцу №233 три тихих звука вверх.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s57",
+          "syllable": "—",
+          "source": {
+            "page": 34,
+            "row": 10,
+            "bbox": [
+              1083,
+              4537,
+              1334,
+              4855
+            ]
+          },
+          "name": "Стопица",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n57-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "visual": {
+            "black": "s3",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s057",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без сокращения.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s58",
+          "syllable": "взо",
+          "source": {
+            "page": 34,
+            "row": 10,
+            "bbox": [
+              1510,
+              4509,
+              1885,
+              4842
+            ]
+          },
+          "name": "Скамейца",
+          "mark": "m",
+          "notes": [
+            {
+              "id": "n58-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n58-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "lower",
+            "red": "m",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s058",
+            "viewBox": "0 0 225 189"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "skameytsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              27,
+              246
+            ],
+            "modifiers": [
+              "lower-first-to-avoid-semitone"
+            ],
+            "decision": "Квадратики под наклонной чертой. Два борзых звука вверх к помете. Начало понижено ещё на ступень, чтобы избежать полутона.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s59",
+          "syllable": "вꙋ",
+          "source": {
+            "page": 34,
+            "row": 10,
+            "bbox": [
+              1966,
+              4489,
+              2252,
+              4808
+            ]
+          },
+          "name": "Стопица с очком",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n59-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n59-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s3.2",
+            "red": "dot",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s059",
+            "viewBox": "0 0 242 211"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-ochko",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Квадратик справа от стопицы даёт второй короткий звук ниже первого.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s60",
+          "syllable": "кне",
+          "source": {
+            "page": 34,
+            "row": 10,
+            "bbox": [
+              2291,
+              4488,
+              2593,
+              4777
+            ]
+          },
+          "name": "Стопица с очком",
+          "mark": "g",
+          "notes": [
+            {
+              "id": "n60-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 2
+            },
+            {
+              "id": "n60-2",
+              "degree": 3,
+              "midi": 59,
+              "durationUnits": 2
+            }
+          ],
+          "visual": {
+            "black": "s0.2",
+            "red": "g",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s060",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "stopitsa-ochko",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Квадратик справа от стопицы даёт второй короткий звук ниже первого.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s61",
+          "syllable": "мꙋ",
+          "source": {
+            "page": 34,
+            "row": 10,
+            "bbox": [
+              2626,
+              4433,
+              3131,
+              4741
+            ]
+          },
+          "name": "Стрела поводная борзая с задержкой",
+          "mark": "dot",
+          "notes": [
+            {
+              "id": "n61-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 2
+            },
+            {
+              "id": "n61-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n61-3",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "visual": {
+            "black": "st-lower-tip+",
+            "red": "dot",
+            "extra": [
+              "borzaya"
+            ]
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s061",
+            "viewBox": "0 0 318 201"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "arrow-povodnaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              34,
+              36,
+              251
+            ],
+            "modifiers": [
+              "borzaya",
+              "zaderzhka"
+            ],
+            "decision": "Два квадратика под стрелой. После двух коротких звуков верхний продлевается правым квадратиком.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s62",
+          "syllable": "—.",
+          "source": {
+            "page": 34,
+            "row": 10,
+            "bbox": [
+              3284,
+              4433,
+              3520,
+              4735
+            ]
+          },
+          "name": "Крыж",
+          "mark": "n",
+          "notes": [
+            {
+              "id": "n62-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 12
+            }
+          ],
+          "visual": {
+            "black": "cross-left",
+            "red": "n",
+            "extra": []
+          },
+          "vector": {
+            "src": "./znamenny/page34-exercise.svg#s062",
+            "viewBox": "0 0 216 188"
+          },
+          "verification": "manual_required",
+          "annotator": null,
+          "rule": "kryzh",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246
+            ],
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "decision": "Условное продление звука в конце фразы до шести ударов.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    }
+  ],
+  "tradition": "знаменный распев · учебное чтение",
+  "playback": {
+    "secondsPerUnit": 0.2
+  },
+  "verification": "manual_required",
+  "annotator": null
+}

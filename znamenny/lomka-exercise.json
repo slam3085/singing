@@ -1,0 +1,4026 @@
+{
+  "id": "lomka-exercise",
+  "title": "Господи помилꙋй · ломка",
+  "tradition": "знаменный распев · учебное чтение",
+  "source": {
+    "pages": [
+      37,
+      38
+    ],
+    "sha256": {
+      "37": "24a1ed3581b24710a25b0200f7c8f28cf2b1c85129e41bf612a7894d302f7fab",
+      "38": "dd471c58fa580fc7414fc47b17dfa153172b590edb8eaf765eb71edbd3e34471"
+    },
+    "bboxSize": [
+      4284,
+      5712
+    ],
+    "file": "data/lomka-review/",
+    "primaryBook": "data/obikhod/sources/grigoriev.pdf",
+    "photoRulePages": [
+      37
+    ],
+    "bookSha256": "3434c6c449b2e4a7759bdb72ea2fffc71dbc4246d9231c2e282a7dd096385e72",
+    "fontSha256": "1dc0c0889505e7b989d79a6a4e6105ede5aec1b7a25398469a25c338bebc6fb5",
+    "annotator": null
+  },
+  "playback": {
+    "secondsPerUnit": 0.2
+  },
+  "verification": "manual_required",
+  "annotator": null,
+  "phrases": [
+    {
+      "id": "p1",
+      "text": "Господи помилꙋй.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s1",
+          "syllable": "Го",
+          "name": "Стопица с очком",
+          "mark": "g",
+          "visual": {
+            "black": "s0.2",
+            "red": "g",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 1,
+            "bbox": [
+              514,
+              1864,
+              786,
+              2136
+            ]
+          },
+          "notes": [
+            {
+              "id": "n1-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 2
+            },
+            {
+              "id": "n1-2",
+              "degree": 2,
+              "midi": 57,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s001",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa-ochko",
+          "turnApplied": true,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [
+              "opevanie"
+            ],
+            "decision": "Квадратик справа от стопицы даёт два борзых звука вниз. Конец понижен ещё на ступень перед №2.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s2",
+          "syllable": "—",
+          "name": "Стрела поводная борзая",
+          "mark": "n",
+          "visual": {
+            "black": "st-left-lower",
+            "red": "n",
+            "extra": [
+              "borzaya"
+            ]
+          },
+          "source": {
+            "page": 37,
+            "row": 1,
+            "bbox": [
+              788,
+              1817,
+              1250,
+              2122
+            ]
+          },
+          "notes": [
+            {
+              "id": "n2-1",
+              "degree": 3,
+              "midi": 59,
+              "durationUnits": 2
+            },
+            {
+              "id": "n2-2",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 2
+            },
+            {
+              "id": "n2-3",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s002",
+            "viewBox": "0 0 331 211"
+          },
+          "rule": "arrow-povodnaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              36,
+              251
+            ],
+            "modifiers": [
+              "borzaya"
+            ],
+            "decision": "Квадратики под стрелой. Два борзых звука восходят к тихому.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s3",
+          "syllable": "спо",
+          "name": "Стопица с очком",
+          "mark": "g",
+          "visual": {
+            "black": "s0.2",
+            "red": "g",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 1,
+            "bbox": [
+              1269,
+              1792,
+              1586,
+              2100
+            ]
+          },
+          "notes": [
+            {
+              "id": "n3-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 2
+            },
+            {
+              "id": "n3-2",
+              "degree": 3,
+              "midi": 59,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s003",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa-ochko",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 4,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              27,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Квадратик справа от стопицы даёт два борзых звука вниз. Перед зависимой пометой «равно» опевание не добавлено.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s4",
+          "syllable": "ди",
+          "name": "Стрела полукрыжевая тихая с задержкой",
+          "mark": "r",
+          "visual": {
+            "black": "cross-plain",
+            "red": "r",
+            "extra": [
+              "tikhaya"
+            ]
+          },
+          "source": {
+            "page": 37,
+            "row": 1,
+            "bbox": [
+              1597,
+              1742,
+              2134,
+              2097
+            ]
+          },
+          "notes": [
+            {
+              "id": "n4-1",
+              "degree": 2,
+              "midi": 57,
+              "durationUnits": 4
+            },
+            {
+              "id": "n4-2",
+              "degree": 3,
+              "midi": 59,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s004",
+            "viewBox": "0 0 361 216"
+          },
+          "rule": "arrow-quiet",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 3,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              27,
+              29,
+              34,
+              36,
+              251
+            ],
+            "modifiers": [
+              "tikhaya",
+              "zaderzhka"
+            ],
+            "decision": "Красная черта даёт тихое начало, отдельный правый квадратик продлевает верхний звук. Помета «равно» задаёт высоту по последнему звуку предыдущего знамени.",
+            "warnings": [
+              "«Равно» отнесено к верхнему звуку восходящей пары. Уточнить, не надо ли повторить конец №3 уже первым звуком."
+            ],
+            "status": "context_review"
+          }
+        },
+        {
+          "id": "s5",
+          "syllable": "по",
+          "name": "Подчашие мрачное",
+          "mark": "dot",
+          "visual": {
+            "black": "cup-one-tip",
+            "red": "dot",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 1,
+            "bbox": [
+              2154,
+              1691,
+              2555,
+              2085
+            ]
+          },
+          "notes": [
+            {
+              "id": "n5-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n5-2",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s005",
+            "viewBox": "0 0 242 215"
+          },
+          "rule": "podchashie",
+          "turnApplied": true,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              246
+            ],
+            "modifiers": [
+              "opevanie"
+            ],
+            "decision": "Нет левой ножки крюка. Самостоятельное подчашие даёт два борзых звука вниз. Конец понижен ещё на ступень перед №6.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s6",
+          "syllable": "ми",
+          "name": "Стрела возводная борзая",
+          "mark": "m",
+          "visual": {
+            "black": "arches-lower",
+            "red": "m",
+            "extra": [
+              "borzaya"
+            ]
+          },
+          "source": {
+            "page": 37,
+            "row": 1,
+            "bbox": [
+              2447,
+              1684,
+              3120,
+              2053
+            ]
+          },
+          "notes": [
+            {
+              "id": "n6-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n6-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n6-3",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s006",
+            "viewBox": "0 0 429 211"
+          },
+          "rule": "arrow-vozvodnaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              36,
+              251
+            ],
+            "modifiers": [
+              "borzaya"
+            ],
+            "decision": "Две дуги перед стрелой, квадратики снизу. Три звука вверх до пометы.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s7",
+          "syllable": "лꙋй.",
+          "name": "Крюк с подчашием",
+          "mark": "dot",
+          "visual": {
+            "black": "k3.2~",
+            "red": "dot",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 1,
+            "bbox": [
+              3151,
+              1706,
+              3594,
+              2041
+            ]
+          },
+          "notes": [
+            {
+              "id": "n7-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            },
+            {
+              "id": "n7-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s007",
+            "viewBox": "0 0 249 211"
+          },
+          "rule": "kryuk-cup",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              26,
+              35,
+              244
+            ],
+            "modifiers": [
+              "podchashie"
+            ],
+            "decision": "Чашечка под серединой крюка добавляет тихий звук на ступень ниже.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "text": "Веселитесѧ ѡ господѣ и радꙋйтесѧ праведнїи.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s8",
+          "syllable": "Ве",
+          "name": "Параклит",
+          "mark": "m",
+          "visual": {
+            "black": "k2-top",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 2,
+            "bbox": [
+              433,
+              2352,
+              828,
+              2672
+            ]
+          },
+          "notes": [
+            {
+              "id": "n8-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s008",
+            "viewBox": "0 0 289 211"
+          },
+          "rule": "paraklit",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Начало фразы, один тихий звук.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s9",
+          "syllable": "се",
+          "name": "Стопица",
+          "mark": "pi",
+          "visual": {
+            "black": "s2",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 2,
+            "bbox": [
+              859,
+              2354,
+              1132,
+              2686
+            ]
+          },
+          "notes": [
+            {
+              "id": "n9-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s009",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s10",
+          "syllable": "ли",
+          "name": "Крюк",
+          "mark": "closed",
+          "visual": {
+            "black": "k3.12",
+            "red": "closed",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 2,
+            "bbox": [
+              1188,
+              2324,
+              1677,
+              2687
+            ]
+          },
+          "notes": [
+            {
+              "id": "n10-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s010",
+            "viewBox": "0 0 293 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s11",
+          "syllable": "те",
+          "name": "Стопица",
+          "mark": "r",
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 2,
+            "bbox": [
+              1764,
+              2318,
+              2002,
+              2667
+            ]
+          },
+          "notes": [
+            {
+              "id": "n11-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s011",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки. Помета «равно» задаёт высоту по последнему звуку предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s12",
+          "syllable": "сѧ",
+          "name": "Стопица",
+          "mark": "pi",
+          "visual": {
+            "black": "s2",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 2,
+            "bbox": [
+              2116,
+              2303,
+              2432,
+              2656
+            ]
+          },
+          "notes": [
+            {
+              "id": "n12-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s012",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s13",
+          "syllable": "ѡ",
+          "name": "Стрела громосветлая борзая",
+          "mark": "closed",
+          "visual": {
+            "black": "arches-upper-tip",
+            "red": "closed",
+            "extra": [
+              "borzaya"
+            ]
+          },
+          "source": {
+            "page": 37,
+            "row": 2,
+            "bbox": [
+              2438,
+              2264,
+              3084,
+              2631
+            ]
+          },
+          "notes": [
+            {
+              "id": "n13-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n13-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n13-3",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s013",
+            "viewBox": "0 0 430.4 229"
+          },
+          "rule": "arrow-gromosvetlaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              36,
+              251
+            ],
+            "modifiers": [
+              "borzaya"
+            ],
+            "decision": "Две дуги, квадратики над стрелой. Два борзых звука и тихий верхний.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s14",
+          "syllable": "го",
+          "name": "Стопица",
+          "mark": "pi",
+          "visual": {
+            "black": "s2",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 2,
+            "bbox": [
+              3160,
+              2290,
+              3492,
+              2653
+            ]
+          },
+          "notes": [
+            {
+              "id": "n14-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s014",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s15",
+          "syllable": "спо",
+          "name": "Голубчик тихий",
+          "mark": "m",
+          "visual": {
+            "black": "archstop",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 2,
+            "bbox": [
+              3527,
+              2310,
+              3878,
+              2679
+            ]
+          },
+          "notes": [
+            {
+              "id": "n15-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            },
+            {
+              "id": "n15-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s015",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "golubchik-quiet",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "modifiers": [],
+            "decision": "Дуга с нижним флажком. Принято тихое восхождение к помете М.",
+            "warnings": [
+              "Нет красной черты. Как в уроке 7, взяты два звука по два удара. Уточнить, не петь ли их по одному удару."
+            ],
+            "status": "context_review"
+          }
+        },
+        {
+          "id": "s16",
+          "syllable": "дѣ",
+          "name": "Стрела простая",
+          "mark": "pi",
+          "visual": {
+            "black": "st-left",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 3,
+            "bbox": [
+              416,
+              2896,
+              771,
+              3234
+            ]
+          },
+          "notes": [
+            {
+              "id": "n16-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s016",
+            "viewBox": "0 0 270 211"
+          },
+          "rule": "strela-single",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              250
+            ],
+            "modifiers": [],
+            "decision": "Один протяжный звук. Квадратик слева входит в основу стрелы.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s17",
+          "syllable": "и",
+          "name": "Стопица",
+          "mark": "m",
+          "visual": {
+            "black": "s0",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 3,
+            "bbox": [
+              830,
+              2885,
+              1102,
+              3234
+            ]
+          },
+          "notes": [
+            {
+              "id": "n17-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s017",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s18",
+          "syllable": "ра",
+          "name": "Крюк",
+          "mark": "pi",
+          "visual": {
+            "black": "k2.12",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 3,
+            "bbox": [
+              1105,
+              2871,
+              1566,
+              3240
+            ]
+          },
+          "notes": [
+            {
+              "id": "n18-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s018",
+            "viewBox": "0 0 292 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s19",
+          "syllable": "—",
+          "name": "Стрела полукрыжевая тихая с задержкой",
+          "mark": "mdot",
+          "visual": {
+            "black": "cross-plain",
+            "red": "mdot",
+            "extra": [
+              "tikhaya"
+            ]
+          },
+          "source": {
+            "page": 37,
+            "row": 3,
+            "bbox": [
+              1568,
+              2861,
+              2116,
+              3248
+            ]
+          },
+          "notes": [
+            {
+              "id": "n19-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            },
+            {
+              "id": "n19-2",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s019",
+            "viewBox": "0 0 361 224"
+          },
+          "rule": "arrow-quiet",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 10,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              29,
+              34,
+              36,
+              251
+            ],
+            "modifiers": [
+              "tikhaya",
+              "zaderzhka",
+              "lower-first-to-avoid-semitone"
+            ],
+            "decision": "Красная черта даёт тихое начало, отдельный правый квадратик продлевает верхний звук. Начало на ступень ниже во избежание полутона.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s20",
+          "syllable": "дꙋй",
+          "name": "Стопица",
+          "mark": "r",
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 3,
+            "bbox": [
+              2190,
+              2866,
+              2470,
+              3230
+            ]
+          },
+          "notes": [
+            {
+              "id": "n20-1",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s020",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 10,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки. Помета «равно» задаёт высоту по последнему звуку предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s21",
+          "syllable": "те",
+          "name": "Стопица",
+          "mark": "closed",
+          "visual": {
+            "black": "s3",
+            "red": "closed",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 3,
+            "bbox": [
+              2558,
+              2863,
+              2925,
+              3240
+            ]
+          },
+          "notes": [
+            {
+              "id": "n21-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s021",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s22",
+          "syllable": "сѧ",
+          "name": "Стопица с очком",
+          "mark": "pi",
+          "visual": {
+            "black": "s2.2",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 37,
+            "row": 3,
+            "bbox": [
+              2992,
+              2851,
+              3445,
+              3206
+            ]
+          },
+          "notes": [
+            {
+              "id": "n22-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n22-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s022",
+            "viewBox": "0 0 248 211"
+          },
+          "rule": "stopitsa-ochko",
+          "turnApplied": true,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [
+              "opevanie"
+            ],
+            "decision": "Квадратик справа от стопицы даёт два борзых звука вниз. Конец понижен ещё на ступень перед №23.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s23",
+          "syllable": "пра",
+          "name": "Стрела громосветлая борзая",
+          "mark": "closed",
+          "visual": {
+            "black": "arches-upper-tip",
+            "red": "closed",
+            "extra": [
+              "borzaya"
+            ]
+          },
+          "source": {
+            "page": 37,
+            "row": 3,
+            "bbox": [
+              3380,
+              2868,
+              3915,
+              3235
+            ]
+          },
+          "notes": [
+            {
+              "id": "n23-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n23-2",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n23-3",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s023",
+            "viewBox": "0 0 430.4 229"
+          },
+          "rule": "arrow-gromosvetlaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              36,
+              251
+            ],
+            "modifiers": [
+              "borzaya"
+            ],
+            "decision": "Две дуги, квадратики над стрелой. Два борзых звука и тихий верхний.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s24",
+          "syllable": "ве",
+          "name": "Стопица",
+          "mark": "pi",
+          "visual": {
+            "black": "s2",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 1,
+            "bbox": [
+              461,
+              286,
+              691,
+              562
+            ]
+          },
+          "notes": [
+            {
+              "id": "n24-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s024",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s25",
+          "syllable": "днї",
+          "name": "Палка",
+          "mark": "m",
+          "visual": {
+            "black": "palka",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 1,
+            "bbox": [
+              771,
+              269,
+              1048,
+              504
+            ]
+          },
+          "notes": [
+            {
+              "id": "n25-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s025",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "palka",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук, отдельной отсечки справа нет.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s26",
+          "syllable": "и.",
+          "name": "Крыж",
+          "mark": "pi",
+          "visual": {
+            "black": "cross-left",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 1,
+            "bbox": [
+              1115,
+              210,
+              1395,
+              500
+            ]
+          },
+          "notes": [
+            {
+              "id": "n26-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 12
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s026",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "kryzh",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246
+            ],
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "decision": "Окончание фразы. Принято условное продление до шести ударов.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "text": "Дꙋша ихъ во благихъ водворѧтсѧ.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s27",
+          "syllable": "Дꙋ",
+          "name": "Параклит",
+          "mark": "m",
+          "visual": {
+            "black": "k2-top",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 2,
+            "bbox": [
+              409,
+              683,
+              772,
+              975
+            ]
+          },
+          "notes": [
+            {
+              "id": "n27-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s027",
+            "viewBox": "0 0 289 211"
+          },
+          "rule": "paraklit",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Начало фразы, один тихий звук.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s28",
+          "syllable": "ша",
+          "name": "Крюк",
+          "mark": "pi",
+          "visual": {
+            "black": "k2.12",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 2,
+            "bbox": [
+              771,
+              648,
+              1172,
+              947
+            ]
+          },
+          "notes": [
+            {
+              "id": "n28-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s028",
+            "viewBox": "0 0 292 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s29",
+          "syllable": "ихъ",
+          "name": "Крюк",
+          "mark": "r",
+          "visual": {
+            "black": "k2.12",
+            "red": "r",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 2,
+            "bbox": [
+              1191,
+              634,
+              1557,
+              947
+            ]
+          },
+          "notes": [
+            {
+              "id": "n29-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s029",
+            "viewBox": "0 0 277 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              27,
+              36,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука. Помета «равно» задаёт высоту по последнему звуку предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s30",
+          "syllable": "во",
+          "name": "Стопица",
+          "mark": "m",
+          "visual": {
+            "black": "s0",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 2,
+            "bbox": [
+              1583,
+              638,
+              1873,
+              934
+            ]
+          },
+          "notes": [
+            {
+              "id": "n30-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s030",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s31",
+          "syllable": "бла",
+          "name": "Стопица",
+          "mark": "pi",
+          "visual": {
+            "black": "s2",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 2,
+            "bbox": [
+              2011,
+              648,
+              2284,
+              939
+            ]
+          },
+          "notes": [
+            {
+              "id": "n31-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s031",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s32",
+          "syllable": "ги",
+          "name": "Крюк",
+          "mark": "closed",
+          "visual": {
+            "black": "k3.12",
+            "red": "closed",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 2,
+            "bbox": [
+              2299,
+              682,
+              2735,
+              975
+            ]
+          },
+          "notes": [
+            {
+              "id": "n32-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s032",
+            "viewBox": "0 0 293 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s33",
+          "syllable": "—",
+          "name": "Сложитие",
+          "mark": "pi",
+          "visual": {
+            "black": "pair",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 2,
+            "bbox": [
+              2783,
+              724,
+              3081,
+              898
+            ]
+          },
+          "notes": [
+            {
+              "id": "n33-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n33-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s033",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "slozhitie",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              248
+            ],
+            "modifiers": [],
+            "decision": "Два ромба дают два борзых звука вниз.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s34",
+          "syllable": "хъ",
+          "name": "Голубчик борзый",
+          "mark": "-",
+          "visual": {
+            "black": "gol",
+            "red": "-",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 2,
+            "bbox": [
+              3222,
+              736,
+              3397,
+              1010
+            ]
+          },
+          "notes": [
+            {
+              "id": "n34-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n34-2",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s034",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "golubchik-quick",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "following-initial-minus-one",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "modifiers": [],
+            "decision": "Без высотной пометы. Два звука снизу к следующему знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s35",
+          "syllable": "во",
+          "name": "Крюк",
+          "mark": "mdot",
+          "visual": {
+            "black": "k0.123",
+            "red": "mdot",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 3,
+            "bbox": [
+              411,
+              1168,
+              808,
+              1473
+            ]
+          },
+          "notes": [
+            {
+              "id": "n35-1",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s035",
+            "viewBox": "0 0 277 219"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 10,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s36",
+          "syllable": "—",
+          "name": "Стопица с очком",
+          "mark": "r",
+          "visual": {
+            "black": "s0.2",
+            "red": "r",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 3,
+            "bbox": [
+              859,
+              1133,
+              1150,
+              1420
+            ]
+          },
+          "notes": [
+            {
+              "id": "n36-1",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 2
+            },
+            {
+              "id": "n36-2",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s036",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa-ochko",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 10,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              27,
+              36,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Квадратик справа от стопицы даёт два борзых звука вниз. Помета «равно» задаёт высоту по последнему звуку предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s37",
+          "syllable": "дво",
+          "name": "Скамейца",
+          "mark": "mdot",
+          "visual": {
+            "black": "lower-three",
+            "red": "mdot",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 3,
+            "bbox": [
+              1206,
+              1113,
+              1566,
+              1432
+            ]
+          },
+          "notes": [
+            {
+              "id": "n37-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n37-2",
+              "degree": 10,
+              "midi": 70,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s037",
+            "viewBox": "0 0 327 215"
+          },
+          "rule": "skameytsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 10,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              27,
+              246
+            ],
+            "modifiers": [
+              "lower-first-to-avoid-semitone"
+            ],
+            "decision": "Квадратики под наклонной чертой. Два борзых звука вверх, без полутона. Начало на ступень ниже во избежание полутона.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s38",
+          "syllable": "рѧ",
+          "name": "Статия",
+          "mark": "closed",
+          "visual": {
+            "black": "a3.2",
+            "red": "closed",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 3,
+            "bbox": [
+              1633,
+              1094,
+              1913,
+              1429
+            ]
+          },
+          "notes": [
+            {
+              "id": "n38-1",
+              "degree": 9,
+              "midi": 69,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s038",
+            "viewBox": "0 0 242 260"
+          },
+          "rule": "statia",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 9,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246,
+              247
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. Верхние квадратики не добавляют звуков.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s39",
+          "syllable": "—",
+          "name": "Палка",
+          "mark": "pi",
+          "visual": {
+            "black": "palka-left",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 3,
+            "bbox": [
+              2033,
+              1126,
+              2296,
+              1429
+            ]
+          },
+          "notes": [
+            {
+              "id": "n39-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s039",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "palka",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук, отдельной отсечки справа нет.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s40",
+          "syllable": "тсѧ.",
+          "name": "Крыж",
+          "mark": "r",
+          "visual": {
+            "black": "cross-left",
+            "red": "r",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 3,
+            "bbox": [
+              2407,
+              1144,
+              2625,
+              1437
+            ]
+          },
+          "notes": [
+            {
+              "id": "n40-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 12
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s040",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "kryzh",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              27,
+              36,
+              246
+            ],
+            "modifiers": [
+              "terminal-length-approximate"
+            ],
+            "decision": "Окончание фразы. Принято условное продление до шести ударов. Помета «равно» задаёт высоту по последнему звуку предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "text": "Покрый и соблюди и спаси.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s41",
+          "syllable": "По",
+          "name": "Голубчик борзый",
+          "mark": "-",
+          "visual": {
+            "black": "gol",
+            "red": "-",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 4,
+            "bbox": [
+              556,
+              1627,
+              744,
+              1907
+            ]
+          },
+          "notes": [
+            {
+              "id": "n41-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n41-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s041",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "golubchik-quick",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "following-initial-minus-one",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "modifiers": [],
+            "decision": "Без высотной пометы. Два звука снизу к следующему знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s42",
+          "syllable": "крый",
+          "name": "Стрела простая",
+          "mark": "m",
+          "visual": {
+            "black": "st0",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 4,
+            "bbox": [
+              774,
+              1597,
+              1191,
+              1907
+            ]
+          },
+          "notes": [
+            {
+              "id": "n42-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s042",
+            "viewBox": "0 0 276 211"
+          },
+          "rule": "strela-single",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              250
+            ],
+            "modifiers": [],
+            "decision": "Один протяжный звук. Квадратик слева входит в основу стрелы.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s43",
+          "syllable": "и",
+          "name": "Стопица",
+          "mark": "r",
+          "visual": {
+            "black": "s0",
+            "red": "r",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 4,
+            "bbox": [
+              1264,
+              1593,
+              1510,
+              1892
+            ]
+          },
+          "notes": [
+            {
+              "id": "n43-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s043",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              27,
+              36,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук без очка и отсечки. Помета «равно» задаёт высоту по последнему звуку предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s44",
+          "syllable": "со",
+          "name": "Стопица с очком",
+          "mark": "r",
+          "visual": {
+            "black": "s0.2",
+            "red": "r",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 4,
+            "bbox": [
+              1667,
+              1594,
+              1975,
+              1892
+            ]
+          },
+          "notes": [
+            {
+              "id": "n44-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n44-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s044",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa-ochko",
+          "turnApplied": true,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              27,
+              36,
+              242
+            ],
+            "modifiers": [
+              "opevanie"
+            ],
+            "decision": "Квадратик справа от стопицы даёт два борзых звука вниз. Помета «равно» задаёт высоту по последнему звуку предыдущего знамени. Конец понижен ещё на ступень перед №45.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s45",
+          "syllable": "блю",
+          "name": "Голубчик борзый",
+          "mark": "-",
+          "visual": {
+            "black": "gol",
+            "red": "-",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 4,
+            "bbox": [
+              2126,
+              1602,
+              2323,
+              1907
+            ]
+          },
+          "notes": [
+            {
+              "id": "n45-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n45-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s045",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "golubchik-quick",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "following-initial-minus-one",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "modifiers": [],
+            "decision": "Без высотной пометы. Два звука снизу к следующему знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s46",
+          "syllable": "ди",
+          "name": "Крюк",
+          "mark": "pi",
+          "visual": {
+            "black": "k2.12",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 4,
+            "bbox": [
+              2343,
+              1602,
+              2780,
+              1920
+            ]
+          },
+          "notes": [
+            {
+              "id": "n46-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s046",
+            "viewBox": "0 0 292 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s47",
+          "syllable": "и",
+          "name": "Стопица с очком",
+          "mark": "r",
+          "visual": {
+            "black": "s2.2",
+            "red": "r",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 4,
+            "bbox": [
+              2850,
+              1636,
+              3141,
+              1912
+            ]
+          },
+          "notes": [
+            {
+              "id": "n47-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            },
+            {
+              "id": "n47-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s047",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa-ochko",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "previous-final",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              27,
+              36,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Квадратик справа от стопицы даёт два борзых звука вниз. Помета «равно» задаёт высоту по последнему звуку предыдущего знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s48",
+          "syllable": "спа",
+          "name": "Запятая",
+          "mark": "dot",
+          "visual": {
+            "black": "arch-right-long",
+            "red": "dot",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 4,
+            "bbox": [
+              3247,
+              1652,
+              3431,
+              1923
+            ]
+          },
+          "notes": [
+            {
+              "id": "n48-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s048",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "comma",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук на указанной ступени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s49",
+          "syllable": "си",
+          "name": "Стрела простая",
+          "mark": "m",
+          "visual": {
+            "black": "st0",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 5,
+            "bbox": [
+              405,
+              2116,
+              800,
+              2436
+            ]
+          },
+          "notes": [
+            {
+              "id": "n49-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s049",
+            "viewBox": "0 0 276 211"
+          },
+          "rule": "strela-single",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              250
+            ],
+            "modifiers": [],
+            "decision": "Один протяжный звук. Квадратик слева входит в основу стрелы.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s50",
+          "syllable": "—",
+          "name": "Запятая",
+          "mark": "dot",
+          "visual": {
+            "black": "arch-right-long",
+            "red": "dot",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 5,
+            "bbox": [
+              889,
+              2152,
+              1083,
+              2427
+            ]
+          },
+          "notes": [
+            {
+              "id": "n50-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s050",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "comma",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук на указанной ступени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s51",
+          "syllable": "—",
+          "name": "Скамейца",
+          "mark": "m",
+          "visual": {
+            "black": "lower-two",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 5,
+            "bbox": [
+              1245,
+              2099,
+              1630,
+              2424
+            ]
+          },
+          "notes": [
+            {
+              "id": "n51-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n51-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s051",
+            "viewBox": "0 0 323 211"
+          },
+          "rule": "skameytsa",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              27,
+              246
+            ],
+            "modifiers": [
+              "lower-first-to-avoid-semitone"
+            ],
+            "decision": "Квадратики под наклонной чертой. Два борзых звука вверх, без полутона. Начало на ступень ниже во избежание полутона.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s52",
+          "syllable": "—",
+          "name": "Статия",
+          "mark": "dot",
+          "visual": {
+            "black": "a3.1",
+            "red": "dot",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 5,
+            "bbox": [
+              1691,
+              2063,
+              1937,
+              2415
+            ]
+          },
+          "notes": [
+            {
+              "id": "n52-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s052",
+            "viewBox": "0 0 242 229"
+          },
+          "rule": "statia",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246,
+              247
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. Верхние квадратики не добавляют звуков.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s53",
+          "syllable": "—.",
+          "name": "Статия",
+          "mark": "n",
+          "visual": {
+            "black": "a2",
+            "red": "n",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 5,
+            "bbox": [
+              2091,
+              2102,
+              2319,
+              2410
+            ]
+          },
+          "notes": [
+            {
+              "id": "n53-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s053",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "statia",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246,
+              247
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. Верхние квадратики не добавляют звуков.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "text": "Сердце мое.",
+      "breathAfter": false,
+      "signs": [
+        {
+          "id": "s54",
+          "syllable": "Се",
+          "name": "Статия",
+          "mark": "pi",
+          "visual": {
+            "black": "a2.2",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 6,
+            "bbox": [
+              405,
+              2584,
+              702,
+              2902
+            ]
+          },
+          "notes": [
+            {
+              "id": "n54-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s054",
+            "viewBox": "0 0 242 222"
+          },
+          "rule": "statia",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246,
+              247
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. Верхние квадратики не добавляют звуков.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s55",
+          "syllable": "рдце",
+          "name": "Стопица с очком",
+          "mark": "m",
+          "visual": {
+            "black": "s0.2",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 6,
+            "bbox": [
+              764,
+              2584,
+              1130,
+              2883
+            ]
+          },
+          "notes": [
+            {
+              "id": "n55-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            },
+            {
+              "id": "n55-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s055",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "stopitsa-ochko",
+          "turnApplied": true,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              25,
+              26,
+              242
+            ],
+            "modifiers": [
+              "opevanie"
+            ],
+            "decision": "Квадратик справа от стопицы даёт два борзых звука вниз. Конец понижен ещё на ступень перед №56.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s56",
+          "syllable": "мо",
+          "name": "Голубчик борзый",
+          "mark": "-",
+          "visual": {
+            "black": "gol",
+            "red": "-",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 6,
+            "bbox": [
+              1259,
+              2572,
+              1465,
+              2880
+            ]
+          },
+          "notes": [
+            {
+              "id": "n56-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            },
+            {
+              "id": "n56-2",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s056",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "golubchik-quick",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "following-initial-minus-one",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              26,
+              27,
+              243
+            ],
+            "modifiers": [],
+            "decision": "Без высотной пометы. Два звука снизу к следующему знамени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s57",
+          "syllable": "е",
+          "name": "Крюк с задержкой",
+          "mark": "pi",
+          "visual": {
+            "black": "k2.12+",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 6,
+            "bbox": [
+              1477,
+              2563,
+              1966,
+              2889
+            ]
+          },
+          "notes": [
+            {
+              "id": "n57-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 7
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s057",
+            "viewBox": "0 0 333 211"
+          },
+          "rule": "kryuk-delay",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              18,
+              19,
+              21,
+              34,
+              244
+            ],
+            "modifiers": [
+              "zaderzhka",
+              "shortened-before-kupnaya"
+            ],
+            "decision": "Из удвоенной длительности отдана одна единица единственному вельми борзому звуку №58.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s58",
+          "syllable": "—",
+          "name": "Сложитие с купной",
+          "mark": "m",
+          "visual": {
+            "black": "pair",
+            "red": "m",
+            "extra": [
+              "quotes"
+            ]
+          },
+          "source": {
+            "page": 38,
+            "row": 6,
+            "bbox": [
+              1971,
+              2639,
+              2298,
+              2816
+            ]
+          },
+          "notes": [
+            {
+              "id": "n58-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 1
+            },
+            {
+              "id": "n58-2",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s058",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "slozhitie-kupnaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              18,
+              19,
+              26,
+              37,
+              248
+            ],
+            "modifiers": [
+              "kupnaya"
+            ],
+            "decision": "Две красные запятые снизу. Первый звук вдвое короче второго, за счёт №57.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s59",
+          "syllable": "—",
+          "name": "Крюк с отсечкой",
+          "mark": "pi",
+          "visual": {
+            "black": "k2.12|",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 6,
+            "bbox": [
+              2299,
+              2564,
+              2737,
+              2888
+            ]
+          },
+          "notes": [
+            {
+              "id": "n59-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 2
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s059",
+            "viewBox": "0 0 310.4 211"
+          },
+          "rule": "kryuk-cut",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              34,
+              244
+            ],
+            "modifiers": [
+              "otsechka"
+            ],
+            "decision": "Отдельный штрих справа сокращает звук вдвое.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s60",
+          "syllable": "—",
+          "name": "Крюк",
+          "mark": "m",
+          "visual": {
+            "black": "k0.12",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 6,
+            "bbox": [
+              2738,
+              2564,
+              3146,
+              2886
+            ]
+          },
+          "notes": [
+            {
+              "id": "n60-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s060",
+            "viewBox": "0 0 273 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s61",
+          "syllable": "—",
+          "name": "Крюк",
+          "mark": "dot",
+          "visual": {
+            "black": "k3.2",
+            "red": "dot",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 6,
+            "bbox": [
+              3160,
+              2569,
+              3524,
+              2871
+            ]
+          },
+          "notes": [
+            {
+              "id": "n61-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s061",
+            "viewBox": "0 0 249 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s62",
+          "syllable": "—",
+          "name": "Крюк",
+          "mark": "m",
+          "visual": {
+            "black": "k0.12",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 7,
+            "bbox": [
+              383,
+              3075,
+              781,
+              3419
+            ]
+          },
+          "notes": [
+            {
+              "id": "n62-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s062",
+            "viewBox": "0 0 273 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s63",
+          "syllable": "—",
+          "name": "Крюк",
+          "mark": "pi",
+          "visual": {
+            "black": "k2.12",
+            "red": "pi",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 7,
+            "bbox": [
+              785,
+              3073,
+              1196,
+              3402
+            ]
+          },
+          "notes": [
+            {
+              "id": "n63-1",
+              "degree": 8,
+              "midi": 67,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s063",
+            "viewBox": "0 0 292 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 8,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s64",
+          "syllable": "—",
+          "name": "Крюк",
+          "mark": "m",
+          "visual": {
+            "black": "k0.12",
+            "red": "m",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 7,
+            "bbox": [
+              1199,
+              3064,
+              1622,
+              3399
+            ]
+          },
+          "notes": [
+            {
+              "id": "n64-1",
+              "degree": 7,
+              "midi": 65,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s064",
+            "viewBox": "0 0 273 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 7,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s65",
+          "syllable": "—",
+          "name": "Крюк",
+          "mark": "dot",
+          "visual": {
+            "black": "k3.2",
+            "red": "dot",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 7,
+            "bbox": [
+              1624,
+              3075,
+              2000,
+              3385
+            ]
+          },
+          "notes": [
+            {
+              "id": "n65-1",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s065",
+            "viewBox": "0 0 249 211"
+          },
+          "rule": "kryuk",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              21,
+              244
+            ],
+            "modifiers": [],
+            "decision": "Квадратики над крюком уточняют область высоты одного тихого звука.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s66",
+          "syllable": "—",
+          "name": "Запятая",
+          "mark": "n",
+          "visual": {
+            "black": "arch-left",
+            "red": "n",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 7,
+            "bbox": [
+              2045,
+              3051,
+              2291,
+              3343
+            ]
+          },
+          "notes": [
+            {
+              "id": "n66-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s066",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "comma",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              20,
+              242
+            ],
+            "modifiers": [],
+            "decision": "Один тихий звук на указанной ступени.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s67",
+          "syllable": "—",
+          "name": "Стрела поводная борзая",
+          "mark": "dot",
+          "visual": {
+            "black": "st-tip-lower",
+            "red": "dot",
+            "extra": [
+              "borzaya"
+            ]
+          },
+          "source": {
+            "page": 38,
+            "row": 7,
+            "bbox": [
+              2309,
+              3031,
+              2746,
+              3353
+            ]
+          },
+          "notes": [
+            {
+              "id": "n67-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 2
+            },
+            {
+              "id": "n67-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n67-3",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 4
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s067",
+            "viewBox": "0 0 332.4 240"
+          },
+          "rule": "arrow-povodnaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              36,
+              251
+            ],
+            "modifiers": [
+              "borzaya"
+            ],
+            "decision": "Квадратики под стрелой. Два борзых звука восходят к тихому.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s68",
+          "syllable": "—",
+          "name": "Статия",
+          "mark": "n",
+          "visual": {
+            "black": "a2",
+            "red": "n",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 7,
+            "bbox": [
+              2819,
+              3033,
+              3031,
+              3343
+            ]
+          },
+          "notes": [
+            {
+              "id": "n68-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s068",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "statia",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246,
+              247
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. Верхние квадратики не добавляют звуков.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s69",
+          "syllable": "—",
+          "name": "Стрела поводная борзая с задержкой",
+          "mark": "dot",
+          "visual": {
+            "black": "st-tip-lower+",
+            "red": "dot",
+            "extra": [
+              "borzaya"
+            ]
+          },
+          "source": {
+            "page": 38,
+            "row": 7,
+            "bbox": [
+              3032,
+              3022,
+              3540,
+              3344
+            ]
+          },
+          "notes": [
+            {
+              "id": "n69-1",
+              "degree": 4,
+              "midi": 60,
+              "durationUnits": 2
+            },
+            {
+              "id": "n69-2",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 2
+            },
+            {
+              "id": "n69-3",
+              "degree": 6,
+              "midi": 64,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s069",
+            "viewBox": "0 0 381 240"
+          },
+          "rule": "arrow-povodnaya",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 6,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              30,
+              34,
+              36,
+              251
+            ],
+            "modifiers": [
+              "borzaya",
+              "zaderzhka"
+            ],
+            "decision": "Квадратики под стрелой. Два борзых звука восходят к тихому. Правый квадратик удваивает последний звук.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        },
+        {
+          "id": "s70",
+          "syllable": "—.",
+          "name": "Статия",
+          "mark": "n",
+          "visual": {
+            "black": "a2",
+            "red": "n",
+            "extra": []
+          },
+          "source": {
+            "page": 38,
+            "row": 8,
+            "bbox": [
+              489,
+              3592,
+              708,
+              3920
+            ]
+          },
+          "notes": [
+            {
+              "id": "n70-1",
+              "degree": 5,
+              "midi": 62,
+              "durationUnits": 8
+            }
+          ],
+          "verification": "manual_required",
+          "annotator": null,
+          "vector": {
+            "src": "./znamenny/lomka-exercise.svg#s070",
+            "viewBox": "0 0 242 211"
+          },
+          "rule": "statia",
+          "turnApplied": false,
+          "reading": {
+            "anchorDegree": 5,
+            "anchorSource": "red-mark",
+            "sourcePages": [
+              9,
+              17,
+              19,
+              22,
+              246,
+              247
+            ],
+            "modifiers": [],
+            "decision": "Один долгий звук. Верхние квадратики не добавляют звуков.",
+            "warnings": [],
+            "status": "rules_checked"
+          }
+        }
+      ]
+    }
+  ]
+}

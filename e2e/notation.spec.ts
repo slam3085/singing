@@ -44,6 +44,28 @@ async function checkSprite(page: Page, url: string) {
   expect(mismatches).toEqual([]);
 }
 
+test('page 34 keeps both Amens and carries ю onto the following line', async ({ page }) => {
+  await page.goto('/');
+  await selectExercise(page, 'page34-exercise');
+  await expect(page.locator('#scoreDisplay .vector-notation')).toHaveCount(62);
+  await checkSprite(page, './znamenny/page34-exercise.svg');
+  await expect(page.locator('#scoreDisplay .reading-mark')).toHaveCount(6);
+  await expect(page.locator('#sign-0')).toHaveAttribute('title', 'Степени: 3 → 4 → 5 → 6');
+  await expect(page.locator('#sign-6')).toHaveAttribute('title', 'Степени: 5 → 6');
+  await page.locator('#chantPart').selectOption('sign-48');
+  await expect(page.locator('#signContinuation')).toContainText('слог «ю» с №45');
+});
+
+test('lomka shows the corrected second sign and the last held syllable', async ({ page }) => {
+  await page.goto('/');
+  await selectExercise(page, 'lomka-exercise');
+  await expect(page.locator('#scoreDisplay .vector-notation')).toHaveCount(70);
+  await checkSprite(page, './znamenny/lomka-exercise.svg');
+  await expect(page.locator('#sign-1')).toHaveAttribute('title', 'Степени: 3 → 4 → 5');
+  await page.locator('#chantPart').selectOption('sign-70');
+  await expect(page.locator('#signContinuation')).toContainText('слог «е» с №57');
+});
+
 test('lesson 7 displays all approved signs and the held syllable after reload', async ({
   page,
 }, info) => {

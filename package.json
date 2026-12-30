@@ -10,7 +10,7 @@
     "deploy": "sh tools/deploy.sh",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.sw.json",
     "lint": "biome check .",
-    "check:reading": "python3 -IBS tests/check_photo_reading.py && python3 -IBS tests/check_lesson6_reading.py --no-local-audio && python3 -IBS tests/check_lesson7_reading.py",
+    "check:reading": "python3 -IBS tests/check_photo_reading.py && python3 -IBS tests/check_lesson6_reading.py --no-local-audio && python3 -IBS tests/check_lesson7_reading.py && python3 -IBS tests/check_lomka_reading.py && python3 -IBS tests/check_page34_reading.py",
     "check": "npm run typecheck && npm run lint && npm run check:reading",
     "format": "biome format --write .",
     "test": "vitest run",
